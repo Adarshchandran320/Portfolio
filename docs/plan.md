@@ -134,6 +134,11 @@ Create `GEMINI.md` / `CLAUDE.md` with:
   - Staggered reveals (0.08s), 24px fade up, 0.25s page transition fade, card lift 4px, button scale 1.02.
   - Hero headline word-by-word reveal in <0.8s with screen reader single `aria-label`.
   - Zero layout-thrashing animations (only `transform` and `opacity`).
+- **Single Approved Cursor Effect Exception**:
+  - `HeroGridField.jsx`: Pointer-reactive grid lighting cells on sweep via supercover DDA (Amanatides-Woo). Written from scratch using plain pointer events, canvas, and an on-demand rAF loop (0 idle frames).
+  - Decays cell heat over ~700ms with quadratic ease-out.
+  - Automatically disabled when `pointer: coarse`, `prefers-reduced-motion`, or viewport width < 768px.
+  - Lazy-loaded during idle time (`requestIdleCallback`) to guarantee 0 impact on LCP and TBT.
 - **Accessibility & Contrast**:
   - Theme tokens adjusted in `tailwind.config.js`: `accent` to `#255DE0` (5.27:1) and `muted` to `#5F5F5F` (5.96:1) for full WCAG AA compliance.
   - Mobile drawer keyboard focus trap, `Escape` key close listener, `aria-modal="true"`, `role="dialog"`.

@@ -10,7 +10,7 @@ export default {
         canvas: "#F7F7F7",
         ink: "#111111",
         muted: "#5F5F5F",
-        accent: "#255DE0",
+        accent: "var(--color-accent, #255DE0)",
         surface: "#FFFFFF",
         pill: "#C9C9C9",
         "grid-line": "#E5E5E5",

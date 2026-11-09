@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
 import { profile } from '../../data/profile';
 import { skills } from '../../data/skills';
@@ -7,7 +7,20 @@ import BoundingBox from '../common/BoundingBox';
 import Button from '../common/Button';
 import Tag from '../common/Tag';
 
+// Lazy-load reactive grid effect via requestIdleCallback to guarantee zero impact on LCP or main thread
+const HeroGridField = lazy(() => {
+  return new Promise((resolve) => {
+    const load = () => import('../effects/HeroGridField').then(resolve);
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      window.requestIdleCallback(load, { timeout: 2000 });
+    } else {
+      setTimeout(load, 200);
+    }
+  });
+});
+
 export default function Hero() {
+  const heroRef = useRef(null);
   const { shouldReduceMotion, wordRevealVariant } = useMotionPreference();
 
   const containerVariants = {
@@ -48,13 +61,21 @@ export default function Hero() {
   ];
 
   return (
-    <section className="relative w-full overflow-hidden bg-canvas grid-bg py-space-2xl md:py-space-3xl border-b border-grid-line">
+    <section
+      ref={heroRef}
+      className="relative w-full overflow-hidden bg-canvas grid-bg py-space-2xl md:py-space-3xl border-b border-grid-line"
+    >
+      {/* Pointer-reactive background grid field (loaded on idle, behind all content) */}
+      <Suspense fallback={null}>
+        <HeroGridField heroRef={heroRef} />
+      </Suspense>
+
       {/* Decorative background grid square accents */}
       <div aria-hidden="true" className="absolute top-[96px] left-[144px] w-12 h-12 bg-surface-container border border-grid-line pointer-events-none hidden lg:block" />
       <div aria-hidden="true" className="absolute top-[288px] right-[192px] w-12 h-12 bg-surface border border-accent/30 pointer-events-none hidden lg:block" />
       <div aria-hidden="true" className="absolute bottom-[48px] right-[96px] w-12 h-12 bg-surface-container border border-grid-line pointer-events-none hidden lg:block" />
 
-      <div className="relative max-w-[1360px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-xl">
+      <div className="relative max-w-[1360px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-xl z-10">
         <motion.div
           variants={containerVariants}
           initial="hidden"

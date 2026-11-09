@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --color-accent: #255DE0;
+  }
+
   html {
     scroll-behavior: smooth;
     background-color: #F7F7F7;
