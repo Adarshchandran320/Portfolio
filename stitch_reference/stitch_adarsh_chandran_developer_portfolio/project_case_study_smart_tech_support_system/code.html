@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #F7F7F7;
+  }
+  body {
+    overscroll-behavior: none;
+  }
+  main > :first-child { margin-top: 0 !important; }
+  main > :last-child { margin-bottom: 0 !important; }
+}
+::-webkit-scrollbar { display: none; }
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, #E5E5E5 1px, transparent 1px),
+                    linear-gradient(to bottom, #E5E5E5 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f3f3f3",
+          "surface-container": "#eeeeee",
+          "surface-container-high": "#e8e8e8",
+          "surface-container-highest": "#e2e2e2",
+          "surface": "#f7f7f7",
+          "primary": "#111111",
+          "primary-container": "#111111",
+          "on-primary": "#ffffff",
+          "on-primary-container": "#ffffff",
+          "secondary": "#2F6BFF",
+          "secondary-container": "#e9efff",
+          "on-secondary": "#ffffff",
+          "on-secondary-container": "#003cac",
+          "on-surface": "#111111",
+          "on-surface-variant": "#6B6B6B",
+          "outline": "#111111",
+          "outline-variant": "#E5E5E5",
+          "accent-blue": "#2F6BFF",
+          "pill-gray": "#C9C9C9"
+        },
+        borderRadius: {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "2xl": "1rem",
+          "full": "9999px"
+        },
+        spacing: {
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "space-xl": "2.5rem",
+          "space-2xl": "4rem",
+          "space-3xl": "6rem",
+          "gutter": "1.5rem",
+          "margin": "4rem",
+          "margin-mobile": "1.25rem"
+        },
+        fontFamily: {
+          "headline-lg": ["Space Grotesk", "sans-serif"],
+          "headline-md": ["Space Grotesk", "sans-serif"],
+          "headline-sm": ["Space Grotesk", "sans-serif"],
+          "label-caps": ["Space Grotesk", "sans-serif"],
+          "label-code": ["JetBrains Mono", "monospace"],
+          "body-lg": ["Inter", "sans-serif"],
+          "body-md": ["Inter", "sans-serif"],
+          "body-sm": ["Inter", "sans-serif"]
+        }
+      }
+    }
+  };
+</script></head><body class="bg-surface text-on-surface font-body-md text-[15px] min-h-screen selection:bg-accent-blue selection:text-white bg-grid-pattern"><header class="fixed top-0 left-0 right-0 z-50 bg-[#F7F7F7]/90 backdrop-blur-md border-b border-[#E5E5E5]"><div class="h-20 max-w-[1360px] mx-auto px-margin-mobile md:px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm group" data-path="projects" href="#"><span class="font-headline-sm font-extrabold text-xl tracking-tight text-on-surface group-hover:text-accent-blue transition-colors">ADARSH CHANDRAN</span><span class="hidden lg:inline-flex items-center px-3 py-1 rounded-full bg-[#EAEAEA] border border-[#111111] text-[#111111] font-label-code text-[12px] font-semibold">Full Stack • AI</span></a></div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-accent-blue font-bold"><a aria-current="page" class="transition-colors text-accent-blue font-bold text-sm tracking-tight" data-path="projects" href="#">Projects</a><a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-sm" data-path="about" href="#">About</a><a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-sm" data-path="experience-&amp;-skills" href="#">Experience &amp; Skills</a><a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-sm" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-sm"><a class="hidden sm:inline-flex items-center gap-space-xs px-4 py-1.5 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] text-[#111111] hover:bg-[#b8b8b8] transition-all font-label-code text-[12px] font-semibold" href="#"><span class="material-symbols-outlined text-[16px]">download</span><span>Resume</span></a><a aria-label="GitHub Profile" class="w-9 h-9 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] text-[#111111] hover:bg-[#b8b8b8] flex items-center justify-center transition-all" href="https://github.com" rel="noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">code</span></a><a aria-label="LinkedIn Profile" class="w-9 h-9 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] text-[#111111] hover:bg-[#b8b8b8] flex items-center justify-center transition-all" href="https://linkedin.com" rel="noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">share</span></a><a class="inline-flex items-center gap-space-xs px-5 py-2 rounded-full bg-[#111111] text-white hover:bg-accent-blue transition-all font-body-sm text-sm font-bold shadow-sm" data-path="contact" href="#"><span class="hidden xs:inline">Let's Talk</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><div class="w-8 h-8 rounded-full bg-[#111111] text-white flex items-center justify-center shrink-0 border border-[#111111]"><span class="material-symbols-outlined text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-transparent min-h-screen"><div class="flex flex-col w-full">
+<div class="relative w-full max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<!-- 1. Case Study Header -->
+<header class="pt-space-xl pb-space-2xl">
+<!-- Breadcrumb & Tag Row -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-lg">
+<div class="flex items-center gap-space-xs font-label-code text-xs text-on-surface-variant font-medium">
+<a class="hover:text-accent-blue transition-colors flex items-center gap-1 font-semibold text-[#111111]" data-path="projects" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Projects</span>
+</a>
+<span class="text-[#c4c4c4]">/</span>
+<span class="text-on-surface font-semibold">Smart Tech Support System</span>
+</div>
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFFFF] border-[1.5px] border-[#111111] text-[#111111] font-label-code text-xs font-bold shadow-sm">
+<span class="w-2 h-2 rounded-full bg-accent-blue"></span>
+<span>AI &amp; Full Stack Engineering • 2024</span>
+</div>
+</div>
+<!-- Massive Typographic Headline -->
+<div class="max-w-5xl mb-space-lg">
+<h1 class="font-headline-lg text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#111111] leading-[1.08] mb-space-md">
+          Smart Tech Support System: Autonomous RAG Knowledge Base &amp; Ticket Triage
+        </h1>
+<p class="font-body-lg text-lg text-on-surface-variant max-w-3xl leading-relaxed">
+          An intelligent, high-concurrency customer support platform integrating vector-retrieval RAG, automated ticket routing, and real-time agent-customer collaboration.
+        </p>
+</div>
+<!-- Action Buttons Row -->
+<div class="flex flex-wrap items-center gap-space-md pt-space-sm pb-space-xl">
+<a class="inline-flex items-center gap-space-sm px-7 py-3 rounded-full bg-[#111111] text-white hover:bg-accent-blue transition-all font-body-md text-base font-bold shadow-md group" href="https://demo.example.com" rel="noreferrer" target="_blank">
+<span>Launch Live Demo</span>
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">arrow_outward</span>
+</a>
+<a class="inline-flex items-center gap-space-sm px-7 py-3 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] text-[#111111] hover:bg-[#b8b8b8] transition-all font-body-md text-base font-semibold shadow-sm" href="https://github.com" rel="noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]">code</span>
+<span>View Repository</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">open_in_new</span>
+</a>
+</div>
+<!-- Quick Metadata Grid (Bento Matrix) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md pt-space-md">
+<div class="rounded-2xl bg-white border border-[#111111] p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<span class="font-label-caps text-xs uppercase text-on-surface-variant tracking-wider font-bold block mb-space-sm">Role &amp; Ownership</span>
+<div class="font-headline-sm text-xl text-[#111111] font-bold leading-snug">Lead Full Stack &amp; AI Architect</div>
+<span class="font-body-sm text-sm text-on-surface-variant mt-space-sm">End-to-end systems design, API &amp; LLM orchestrations</span>
+</div>
+<div class="rounded-2xl bg-white border border-[#111111] p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<span class="font-label-caps text-xs uppercase text-on-surface-variant tracking-wider font-bold block mb-space-sm">Timeline</span>
+<div class="font-headline-sm text-xl text-[#111111] font-bold leading-snug">3 Months</div>
+<span class="font-body-sm text-sm text-on-surface-variant mt-space-sm">Rapid prototyping through to cloud production load-testing</span>
+</div>
+<div class="rounded-2xl bg-white border border-[#111111] p-space-lg flex flex-col justify-between lg:col-span-2 shadow-sm hover:shadow-md transition-shadow">
+<span class="font-label-caps text-xs uppercase text-on-surface-variant tracking-wider font-bold block mb-space-sm">Core Engineering Stack</span>
+<div class="flex flex-wrap gap-2 mt-space-xs">
+<span class="px-3 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">Python 3.11</span>
+<span class="px-3 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">Django REST</span>
+<span class="px-3 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">React 18</span>
+<span class="px-3 py-1 rounded-full bg-accent-blue/10 border border-accent-blue text-accent-blue font-label-code text-xs font-bold">OpenAI GPT-4o</span>
+<span class="px-3 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">ChromaDB</span>
+<span class="px-3 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">LangChain</span>
+<span class="px-3 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">WebSockets</span>
+<span class="px-3 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">PostgreSQL</span>
+<span class="px-3 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">Docker</span>
+</div>
+</div>
+</div>
+</header>
+<!-- 2. Overview & Key Metrics Banner -->
+<section class="py-space-xl">
+<div class="rounded-2xl bg-white border border-[#111111] p-space-xl md:p-space-2xl relative shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-xl">
+<div class="max-w-md">
+<span class="font-label-caps text-xs uppercase text-accent-blue font-bold tracking-widest block mb-space-xs">Measured Production Impact</span>
+<h2 class="font-headline-md text-2xl md:text-3xl text-[#111111] font-bold tracking-tight">Performance benchmarked under simulated 10k monthly active queries.</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-lg lg:gap-space-xl flex-1">
+<div class="flex flex-col gap-1 p-space-md rounded-xl bg-[#F7F7F7] border border-[#E5E5E5]">
+<span class="font-headline-lg text-4xl text-[#111111] font-extrabold tracking-tight">68%</span>
+<span class="font-body-md text-sm text-[#111111] font-bold">Faster Response</span>
+<span class="font-body-sm text-xs text-on-surface-variant">Reduction in mean time to initial accurate reply</span>
+</div>
+<div class="flex flex-col gap-1 p-space-md rounded-xl bg-[#F7F7F7] border border-[#E5E5E5]">
+<span class="font-headline-lg text-4xl text-accent-blue font-extrabold tracking-tight">82%</span>
+<span class="font-body-md text-sm text-[#111111] font-bold">Retrieval Hit Rate</span>
+<span class="font-body-sm text-xs text-on-surface-variant">Direct first-pass accuracy from local ChromaDB context</span>
+</div>
+<div class="flex flex-col gap-1 p-space-md rounded-xl bg-[#F7F7F7] border border-[#E5E5E5]">
+<span class="font-headline-lg text-4xl text-[#111111] font-extrabold tracking-tight">&lt;1.2s</span>
+<span class="font-body-md text-sm text-[#111111] font-bold">Query Latency</span>
+<span class="font-body-sm text-xs text-on-surface-variant">Median end-to-end chunk retrieval and embedding score</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. The Problem & Context -->
+<section class="py-space-2xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<div class="lg:col-span-4 sticky top-28">
+<span class="font-label-caps text-xs uppercase text-accent-blue font-bold tracking-widest block mb-space-xs">01 / The Challenge</span>
+<h2 class="font-headline-md text-2xl md:text-3xl text-[#111111] font-extrabold tracking-tight">Support Ticket Fatigue &amp; Delayed Technical Resolution</h2>
+<p class="font-body-md text-sm text-on-surface-variant mt-space-md leading-relaxed">
+            As hyper-growth B2B SaaS solutions scale, customer support queues morph into fragmented bottlenecks, burning out engineering personnel.
+          </p>
+</div>
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<div class="rounded-2xl bg-white border border-[#111111] p-space-xl shadow-sm">
+<h3 class="font-headline-sm text-xl text-[#111111] mb-space-sm font-bold">The Anatomy of Support Breakdown</h3>
+<p class="font-body-md text-sm text-on-surface-variant leading-relaxed mb-space-md">
+              Fast-moving software ecosystems push dozens of code updates every week. When technical documentation lags or exists across disjointed Markdown repos, Google Docs, and Jira tickets, front-line support representatives face crippling cognitive overhead. Over 60% of inbound issues pertain to repetitive configurations (CORS, token expiration, webhook idempotency) that take 4 to 8 hours to reach an engineer.
+            </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-space-sm">
+<div class="p-space-md rounded-xl bg-[#F7F7F7] border border-[#E5E5E5]">
+<div class="flex items-center gap-space-xs text-[#ba1a1a] mb-1">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="font-label-code text-xs font-bold">Manual Triage Inefficiency</span>
+</div>
+<p class="font-body-sm text-xs text-on-surface-variant leading-relaxed">Agents misroute deep infrastructure bugs to billing teams, increasing mean time to resolve (MTTR) by 310%.</p>
+</div>
+<div class="p-space-md rounded-xl bg-[#F7F7F7] border border-[#E5E5E5]">
+<div class="flex items-center gap-space-xs text-accent-blue mb-1">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+<span class="font-label-code text-xs font-bold">Context Blindness</span>
+</div>
+<p class="font-body-sm text-xs text-on-surface-variant leading-relaxed">Customers repeatedly restate their tech stack, API payload errors, and operating environment across handoffs.</p>
+</div>
+</div>
+</div>
+<!-- Inline Technical SVG Flowchart -->
+<div class="rounded-2xl bg-white border border-[#111111] p-space-xl shadow-sm">
+<span class="font-label-caps text-xs uppercase text-on-surface-variant font-bold tracking-wider block mb-space-md">Traditional vs. Autonomous Support Workflow</span>
+<div class="w-full overflow-x-auto pb-2">
+<svg class="w-full min-w-[640px] text-[#111111]" fill="none" viewbox="0 0 800 180" xmlns="http://www.w3.org/2000/svg">
+<!-- Old Way -->
+<rect class="fill-[#F3F3F3] stroke-[#E5E5E5]" height="50" rx="8" stroke-width="1" width="160" x="20" y="20"></rect>
+<text class="fill-[#6B6B6B] text-[12px] font-label-code font-semibold" text-anchor="middle" x="100" y="50">User Submits Ticket</text>
+<path d="M180 45 L240 45" stroke="#C9C9C9" stroke-dasharray="4 4" stroke-width="2"></path>
+<rect class="fill-[#FEE2E2] stroke-[#FCA5A5]" height="50" rx="8" stroke-width="1" width="160" x="240" y="20"></rect>
+<text class="fill-[#B91C1C] text-[12px] font-label-code font-bold" text-anchor="middle" x="320" y="50">Manual Triage (~4h)</text>
+<path d="M400 45 L460 45" stroke="#C9C9C9" stroke-dasharray="4 4" stroke-width="2"></path>
+<rect class="fill-[#F3F3F3] stroke-[#E5E5E5]" height="50" rx="8" stroke-width="1" width="160" x="460" y="20"></rect>
+<text class="fill-[#6B6B6B] text-[12px] font-label-code font-semibold" text-anchor="middle" x="540" y="50">Agent Doc Search</text>
+<path d="M620 45 L680 45" stroke="#C9C9C9" stroke-dasharray="4 4" stroke-width="2"></path>
+<rect class="fill-[#F3F3F3] stroke-[#E5E5E5]" height="50" rx="8" stroke-width="1" width="100" x="680" y="20"></rect>
+<text class="fill-[#6B6B6B] text-[12px] font-label-code font-semibold" text-anchor="middle" x="730" y="50">Resolution</text>
+<!-- New AI Way -->
+<rect class="fill-[#FFFFFF] stroke-[#111111]" height="50" rx="8" stroke-width="1.5" width="160" x="20" y="100"></rect>
+<text class="fill-[#111111] text-[12px] font-label-code font-bold" text-anchor="middle" x="100" y="130">Live User Stream</text>
+<path d="M180 125 L240 125" stroke="#2F6BFF" stroke-width="2"></path>
+<rect class="fill-[#EFF6FF] stroke-[#2F6BFF]" height="50" rx="8" stroke-width="1.5" width="160" x="240" y="100"></rect>
+<text class="fill-[#2F6BFF] text-[12px] font-label-code font-bold" text-anchor="middle" x="320" y="130">RAG Retrieval (&lt;1s)</text>
+<path d="M400 125 L460 125" stroke="#2F6BFF" stroke-width="2"></path>
+<rect class="fill-[#111111] stroke-[#111111]" height="50" rx="8" stroke-width="1.5" width="160" x="460" y="100"></rect>
+<text class="fill-[#FFFFFF] text-[12px] font-label-code font-bold" text-anchor="middle" x="540" y="130">Copilot Draft + Route</text>
+<path d="M620 125 L680 125" stroke="#2F6BFF" stroke-width="2"></path>
+<rect class="fill-[#EFF6FF] stroke-[#2F6BFF]" height="50" rx="8" stroke-width="1.5" width="100" x="680" y="100"></rect>
+<text class="fill-[#2F6BFF] text-[12px] font-label-code font-bold" text-anchor="middle" x="730" y="130">Instant Fix</text>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. What I Built (Architecture & Solution) -->
+<section class="py-space-2xl">
+<div class="flex flex-col gap-space-xs mb-space-xl">
+<span class="font-label-caps text-xs uppercase text-accent-blue font-bold tracking-widest">02 / System Architecture</span>
+<h2 class="font-headline-lg text-3xl md:text-4xl text-[#111111] font-extrabold tracking-tight">The Three-Pillar High-Concurrency Architecture</h2>
+<p class="font-body-lg text-base text-on-surface-variant max-w-2xl leading-relaxed">
+          Engineered to split the cognitive load between deterministic vector similarity retrieval, asynchronous LLM classification, and bi-directional WebSocket messaging.
+        </p>
+</div>
+<!-- Bento Architecture Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Component A -->
+<div class="rounded-2xl bg-white border border-[#111111] p-space-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div>
+<div class="w-12 h-12 rounded-xl bg-[#F7F7F7] border border-[#111111] text-[#111111] flex items-center justify-center mb-space-lg">
+<span class="material-symbols-outlined text-[26px]">database</span>
+</div>
+<span class="font-label-caps text-xs uppercase text-accent-blue font-bold block mb-space-xs">Engine A</span>
+<h3 class="font-headline-sm text-xl text-[#111111] font-bold mb-space-sm">Semantic Vector Retrieval Engine</h3>
+<p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">
+              Automated ingestion pipeline parsing developer Markdown, OpenAPI specs, and internal knowledge bases. Employs recursive chunking with a 500-token window and 50-token overlap, stored in ChromaDB vector space with cosine distance metric for precision grounding.
+            </p>
+</div>
+<div class="pt-space-lg mt-space-lg border-t border-[#E5E5E5] flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">ChromaDB</span>
+<span class="px-2.5 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">text-embedding-3</span>
+<span class="px-2.5 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">LangChain</span>
+</div>
+</div>
+<!-- Component B -->
+<div class="rounded-2xl bg-white border border-[#111111] p-space-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div>
+<div class="w-12 h-12 rounded-xl bg-[#F7F7F7] border border-[#111111] text-[#111111] flex items-center justify-center mb-space-lg">
+<span class="material-symbols-outlined text-[26px]">alt_route</span>
+</div>
+<span class="font-label-caps text-xs uppercase text-accent-blue font-bold block mb-space-xs">Engine B</span>
+<h3 class="font-headline-sm text-xl text-[#111111] font-bold mb-space-sm">Intelligent Ticket Queue Router</h3>
+<p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">
+              Asynchronous worker daemon executing prompt-based categorization. Automatically scores ticket urgency, technical domain (Database, Auth, Frontend, Billing), and customer sentiment score (-1.0 to +1.0) before assigning to the specialist with lowest queue saturation.
+            </p>
+</div>
+<div class="pt-space-lg mt-space-lg border-t border-[#E5E5E5] flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">Celery Async</span>
+<span class="px-2.5 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">GPT-4o Output</span>
+<span class="px-2.5 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">Redis Cache</span>
+</div>
+</div>
+<!-- Component C -->
+<div class="rounded-2xl bg-white border border-[#111111] p-space-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div>
+<div class="w-12 h-12 rounded-xl bg-[#F7F7F7] border border-[#111111] text-[#111111] flex items-center justify-center mb-space-lg">
+<span class="material-symbols-outlined text-[26px]">devices</span>
+</div>
+<span class="font-label-caps text-xs uppercase text-accent-blue font-bold block mb-space-xs">Engine C</span>
+<h3 class="font-headline-sm text-xl text-[#111111] font-bold mb-space-sm">Tri-Modal User Experience</h3>
+<p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">
+              Three purpose-built React interfaces tailored to customer, human agent, and team leadership. Real-time synchronicity achieved using Django Channels over WebSockets with zero polling latency and instant typing states.
+            </p>
+</div>
+<div class="pt-space-lg mt-space-lg border-t border-[#E5E5E5] flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">Django Channels</span>
+<span class="px-2.5 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">React 18 State</span>
+<span class="px-2.5 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-semibold">Tailwind CSS</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Visual Showcase & High-Fidelity UI Mockups -->
+<section class="py-space-2xl">
+<div class="flex flex-col gap-space-xs mb-space-xl">
+<span class="font-label-caps text-xs uppercase text-accent-blue font-bold tracking-widest">03 / Interface Design &amp; Workflows</span>
+<h2 class="font-headline-lg text-3xl md:text-4xl text-[#111111] font-extrabold tracking-tight">Precision Workspaces Built for Speed</h2>
+</div>
+<!-- Mockup Card 1: Agent Workspace Split-View -->
+<div class="mb-space-xl rounded-2xl bg-white border border-[#111111] p-space-lg md:p-space-xl overflow-hidden shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md mb-space-lg">
+<div>
+<span class="px-3 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-bold">SCREEN 01</span>
+<h3 class="font-headline-sm text-xl text-[#111111] font-bold mt-space-xs">Agent Split-View Workspace with AI Copilot</h3>
+</div>
+<p class="font-body-sm text-sm text-on-surface-variant max-w-lg">
+            Left pane hosts live WebSocket customer chat; right pane automatically streams GPT-4o suggested answers with source document confidence scores, citations, and one-click injection.
+          </p>
+</div>
+<!-- Realistic UI Construction of the Agent Split View -->
+<div class="w-full rounded-xl bg-[#F7F7F7] border border-[#E5E5E5] p-space-md md:p-space-lg">
+<!-- Window bar -->
+<div class="flex items-center justify-between pb-space-sm mb-space-md border-b border-[#E5E5E5] text-on-surface-variant font-label-code text-xs">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#FF5F56] border border-black/20"></span>
+<span class="w-3 h-3 rounded-full bg-[#FFBD2E] border border-black/20"></span>
+<span class="w-3 h-3 rounded-full bg-[#27C93F] border border-black/20"></span>
+<span class="ml-2 text-[#111111] font-semibold">agent.workspace.internal/ticket/TK-8942</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="text-accent-blue font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-accent-blue"></span> Live WebSocket Connected</span>
+<span class="text-on-surface-variant font-medium">SLA: 14m remaining</span>
+</div>
+</div>
+<!-- Split View Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Left: Customer Conversation -->
+<div class="lg:col-span-7 rounded-xl bg-white border border-[#E5E5E5] p-space-md flex flex-col justify-between min-h-[380px]">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-[#F0F0F0]">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-[#F3F3F3] border border-[#111111] flex items-center justify-center font-bold text-xs text-[#111111]">JD</div>
+<div>
+<div class="font-label-code text-xs font-bold text-[#111111]">John Doe (DevOps Lead @ CloudCorp)</div>
+<div class="text-on-surface-variant text-xs">Ticket: 502 Bad Gateway during Webhook Retry</div>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-[#FEE2E2] border border-[#EF4444] text-[#B91C1C] font-label-code text-[11px] font-bold">P1 - Urgent</span>
+</div>
+<!-- Chat bubble customer -->
+<div class="flex flex-col gap-1 max-w-[85%] self-start">
+<div class="p-space-md rounded-2xl bg-[#F7F7F7] border border-[#E5E5E5] text-[#111111] font-body-sm text-sm">
+                    Hey team, we're seeing sporadic 502 errors when sending webhook bursts above 250 req/sec. Does the ingress queue throttle payloads or are we dropping TLS handshakes?
+                  </div>
+<span class="text-on-surface-variant font-label-code text-[11px]">10:42 AM • Customer</span>
+</div>
+<!-- Chat bubble agent -->
+<div class="flex flex-col gap-1 max-w-[85%] self-end items-end">
+<div class="p-space-md rounded-2xl bg-[#111111] text-white font-body-sm text-sm font-medium">
+                    Looking into this now John! Inspecting your API tenant pool metrics.
+                  </div>
+<span class="text-on-surface-variant font-label-code text-[11px]">10:43 AM • You</span>
+</div>
+</div>
+<!-- Input bar -->
+<div class="mt-space-md pt-space-sm border-t border-[#F0F0F0] flex items-center gap-space-sm">
+<input class="flex-1 bg-[#F7F7F7] border border-[#E5E5E5] rounded-full px-4 py-2 font-body-sm text-sm text-[#111111] placeholder:text-on-surface-variant focus:outline-none focus:border-[#111111]" placeholder="Type a response or press Tab to accept Copilot draft..." type="text"/>
+<button class="px-5 py-2 rounded-full bg-[#111111] text-white font-label-code text-xs font-bold hover:bg-accent-blue transition-colors">Send</button>
+</div>
+</div>
+<!-- Right: AI Copilot RAG Insights -->
+<div class="lg:col-span-5 rounded-xl bg-white border border-[#E5E5E5] p-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs text-[#111111]">
+<span class="material-symbols-outlined text-[20px] text-accent-blue">smart_toy</span>
+<span class="font-label-code text-xs font-bold">AI Copilot Grounded Suggestion</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-accent-blue text-accent-blue font-label-code text-[11px] font-bold">94% Match</span>
+</div>
+<div class="p-space-md rounded-xl bg-[#F7F7F7] border border-[#E5E5E5] mb-space-md">
+<div class="font-label-caps text-[11px] uppercase text-on-surface-variant font-bold mb-1">Generated Draft Response</div>
+<p class="font-body-sm text-xs text-[#111111] leading-relaxed">
+                    "Hi John, by default our standard ingress proxy limits burst rates to 200 req/sec per token bucket. To resolve the 502 dropped sockets, enable exponential backoff headers or upgrade the pool to dedicated worker concurrency in your config YAML under <code class="bg-[#FFFFFF] border border-[#E5E5E5] px-1 py-0.5 rounded text-accent-blue font-semibold">rate_limit_profile: high_throughput</code>."
+                  </p>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-[11px] uppercase text-on-surface-variant font-bold">Referenced Knowledge Chunks</span>
+<div class="p-2 rounded-lg bg-[#F7F7F7] border border-[#E5E5E5] flex items-center justify-between text-xs">
+<span class="font-label-code text-[#111111] truncate font-medium">docs/networking/ingress-limits.md</span>
+<span class="text-accent-blue font-label-code shrink-0 font-bold">Score: 0.94</span>
+</div>
+<div class="p-2 rounded-lg bg-[#F7F7F7] border border-[#E5E5E5] flex items-center justify-between text-xs">
+<span class="font-label-code text-[#111111] truncate font-medium">architecture/rate-limiting-strategies.pdf</span>
+<span class="text-accent-blue font-label-code shrink-0 font-bold">Score: 0.88</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex items-center gap-space-sm border-t border-[#F0F0F0] mt-space-md">
+<button class="flex-1 py-2.5 rounded-full bg-[#111111] text-white hover:bg-accent-blue transition-colors font-label-code text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Insert Draft to Chat</span>
+</button>
+<button class="w-9 h-9 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] text-[#111111] hover:bg-[#b8b8b8] flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Screen Grid: Ingestion & Customer Portal -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Mockup Card 2: Knowledge Base Vector Pipeline -->
+<div class="rounded-2xl bg-white border border-[#111111] p-space-lg flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-3 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-bold">SCREEN 02</span>
+<span class="font-label-code text-xs text-on-surface-variant font-medium">Admin Console</span>
+</div>
+<h3 class="font-headline-sm text-xl text-[#111111] font-bold mb-space-xs">Vector Ingestion &amp; Chunk Inspector</h3>
+<p class="font-body-sm text-sm text-on-surface-variant mb-space-md leading-relaxed">
+              Real-time visualization of documents being parsed, chunked, embedded via OpenAI, and indexed in ChromaDB collections with token density analysis.
+            </p>
+<div class="rounded-xl bg-[#F7F7F7] border border-[#E5E5E5] p-space-md font-label-code text-xs text-[#111111] flex flex-col gap-2">
+<div class="flex items-center justify-between text-on-surface-variant text-[11px] pb-1 border-b border-[#E5E5E5]">
+<span class="font-bold text-[#111111]">COLLECTION: core_api_v4</span>
+<span class="text-accent-blue font-bold">Indexed (4,180 Chunks)</span>
+</div>
+<div class="bg-white border border-[#E5E5E5] p-2.5 rounded-lg text-xs leading-relaxed text-on-surface-variant">
+<span class="text-accent-blue font-bold">CHUNK #4812</span> [tokens: 488] [cosine_dist: 0.12]<br/>
+<span class="text-[#111111]">"Webhook endpoints returning HTTP 5xx codes will be placed into a dead-letter queue (DLQ) after 5 exponential retry intervals..."</span>
+</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant pt-1">
+<span>Embedding Time: 114ms</span>
+<span class="font-semibold text-[#111111]">Dim: 1536-Float32</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-md border-t border-[#E5E5E5] flex items-center justify-between text-on-surface-variant font-label-code text-xs">
+<span>Automated Daily Cron Sync</span>
+<span class="text-accent-blue font-bold">99.98% Accuracy</span>
+</div>
+</div>
+<!-- Mockup Card 3: Customer Portal Instant Answer -->
+<div class="rounded-2xl bg-white border border-[#111111] p-space-lg flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-3 py-1 rounded-full bg-[#F3F3F3] border border-[#111111] text-[#111111] font-label-code text-xs font-bold">SCREEN 03</span>
+<span class="font-label-code text-xs text-on-surface-variant font-medium">Public Client View</span>
+</div>
+<h3 class="font-headline-sm text-xl text-[#111111] font-bold mb-space-xs">Self-Service AI Concierge</h3>
+<p class="font-body-sm text-sm text-on-surface-variant mb-space-md leading-relaxed">
+              Instant markdown rendering with copyable code snippets, citation tooltips, and a zero-friction escalation toggle if the customer requires live human engineering intervention.
+            </p>
+<div class="rounded-xl bg-[#F7F7F7] border border-[#E5E5E5] p-space-md flex flex-col gap-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-accent-blue"></span>
+<span class="font-label-code text-xs text-[#111111] font-bold">Autonomous Assistant Output</span>
+</div>
+<div class="rounded-lg bg-white border border-[#E5E5E5] p-space-sm text-xs text-[#111111]">
+<p class="mb-2 font-medium">Run this cURL command to verify your HMAC signing header before re-attempting webhook verification:</p>
+<div class="rounded bg-[#F7F7F7] border border-[#E5E5E5] p-2 font-label-code text-xs text-accent-blue overflow-x-auto font-semibold">
+                  curl -X POST https://api.service.io/v1/auth/verify -H "X-Signature-256: e3b0c44..."
+                </div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<button class="text-on-surface-variant hover:text-[#111111] font-label-code text-xs flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px]">thumb_up</span> Helpful (34)
+                </button>
+<button class="text-accent-blue hover:underline font-label-code text-xs flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[14px]">person</span> Escalate to Human Engineer
+                </button>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-md border-t border-[#E5E5E5] flex items-center justify-between text-on-surface-variant font-label-code text-xs">
+<span>Customer CSAT Rating</span>
+<span class="text-accent-blue font-bold">4.85 / 5.00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Technical Challenges & Engineering Trade-offs -->
+<section class="py-space-2xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<div class="lg:col-span-4">
+<span class="font-label-caps text-xs uppercase text-accent-blue font-bold tracking-widest block mb-space-xs">04 / Deep Engineering</span>
+<h2 class="font-headline-md text-2xl md:text-3xl text-[#111111] font-extrabold tracking-tight">Hard Challenges &amp; Trade-off Decided</h2>
+<p class="font-body-md text-sm text-on-surface-variant mt-space-md leading-relaxed">
+            Production LLM deployment is fraught with non-deterministic behavior. Here is how I defended reliability at scale.
+          </p>
+</div>
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Challenge 1 -->
+<div class="rounded-2xl bg-white border border-[#111111] p-space-xl shadow-sm">
+<div class="flex items-center gap-space-sm mb-space-sm">
+<span class="w-8 h-8 rounded-full bg-[#111111] text-white flex items-center justify-center font-label-code text-xs font-bold">1</span>
+<h3 class="font-headline-sm text-xl text-[#111111] font-bold">Combating LLM Hallucinations with Grounding Thresholds</h3>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant leading-relaxed mb-space-md">
+              Generic RAG often forces generation even when the retrieved context is marginally relevant. For mission-critical technical issues, a confidently wrong answer is worse than no answer.
+            </p>
+<div class="p-space-md rounded-xl bg-[#F7F7F7] border border-[#E5E5E5] flex flex-col gap-space-xs font-label-code text-xs text-[#111111]">
+<span class="text-accent-blue font-bold">// Solution Strategy: Dual-Gated Verification</span>
+<p class="text-xs text-on-surface-variant font-body-sm leading-relaxed">
+                I implemented a hard cosine similarity cutoff (&gt;0.78). If retrieved chunks fail this threshold, the model is strictly prohibited from guessing. Instead, it triggers a fallback response citing specific missing docs and smoothly triggers the triage router to assign a human specialist.
+              </p>
+</div>
+</div>
+<!-- Challenge 2 -->
+<div class="rounded-2xl bg-white border border-[#111111] p-space-xl shadow-sm">
+<div class="flex items-center gap-space-sm mb-space-sm">
+<span class="w-8 h-8 rounded-full bg-[#111111] text-white flex items-center justify-center font-label-code text-xs font-bold">2</span>
+<h3 class="font-headline-sm text-xl text-[#111111] font-bold">WebSocket Lifecycle &amp; Connection Storms</h3>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant leading-relaxed mb-space-md">
+              During high concurrency spikes, hundreds of simultaneous client connections streaming LLM chunk-by-chunk tokens strained worker memory and caused dropped heartbeats in Django Channels ASGI workers.
+            </p>
+<div class="p-space-md rounded-xl bg-[#F7F7F7] border border-[#E5E5E5] flex flex-col gap-space-xs font-label-code text-xs text-[#111111]">
+<span class="text-accent-blue font-bold">// Solution Strategy: Redis Layer Pub/Sub &amp; Debounced Token Buffering</span>
+<p class="text-xs text-on-surface-variant font-body-sm leading-relaxed">
+                Decoupled the LLM streaming thread from the WebSocket client consumer. Tokens are grouped into 40ms buffers via Redis Pub/Sub channels before transmission, reducing WebSocket frame overhead by 73% while retaining a silky smooth real-time perceptual typing appearance.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Key Outcomes & Learning Takeaways -->
+<section class="py-space-2xl">
+<div class="rounded-2xl bg-white border border-[#111111] p-space-xl md:p-space-2xl shadow-sm">
+<span class="font-label-caps text-xs uppercase text-accent-blue font-bold tracking-widest block mb-space-xs">05 / Key Takeaways</span>
+<h2 class="font-headline-md text-2xl md:text-3xl text-[#111111] font-extrabold mb-space-lg">What This Project Demonstrated</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-[#F7F7F7] border border-[#E5E5E5]">
+<span class="font-label-code text-xs text-accent-blue font-bold">01 / Full-Stack Rigor</span>
+<h4 class="font-body-lg text-base text-[#111111] font-bold">Bridging Classic Backends with AI</h4>
+<p class="font-body-sm text-xs text-on-surface-variant leading-relaxed">
+              Showcased the architectural maturity of combining bulletproof Django REST backends, robust relational schemas, and asynchronous job queues with modern agentic workflows.
+            </p>
+</div>
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-[#F7F7F7] border border-[#E5E5E5]">
+<span class="font-label-code text-xs text-accent-blue font-bold">02 / Performance Pragmatism</span>
+<h4 class="font-body-lg text-base text-[#111111] font-bold">Latency-First Vector Design</h4>
+<p class="font-body-sm text-xs text-on-surface-variant leading-relaxed">
+              Proved that intelligent chunk sizing, localized vector embeddings, and strict token-budget prompt engineering outperform brute-force LLM context windows in speed and operational cost.
+            </p>
+</div>
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-[#F7F7F7] border border-[#E5E5E5]">
+<span class="font-label-code text-xs text-accent-blue font-bold">03 / Human-in-the-Loop UX</span>
+<h4 class="font-body-lg text-base text-[#111111] font-bold">Empowering Humans, Not Replacing</h4>
+<p class="font-body-sm text-xs text-on-surface-variant leading-relaxed">
+              Built interfaces where AI acts as a high-velocity copilot for tier-one support staff, elevating human productivity without subjecting users to uncapped hallucination hazards.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. Next Project Navigation Footer (Hampus Style) -->
+<nav aria-label="Next Case Study" class="py-space-3xl">
+<div class="rounded-2xl bg-white border border-[#111111] p-space-xl md:p-space-2xl hover:border-accent-blue transition-all group cursor-pointer shadow-sm hover:shadow-md">
+<a class="flex flex-col md:flex-row md:items-center justify-between gap-space-lg" data-path="projects" href="#">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-xs uppercase text-on-surface-variant font-bold tracking-wider flex items-center gap-2">
+<span>Next Flagship Case Study</span>
+<span class="material-symbols-outlined text-[16px] text-accent-blue">arrow_forward</span>
+</span>
+<h3 class="font-headline-lg text-2xl md:text-3xl text-[#111111] font-extrabold group-hover:text-accent-blue transition-colors">
+              Healthcare Management Solution
+            </h3>
+<p class="font-body-md text-sm text-on-surface-variant max-w-xl">
+              HIPAA-compliant patient record indexing, predictive appointment scheduling, and automated clinical summaries.
+            </p>
+</div>
+<div class="w-14 h-14 rounded-full bg-[#111111] text-white flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-accent-blue transition-all shadow-sm">
+<span class="material-symbols-outlined text-[28px]">arrow_forward</span>
+</div>
+</a>
+</div>
+</nav>
+</div>
+</div></main><footer class="w-full bg-[#F7F7F7] border-t border-[#E5E5E5] pt-space-3xl pb-space-2xl"><div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-2xl"><div class="rounded-2xl bg-white border border-[#111111] p-space-xl md:p-space-2xl flex flex-col md:flex-row md:items-center justify-between gap-space-xl shadow-sm"><div class="max-w-2xl"><span class="font-label-caps text-xs uppercase text-accent-blue font-bold tracking-widest block mb-space-sm">Collaborate</span><h2 class="font-headline-md text-2xl md:text-3xl text-[#111111] font-extrabold tracking-tight">Have an AI or Full-Stack project in mind? Let's build something extraordinary.</h2></div><a class="inline-flex items-center justify-center gap-space-sm px-8 py-3.5 rounded-full bg-[#111111] text-white hover:bg-accent-blue transition-all font-body-md text-base font-bold shrink-0 shadow-md" data-path="contact" href="#"><span>Start a Conversation</span><span class="material-symbols-outlined text-[20px]">arrow_outward</span></a></div><div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg pt-space-lg text-on-surface-variant"><div class="flex flex-col gap-space-xs"><span class="font-label-code text-xs text-[#111111] font-bold">adarsh.chandran.dev@gmail.com</span><span class="font-body-sm text-xs text-on-surface-variant">© 2025 Adarsh Chandran. Built with Python &amp; AI spirit.</span></div><div class="flex items-center gap-space-lg font-body-sm text-sm"><a class="hover:text-accent-blue transition-colors text-on-surface-variant font-medium" data-path="projects" href="#">Projects</a><a class="hover:text-accent-blue transition-colors text-on-surface-variant font-medium" data-path="about" href="#">About</a><a class="hover:text-accent-blue transition-colors text-on-surface-variant font-medium" data-path="experience-&amp;-skills" href="#">Skills</a><a class="hover:text-accent-blue transition-colors text-on-surface-variant font-medium" data-path="contact" href="#">Contact</a><a class="hover:text-accent-blue transition-colors text-on-surface-variant font-medium" href="https://github.com" rel="noreferrer" target="_blank">GitHub</a><a class="hover:text-accent-blue transition-colors text-on-surface-variant font-medium" href="https://linkedin.com" rel="noreferrer" target="_blank">LinkedIn</a></div></div></div></footer></body></html>

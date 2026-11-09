@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="100%" height="100%">
+  <rect width="800" height="1000" fill="#111111"/>
+  <!-- Geometric Drafting Grid -->
+  <defs>
+    <pattern id="grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#222222" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#grid1)"/>
+  
+  <!-- Outer Frame -->
+  <rect x="40" y="40" width="720" height="920" fill="none" stroke="#333333" stroke-width="2"/>
+  <rect x="48" y="48" width="704" height="904" fill="none" stroke="#2F6BFF" stroke-width="1" stroke-dasharray="4 4"/>
+  
+  <!-- Corner Markers -->
+  <rect x="36" y="36" width="10" height="10" fill="#FFFFFF"/>
+  <rect x="754" y="36" width="10" height="10" fill="#FFFFFF"/>
+  <rect x="36" y="954" width="10" height="10" fill="#FFFFFF"/>
+  <rect x="754" y="954" width="10" height="10" fill="#FFFFFF"/>
+
+  <!-- Content -->
+  <text x="80" y="140" fill="#2F6BFF" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700" letter-spacing="4">// CANVA • AFFINITY DESIGNER</text>
+  <text x="80" y="240" fill="#FFFFFF" font-family="'Space Grotesk', sans-serif" font-size="64" font-weight="800" letter-spacing="-1">HACKLAB 24</text>
+  <text x="80" y="310" fill="#AAAAAA" font-family="'Space Grotesk', sans-serif" font-size="32" font-weight="600">TECH INVITATIONAL</text>
+
+  <!-- Graphic Elements -->
+  <circle cx="400" cy="540" r="160" fill="none" stroke="#2F6BFF" stroke-width="3"/>
+  <circle cx="400" cy="540" r="120" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="6 6"/>
+  <line x1="200" y1="540" x2="600" y2="540" stroke="#333333" stroke-width="2"/>
+  <line x1="400" y1="340" x2="400" y2="740" stroke="#333333" stroke-width="2"/>
+  <polygon points="400,480 460,570 340,570" fill="none" stroke="#2F6BFF" stroke-width="2"/>
+
+  <!-- Placeholder Banner -->
+  <rect x="80" y="780" width="640" height="100" rx="8" fill="#1C1C1C" stroke="#2F6BFF" stroke-width="1.5"/>
+  <text x="400" y="825" fill="#FFFFFF" font-family="'Space Grotesk', sans-serif" font-size="20" font-weight="700" text-anchor="middle">PLACEHOLDER POSTER WORK</text>
+  <text x="400" y="855" fill="#888888" font-family="'JetBrains Mono', monospace" font-size="14" text-anchor="middle">Awaiting final high-resolution Canva/Affinity export</text>
+  
+  <text x="80" y="930" fill="#666666" font-family="'JetBrains Mono', monospace" font-size="13">ASPECT: 4:5 • VECTOR MOCKUP // ADARSH CHANDRAN</text>
+</svg>

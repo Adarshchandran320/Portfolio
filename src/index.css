@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7F7F7;
+    color: #111111;
+  }
+
+  body {
+    background-color: #F7F7F7;
+    color: #111111;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F7F7F7;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C9C9C9;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #111111;
+  }
+}
+
+@layer utilities {
+  /* Geometric 48px square grid background with 1px lines */
+  .grid-bg {
+    background-color: #F7F7F7;
+    background-image: 
+      linear-gradient(to right, #E5E5E5 1px, transparent 1px),
+      linear-gradient(to bottom, #E5E5E5 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Subtle card elevation shadow */
+  .poster-shadow {
+    box-shadow: 4px 4px 0px 0px #111111;
+  }
+  
+  .poster-shadow-sm {
+    box-shadow: 2px 2px 0px 0px #111111;
+  }
+}

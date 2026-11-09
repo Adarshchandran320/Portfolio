@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="100%" height="100%" fill="none">
+  <rect width="400" height="500" fill="#E1E6F5"/>
+  <rect x="20" y="20" width="360" height="460" stroke="#2F6BFF" stroke-width="1.5" stroke-dasharray="4 4"/>
+  
+  <rect x="16" y="16" width="8" height="8" fill="#2F6BFF"/>
+  <rect x="376" y="16" width="8" height="8" fill="#2F6BFF"/>
+  <rect x="16" y="476" width="8" height="8" fill="#2F6BFF"/>
+  <rect x="376" y="476" width="8" height="8" fill="#2F6BFF"/>
+
+  <!-- Fluid wave abstract lines -->
+  <path d="M40 240 Q 120 160, 200 240 T 360 240" stroke="#111111" stroke-width="3" fill="none"/>
+  <path d="M40 260 Q 120 180, 200 260 T 360 260" stroke="#2F6BFF" stroke-width="2" fill="none"/>
+  <path d="M40 280 Q 120 200, 200 280 T 360 280" stroke="#6B6B6B" stroke-width="1.5" fill="none"/>
+
+  <text x="40" y="80" font-family="'Space Grotesk', sans-serif" font-size="26" font-weight="800" fill="#111111" letter-spacing="-1">COGNITIVE INTERFACES</text>
+  <text x="40" y="105" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#2F6BFF" letter-spacing="1.5">AI SYMPOSIUM BRANDING</text>
+
+  <rect x="35" y="380" width="330" height="50" rx="8" fill="#111111"/>
+  <text x="200" y="410" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">PLACEHOLDER • AFFINITY / FIGMA</text>
+  <text x="200" y="445" font-family="'Inter', sans-serif" font-size="11" fill="#6B6B6B" text-anchor="middle">Replace with high-res export in /public/design/</text>
+</svg>

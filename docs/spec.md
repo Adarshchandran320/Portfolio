@@ -1,0 +1,315 @@
+# Technical Specification: Adarsh Chandran Portfolio
+
+## 1. Architecture Overview
+- **Type**: Single Page Application (SPA) deployed statically (Vercel SPA compatible).
+- **Core Framework**: React 18 / 19 + Vite.
+- **Routing**: `react-router-dom` (`BrowserRouter`) with `vercel.json` rewrite (`"source": "/(.*)", "destination": "/index.html"`).
+- **Styling**: Tailwind CSS with custom theme tokens mapped directly to the Stitch design specifications.
+- **Animations**: `framer-motion` for fluid page transitions, staggered section reveals, and micro-interactions respecting `prefers-reduced-motion`.
+- **Icons**: Inline SVG / Material Symbols Outlined styled via Tailwind utility classes.
+- **Form Handling**: Asynchronous fetch dispatch to Formspree (`https://formspree.io/f/{VITE_FORMSPREE_ID}`).
+- **SEO & Metadata Strategy**:
+  - `index.html` holds production-ready default Open Graph, Twitter Cards, viewport, and base meta tags.
+  - Per-route dynamic title and description are managed cleanly using `react-helmet-async`.
+  - *Why `react-helmet-async` over manual `document.title` manipulation*: It guarantees asynchronous thread safety, eliminates memory leaks / DOM race conditions during rapid route transitions, supports nested meta tag overrides, and is the established standard for React SPAs.
+
+---
+
+## 2. Routes & Page Specifications
+
+| Route | View Component | Description |
+|---|---|---|
+| `/` | `Home` | Hero with drafting bounding-box markers, capabilities ticker, featured projects grid (4 apps), about teaser, visual work showcase, hire CTA, footer. |
+| `/projects` | `ProjectsPage` | Full project catalog listing every project where `caseStudy !== false` OR has links (`liveUrl`/`githubUrl`), sorted by date (newest first). Filter chips rendered when >6 projects. |
+| `/projects/:slug` | `ProjectDetail` | Case study view driven by slug matching in `src/data/projects.js`. Fallback renders `NotFound` if slug is unrecognized or `caseStudy: false`. Sections (metrics, architecture, challenges, screens, outcome) render **only** when corresponding data is present. |
+| `/about` | `About` | Detailed professional trajectory, 6-month Technopark internship, Computer Science education (strictly no DOB/CGPA), full interactive skills matrix. |
+| `/contact` | `Contact` | Availability stats, Formspree contact form with honeypot & dev mock, interactive Python terminal card, direct channels & copyable email. |
+| `*` | `NotFound` | Cohesive 404 page with technical error display and links back to Home and `/projects`. |
+
+---
+
+## 3. Design Tokens & Theme Configuration (`tailwind.config.js`)
+
+### Colors
+- `canvas`: `#F7F7F7` (Base page background)
+- `ink`: `#111111` (Primary text, dark borders, inverted buttons)
+- `muted`: `#6B6B6B` (Secondary text, metadata, subtle borders)
+- `accent`: `#2F6BFF` (Electric Cobalt Blue: interactive links, hover states, active indicators)
+- `surface`: `#FFFFFF` (Card surfaces, inputs, modal containers)
+- `pill`: `#C9C9C9` (Tag fill background)
+- `grid-line`: `#E5E5E5` (1px background grid line stroke)
+- `border-dark`: `#111111` (High contrast borders & handles)
+- `border-light`: `#E5E5E5` (Subtle card and section dividers)
+
+### Typography
+- Headline Family: `'Space Grotesk', sans-serif`
+  - Display Hero: `76px` (Desktop) / `40px` (Mobile), weight `800`, letter-spacing `-0.035em`, line-height `1.03`
+  - Headline XL: `52px` (Desktop) / `32px` (Mobile), weight `800`, letter-spacing `-0.03em`
+  - Headline MD: `24px` to `32px`, weight `700`, letter-spacing `-0.01em`
+  - Title SM: `18px`, weight `600`
+- Body Family: `'Inter', sans-serif`
+  - Body LG: `18px`, line-height `28px`
+  - Body MD: `15px`, line-height `24px`
+  - Body SM: `13px`, line-height `20px`
+- Monospace / Label Family: `'JetBrains Mono', monospace`
+  - Label Caps: `11px`, tracking `0.12em`, uppercase, weight `700`
+  - Label Code: `12px` to `13px`, tracking `0.02em` to `0.04em`, weight `500`
+
+### Spacing & Metrics
+- Canvas Grid: `48px x 48px` squares, `1px` lines in `#E5E5E5`
+- Max Content Width: `1360px`
+- Border Radii:
+  - Pills / Buttons / Badges: `rounded-full` (`9999px`)
+  - Content Cards / Containers: `rounded-2xl` (`16px`)
+  - Sub-elements / Code boxes: `rounded-xl` (`12px`) or `rounded-lg` (`8px`)
+- Selection Bounding Boxes: `6px` or `8px` square anchor handles at corner vertices with dashed `1px` ink lines.
+
+---
+
+## 4. Component Hierarchy
+
+```text
+src/
+├── components/
+│   ├── layout/
+│   │   ├── Navbar.jsx          # Header with logo, nav links, resume CTA, socials, mobile hamburger
+│   │   ├── Footer.jsx          # Collaboration banner, copyright, quick links
+│   │   ├── PageTransition.jsx  # Framer Motion wrapper for route views
+│   │   └── ScrollToTop.jsx     # Route change scroll reset
+│   ├── common/
+│   │   ├── Button.jsx          # Primary (black/inverted), Secondary (pill gray), Ghost (underlined)
+│   │   ├── Tag.jsx             # Pill tags (gray fill with 1.5px ink border, accent active state)
+│   │   ├── SectionHeading.jsx  # Numbered kicker (`// 01 • TITLE`), headline, description
+│   │   └── BoundingBox.jsx     # Decorative drafting corner anchors & dashed outline container
+│   ├── seo/
+│   │   └── SEO.jsx             # Route-level title & meta description via react-helmet-async
+│   ├── home/
+│   │   ├── Hero.jsx            # Display headline, status badge, coordinates, primary/secondary CTAs
+│   │   ├── SkillsStrip.jsx     # Capabilities marquee/ticker
+│   │   ├── FeaturedProjects.jsx# 4-project curated showcase cards
+│   │   ├── AboutTeaser.jsx     # Engineering philosophy & Technopark internship metrics
+│   │   ├── DesignGallery.jsx   # Visual & poster work 3-column cards
+│   │   └── ReadyToHire.jsx     # Direct conversion banner with contact CTAs
+│   ├── project/
+│   │   ├── BentoMetrics.jsx    # Key impact statistics grid (conditional rendering)
+│   │   ├── WorkflowVisual.jsx  # Traditional vs AI workflow comparison diagram (conditional)
+│   │   └── ArchitectureCards.jsx # System components breakdown (conditional)
+│   ├── about/
+│   │   ├── ExperienceCard.jsx  # Faith Infotech Academy internship details
+│   │   ├── EducationCard.jsx   # Bachelor of Computer Science (no CGPA, no DOB)
+│   │   └── SkillsGrid.jsx      # Filterable skills matrix (Web, AI-Data, Tools)
+│   └── contact/
+│       ├── ContactForm.jsx     # Formspree form with honeypot, validation, states
+│       ├── TerminalCard.jsx    # Mock interactive Python agent session
+│       └── ChannelCard.jsx     # Email copy card, GitHub, LinkedIn, location
+```
+
+---
+
+## 5. Data Model Specification (`src/data/`)
+
+### `src/data/profile.js`
+```javascript
+export const profile = {
+  name: "Adarsh Chandran",
+  roleHeadline: "Python Full Stack Developer building AI-powered apps",
+  bio: "Crafting end-to-end intelligent systems, scalable Django & React architectures, and agentic workflows that turn complex data into seamless user experiences.",
+  availabilityStatus: "AVAILABLE FOR JUNIOR FULL-STACK & AI ROLES",
+  location: "Trivandrum, Kerala, India",
+  coordinates: "08.5241° N, 76.9366° E",
+  email: "adarshchandran320@gmail.com",
+  github: "https://github.com/adarshchandran", // TODO: Update with user's verified handle
+  linkedin: "https://linkedin.com/in/adarshchandran", // TODO: Update with user's verified handle
+  resumePath: "/resume.pdf",
+  responseTime: "< 4 Hours",
+  timezone: "IST (UTC +5:30)",
+  experienceSummary: {
+    hours: "600+",
+    projectsCount: "10+",
+    focus: "Python, Django REST, React, RAG & Vector Search"
+  }
+};
+```
+
+### `src/data/projects.js`
+Faithful to user brief: No inflated roles, no invented numbers.
+Optional fields: `metrics`, `challenges`, `architecture`, `timeline`, and `date`. If any are `null` or omitted, the UI skips rendering that section entirely.
+
+```javascript
+export const projects = [
+  {
+    slug: "smart-tech-support-system",
+    title: "Smart Tech Support System (RAG + GPT API)",
+    subtitle: "Enterprise knowledge-base search, automatic ticket queue assignment, customer/agent/admin interfaces, and real-time agent-customer chat.",
+    tagline: "AI / Full Stack Architecture",
+    date: null, // Optional, rendered only when provided
+    featured: true,
+    role: "Full Stack & AI Developer",
+    timeline: null, // Optional
+    stack: ["Python", "Django REST Framework", "React.js", "RAG", "LLM APIs"],
+    liveUrl: null, // Hidden automatically when null
+    githubUrl: null, // Hidden automatically when null
+    summary: "Knowledge-base search, automatic ticket queue assignment, customer/agent/admin interfaces, and agent-customer chat powered by Django REST and React.",
+    problem: {
+      title: "Support Ticket Inefficiency & High MTTR",
+      description: "Repetitive technical queries cause support bottlenecks and delayed resolution.",
+      painPoints: [
+        "Manual ticket queue triage wastes engineering bandwidth.",
+        "Repetitive questions delay resolution times for critical issues."
+      ]
+    },
+    whatIBuilt: [
+      "Vector-based knowledge-base search with RAG and GPT API integration.",
+      "Automatic ticket queue triage and specialist assignment engine.",
+      "Three dedicated web interfaces: customer portal, support agent workspace, and admin console.",
+      "Live agent-customer communication interface."
+    ],
+    architecture: null, // Optional, only rendered when populated
+    metrics: null, // Optional, only rendered when populated
+    challenges: null // Optional, only rendered when populated
+  },
+  {
+    slug: "healthcare-management-solution",
+    title: "Multi-specialty Healthcare Management Solution",
+    subtitle: "Hospital operations covering digital patient registration, appointments, doctor scheduling, and unified invoicing workflows.",
+    tagline: "Healthcare ERP / Full Stack",
+    date: null,
+    featured: true,
+    role: "Python Full Stack Developer",
+    timeline: null,
+    stack: ["Python", "Django REST Framework", "React.js", "Bootstrap", "PostgreSQL"],
+    liveUrl: null,
+    githubUrl: null,
+    summary: "Comprehensive hospital operations covering patient registration, appointments, doctor schedules, and billing workflows.",
+    problem: {
+      title: "Fragmented Hospital Administration",
+      description: "Disjointed workflows between patient registration, consultation rosters, and billing desks."
+    },
+    whatIBuilt: [
+      "Digital patient onboarding and electronic medical record management.",
+      "Outpatient department (OPD) doctor scheduling and appointment booking.",
+      "Centralized clinic billing and receipt generation workflows."
+    ],
+    architecture: null,
+    metrics: null,
+    challenges: null
+  },
+  {
+    slug: "real-estate-price-prediction",
+    title: "Real-Estate Price Prediction",
+    subtitle: "Machine learning regression model trained on the King County housing dataset for valuation estimation.",
+    tagline: "Machine Learning / Analytics",
+    date: null,
+    featured: true,
+    role: "Python & ML Developer",
+    timeline: null,
+    stack: ["Python", "NumPy", "Pandas", "Scikit-learn", "Matplotlib", "ML"],
+    liveUrl: null,
+    githubUrl: null,
+    summary: "Machine learning model trained on the King County housing dataset to estimate residential property valuations.",
+    problem: {
+      title: "Real Estate Appraisal Uncertainty",
+      description: "Accurately pricing residential properties based on multi-variate structural and geographical attributes."
+    },
+    whatIBuilt: [
+      "Data preprocessing, cleaning, feature engineering, and exploratory data analysis (EDA) using Pandas and NumPy.",
+      "Regression model training and evaluation using Scikit-learn.",
+      "Visual performance evaluation and feature importance analysis using Matplotlib."
+    ],
+    architecture: null,
+    metrics: null,
+    challenges: null
+  },
+  {
+    slug: "sports-arena-platform",
+    title: "SportsArena Platform",
+    subtitle: "Booking workflows, player authentication, and sports venue management platform.",
+    tagline: "Full Stack / Booking Platform",
+    date: null,
+    featured: true,
+    role: "Full Stack Developer",
+    timeline: null,
+    stack: ["Python", "Django", "React.js", "MySQL", "JavaScript"],
+    liveUrl: null,
+    githubUrl: null,
+    summary: "Comprehensive sports venue platform featuring automated court booking workflows, user authentication, and scheduling.",
+    problem: {
+      title: "Manual Venue Booking Friction",
+      description: "Overlapping reservations and manual phone-based slot management for sports facilities."
+    },
+    whatIBuilt: [
+      "Secure user authentication and member profile management.",
+      "Real-time court slot scheduling and automated conflict resolution.",
+      "Relational database schema designed with MySQL and Django ORM."
+    ],
+    architecture: null,
+    metrics: null,
+    challenges: null
+  }
+];
+```
+
+### `src/data/skills.js`
+**Strict adherence to user brief**: Contains only the exact skills requested (Docker and Linux removed).
+
+```javascript
+export const skills = {
+  web: [
+    "Python",
+    "Django",
+    "Django REST Framework",
+    "Node.js",
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Bootstrap",
+    "React.js",
+    "MySQL",
+    "MongoDB",
+    "AWS EC2 & RDS"
+  ],
+  aiData: [
+    "NumPy",
+    "Pandas",
+    "Scikit-learn",
+    "Matplotlib",
+    "ML",
+    "DL",
+    "NLP",
+    "RAG",
+    "LLM APIs",
+    "Agentic AI"
+  ],
+  tools: [
+    "Git",
+    "GitHub",
+    "Postman",
+    "Jira"
+  ]
+};
+```
+
+---
+
+## 6. Formspree Integration & Form Validation
+1. **Endpoint**: `https://formspree.io/f/${import.meta.env.VITE_FORMSPREE_ID}`.
+2. **Behavior on Missing ID**:
+   - **In Development (`import.meta.env.DEV === true`)**: Formspree dispatch is simulated locally with a brief timeout and a development warning logged to console. Allows local UI testing of success states without network errors.
+   - **In Production (`import.meta.env.DEV !== true`)**: If `VITE_FORMSPREE_ID` is missing, **never fake success**. The form immediately displays an error banner with a prominent direct `mailto:adarshchandran320@gmail.com` fallback link so user inquiries are never lost.
+3. **Form Fields**:
+   - `name`: string, required, minimum 2 characters.
+   - `email`: string, required. Validated via HTML5 `type="email"` and regex check: `/^[^\s@]+@[^\s@]+\.[^\s@]+$/`.
+   - `subject`: string, **optional free text** input (e.g., "Full-Stack Role Inquiry" or custom message).
+   - `message`: string, required, minimum 10 characters.
+   - `_gotcha`: honeypot hidden input (must remain empty; if populated by bots, submission is rejected).
+4. **Button Visibility Rule**:
+   - For case study cards and project detail pages: If `liveUrl` is `null` / empty, do **not** render the "Live Demo" button. If `githubUrl` is `null` / empty, do **not** render the "GitHub" button. Never show `TODO` badges or disabled buttons in the production build.
+
+---
+
+## 7. Accessibility, Performance, and SEO
+- **Semantic HTML**: Proper `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>` landmarks.
+- **Focus Rings**: Electric cobalt `#2F6BFF` outline rings (`focus-visible:ring-2 focus-visible:ring-accent`).
+- **Keyboard Navigation**: Accessible skip-to-content link, escape to close mobile menus.
+- **Motion Reduction**: All Framer Motion variants respect `useReducedMotion()`.
+- **Pre-Deploy Safety**: All TODO markers and fallback alerts must be resolved before production deployment.

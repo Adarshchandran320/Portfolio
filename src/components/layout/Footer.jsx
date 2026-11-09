@@ -1,0 +1,79 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { profile } from '../../data/profile';
+import Button from '../common/Button';
+
+export default function Footer() {
+  return (
+    <footer className="w-full bg-canvas border-t border-grid-line pt-space-2xl pb-space-xl">
+      <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-2xl">
+        
+        {/* Collaboration Banner Card */}
+        <div className="rounded-2xl bg-surface border-1.5 border-ink p-space-xl md:p-space-2xl flex flex-col md:flex-row md:items-center justify-between gap-space-xl shadow-sm">
+          <div className="max-w-2xl">
+            <span className="font-mono text-xs uppercase text-accent tracking-widest block mb-2 font-bold">
+              {'// COLLABORATE'}
+            </span>
+            <h2 className="font-headline text-2xl md:text-3xl text-ink font-extrabold tracking-tight">
+              Have an AI or Full-Stack project in mind? Let's build something extraordinary.
+            </h2>
+          </div>
+
+          <Button
+            to="/contact"
+            variant="primary"
+            size="lg"
+            className="shrink-0"
+            icon={<span className="material-symbols-outlined text-[19px]">arrow_outward</span>}
+          >
+            Start a Conversation
+          </Button>
+        </div>
+
+        {/* Footer Metadata & Secondary Links */}
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg pt-space-lg text-muted border-t border-grid-line">
+          <div className="flex flex-col gap-1">
+            <a
+              href={`mailto:${profile.email}`}
+              className="font-mono text-xs text-ink font-bold hover:text-accent transition-colors"
+            >
+              {profile.email}
+            </a>
+            <span className="font-body text-xs text-muted">
+              © {new Date().getFullYear()} {profile.name}. Built with Python &amp; AI spirit.
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-space-md text-xs font-medium font-body">
+            <Link to="/projects" className="hover:text-accent transition-colors">
+              Projects
+            </Link>
+            <Link to="/about" className="hover:text-accent transition-colors">
+              About &amp; Skills
+            </Link>
+            <Link to="/contact" className="hover:text-accent transition-colors">
+              Contact
+            </Link>
+            <a
+              href={profile.githubUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="hover:text-accent transition-colors"
+            >
+              GitHub
+            </a>
+            <a
+              href={profile.linkedinUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="hover:text-accent transition-colors"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+  );
+}

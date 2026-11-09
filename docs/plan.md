@@ -1,0 +1,156 @@
+# Implementation Plan: Adarsh Chandran Portfolio
+
+## 1. Project Directory & File Creation Plan
+
+```text
+portfolio/
+├── .env.example                     # Sample environment variable template (VITE_FORMSPREE_ID)
+├── .gitignore                       # Git ignore for node_modules, dist, .env, etc.
+├── vercel.json                      # Vercel SPA routing rewrite configuration
+├── package.json                     # Dependencies, scripts (dev, build, lint, preview)
+├── vite.config.js                   # Vite configuration
+├── tailwind.config.js               # Theme tokens matching Stitch reference exactly
+├── postcss.config.js                # PostCSS configuration
+├── index.html                       # Base HTML shell with Google Fonts & default SEO Open Graph meta tags
+├── public/
+│   ├── favicon.svg                  # High-contrast geometric favicon
+│   ├── resume.pdf                   # Placeholder downloadable resume
+│   └── og-image.png                 # Default social share preview image
+├── docs/
+│   ├── intent.md                    # Project intent & objectives
+│   ├── spec.md                      # Technical specifications (updated with user requirements)
+│   └── plan.md                      # Implementation plan & phase verification
+├── src/
+│   ├── main.jsx                     # Application entry point with BrowserRouter & HelmetProvider
+│   ├── App.jsx                      # Route layout wrapper & scroll restoration
+│   ├── index.css                    # Base Tailwind directives, grid background utility
+│   ├── data/
+│   │   ├── profile.js               # Personal info, contact details, coordinates, bio
+│   │   ├── projects.js              # Faithful project data (optional fields: metrics, challenges, etc.)
+│   │   ├── skills.js                # Strict taxonomy matching brief (no Docker/Linux)
+│   │   └── visualWork.js            # Visual/poster work cards metadata
+│   ├── utils/
+│   │   └── projects.js              # Project query and sorting helpers (getFeaturedProjects, etc.)
+│   ├── components/
+│   │   ├── layout/
+│   │   │   ├── Navbar.jsx           # Global header with mobile slide-out menu
+│   │   │   ├── Footer.jsx           # High-impact CTA banner and footer links
+│   │   │   ├── PageTransition.jsx   # Framer motion fade & slide wrapper
+│   │   │   └── ScrollToTop.jsx      # Scroll position reset on route change
+│   │   ├── common/
+│   │   │   ├── Button.jsx           # Reusable button with primary/secondary/ghost variants
+│   │   │   ├── Tag.jsx              # Pill tags with borders & active states
+│   │   │   ├── SectionHeading.jsx   # Kicker + title + description header
+│   │   │   └── BoundingBox.jsx      # Drafting handles corner decoration
+│   │   ├── seo/
+│   │   │   └── SEO.jsx              # Route-level title & meta description via react-helmet-async
+│   │   ├── home/
+│   │   │   ├── Hero.jsx             # Hero section with headline and CTAs
+│   │   │   ├── SkillsStrip.jsx      # Capabilities ticker
+│   │   │   ├── FeaturedProjects.jsx # 4 project cards showcase
+│   │   │   ├── ProjectCard.jsx      # Individual project card with conditional links & mockups
+│   │   │   ├── AboutTeaser.jsx      # Philosophy quote & Technopark metrics
+│   │   │   ├── DesignGallery.jsx    # Visual poster work grid
+│   │   │   └── ContactCTA.jsx       # Immediate hiring banner with direct mailto & contact button
+│   │   ├── project/
+│   │   │   ├── ProjectMetrics.jsx       # Measured impact statistics (conditional)
+│   │   │   ├── ProjectProblem.jsx       # Challenge breakdown & pain points (conditional)
+│   │   │   ├── ProjectArchitecture.jsx  # System components & engine decomposition (conditional)
+│   │   │   ├── ProjectScreens.jsx       # Screenshot gallery with fallback placeholder tiles
+│   │   │   ├── ProjectChallenges.jsx    # Deep engineering trade-offs & solutions (conditional)
+│   │   │   ├── ProjectOutcome.jsx       # Key takeaways & outcomes (conditional)
+│   │   │   └── ProjectNav.jsx           # Previous & next case study navigation footer
+│   │   ├── about/
+│   │   │   ├── ExperienceCard.jsx   # Faith Infotech Academy internship
+│   │   │   ├── EducationCard.jsx    # Bachelor of CS details (strictly no DOB/CGPA)
+│   │   │   └── SkillsGrid.jsx       # Category-filtered skill tags
+│   │   └── contact/
+│   │       ├── ContactForm.jsx      # Formspree form with honeypot, validation, dev mock vs prod error
+│   │       ├── TerminalCard.jsx     # Mock Python interactive terminal
+│   │       └── ChannelCard.jsx      # Copy email, GitHub, LinkedIn, location
+│   └── pages/
+│       ├── HomePage.jsx             # Route: `/`
+│       ├── ProjectsPage.jsx         # Route: `/projects`
+│       ├── ProjectDetailPage.jsx    # Route: `/projects/:slug`
+│       ├── AboutPage.jsx            # Route: `/about`
+│       ├── ContactPage.jsx          # Route: `/contact`
+│       └── NotFoundPage.jsx         # Route: `*`
+```
+
+---
+
+## 2. Order of Work & Phases
+
+### Step 3: Project Rules File
+Create `GEMINI.md` / `CLAUDE.md` with:
+- Build and lint commands (`npm run build`, `npm run lint`).
+- "all content lives in src/data/".
+- "use theme tokens only" (zero hardcoded hex values in components).
+- "no backend" (static SPA, Formspree for forms).
+- "keep components small".
+- Strict privacy rules (no DOB, no CGPA).
+- Conditional rendering rules (never show TODO labels; hide buttons when URL is null).
+
+### Phase 1: Setup & Design System Foundation (COMPLETED)
+1. Initialize Vite project with React template.
+2. Install dependencies: `react`, `react-dom`, `react-router-dom`, `framer-motion`, `react-helmet-async`, `clsx`, `tailwind-merge`.
+3. Configure `tailwind.config.js` with exact tokens from Stitch (`grid_poster_minimalist/DESIGN.md`):
+   - Background `#F7F7F7`, grid lines `#E5E5E5` 48px square cells.
+   - Text `#111111`, muted `#6B6B6B`, accent `#2F6BFF`, pill fill `#C9C9C9`, borders `#111111`.
+   - Fonts: Space Grotesk, Inter, JetBrains Mono.
+4. Setup `index.html` with Google Fonts, favicon, and default Open Graph / Twitter meta tags.
+5. Setup `vercel.json` with SPA rewrite rule (`/* -> /index.html`).
+6. Setup `.env.example` (`VITE_FORMSPREE_ID=your_formspree_id_here`).
+7. Setup `src/data/` (`profile.js`, `projects.js`, `skills.js`, `visualWork.js`).
+8. Setup base layout & routing shell (`main.jsx`, `App.jsx`, `Navbar`, `Footer`, `ScrollToTop`, `PageTransition`, `SEO`).
+9. Build placeholder page components for `/`, `/projects/:slug`, `/about`, `/contact`, and `*`.
+10. Run `npm run build` and `npm run lint`.
+
+### Phase 2: Home Page Implementation (COMPLETED)
+- Hero with corner drafting handles, availability status pill, headline, and CTAs.
+- Capabilities ticker grouped strictly into Web, AI-Data, and Tools.
+- 4 featured project cards with interactive visual mockups using theme tokens.
+- About teaser with philosophy quote, story, and Technopark internship metrics.
+- Visual poster work gallery with SVG placeholders in `public/design/`.
+- Ready-to-hire conversion CTA with direct mailto link and contact button.
+- Build/lint run and verified against `design/home_adarsh_chandran_portfolio/screen.png`.
+
+### Phase 3: Project Detail Case Study & 404 Page (COMPLETED)
+- `/projects` index catalog listing visible projects sorted by date with automated stack filters (>6 projects).
+- `/projects/:slug` dynamic case studies with conditional rendering of optional sections (summary, metrics, problem, architecture, screens with fallback placeholder tiles, challenges, outcome).
+- Hide live demo and GitHub buttons when URLs are null; never show TODO text in production build.
+- Previous/Next case study navigation footer.
+- Cohesive 404 page linking to Home and `/projects`.
+- Created `docs/adding-a-project.md` and added commented template entry to `src/data/projects.js`.
+- Run automated verification test suite.
+
+### Phase 4: About & Contact Pages (NEXT SCOPE)
+- `/about` with experience, education (no DOB, no CGPA), and filterable skills matrix.
+- `/contact` with Formspree form (dev mock vs prod error fallback), interactive terminal, and contact channels.
+
+### Phase 5: Polish, Accessibility, SEO & Quality Pass (LATER)
+- Scroll animations, responsive pass (360px, 768px, 1280px+), Lighthouse audit, keyboard navigation, focus states.
+
+---
+
+## 3. Pre-Deploy Checklist
+Before final production deployment to Vercel or any hosting platform, execute the following mandatory verification steps:
+1. [ ] **Replace `public/resume.pdf`**: Replace the placeholder file with Adarsh's actual resume PDF.
+2. [ ] **Remove Resume Fallback Alert**: Ensure the resume download link points directly to the real PDF asset without any temporary warning alerts.
+3. [ ] **Populate All `TODO` Fields in `src/data/`**: Provide real live demo URLs, repository links, or keep them `null` so buttons cleanly hide.
+4. [ ] **Configure Vercel Environment Variables**: Set `VITE_FORMSPREE_ID` in the Vercel project dashboard under Settings > Environment Variables.
+5. [ ] **Verify Formspree Form**: Perform a live test submission to confirm delivery to Adarsh's inbox.
+6. [ ] **Confirm Privacy Constraints**: Double check that date of birth and CGPA are nowhere in code or metadata.
+7. [ ] **Run Clean Build**: Execute `npm run build` and `npm run lint` with 0 warnings and 0 errors.
+
+---
+
+## 4. Risks & Mitigations
+
+| Risk | Impact | Mitigation Strategy |
+|---|---|---|
+| Hardcoded styling leaking into components | Violates theme tokens rule | Strict Tailwind theme mapping; review every component against `tailwind.config.js`. |
+| Formspree ID missing in production | Lost user inquiries | In production, show error banner with direct `mailto:` fallback; mock-submit *only* in `DEV` mode. |
+| Leaking TODO labels in production build | Unprofessional appearance | Conditional rendering: hide buttons when `liveUrl` or `githubUrl` is `null`. |
+| Inadvertent inclusion of CGPA or DOB | Privacy violation | Pre-commit and pre-deploy checks; strictly omit from data and views. |
+| SPA routing 404s on refresh | Broken navigation on Vercel | Tested `vercel.json` SPA rewrite configuration. |

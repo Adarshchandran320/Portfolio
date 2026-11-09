@@ -1,0 +1,513 @@
+<!DOCTYPE html><html class="light" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;background-color:#F7F7F7;color:#111111;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.grid-bg{background-color:#F7F7F7;background-image:linear-gradient(to right,#E5E5E5 1px,transparent 1px),linear-gradient(to bottom,#E5E5E5 1px,transparent 1px);background-size:48px 48px;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-lowest":"#ffffff","on-tertiary-fixed":"#1b1c1c","on-tertiary-fixed-variant":"#464747","inverse-surface":"#2f3131","surface-container-highest":"#e2e2e2","secondary-fixed":"#dbe1ff","surface-tint":"#5f5e5e","on-primary":"#ffffff","surface-bright":"#f9f9f9","on-secondary-fixed-variant":"#003cac","error-container":"#ffdad6","on-tertiary":"#ffffff","primary-fixed":"#e5e2e1","outline":"#747878","primary-container":"#111111","on-secondary-container":"#fefbff","on-primary-container":"#ffffff","on-primary-fixed":"#1c1b1b","on-primary-fixed-variant":"#474646","on-error-container":"#93000a","surface-container-low":"#f3f3f3","on-secondary-fixed":"#00174d","surface-container":"#ffffff","tertiary":"#2F6BFF","tertiary-fixed":"#e4e2e2","on-surface-variant":"#6B6B6B","primary":"#111111","surface":"#f7f7f7","on-surface":"#111111","on-background":"#111111","surface-dim":"#dadada","tertiary-container":"#1b1c1c","surface-container-high":"#e8e8e8","primary-fixed-dim":"#c8c6c5","secondary-fixed-dim":"#b5c4ff","inverse-primary":"#c8c6c5","outline-variant":"#e5e5e5","on-tertiary-container":"#848484","on-secondary":"#ffffff","tertiary-fixed-dim":"#c7c6c6","on-error":"#ffffff","secondary-container":"#2F6BFF","error":"#ba1a1a","inverse-on-surface":"#f1f1f1","surface-variant":"#f0f0f0","background":"#F7F7F7","secondary":"#2F6BFF","accent-blue":"#2F6BFF","pill-gray":"#C9C9C9"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem","2xl":"1rem",full:"9999px"},spacing:{"space-md":"1rem","gutter-sm":"1rem","margin-mobile":"1rem","space-sm":"0.5rem","gutter":"1.5rem","space-2xl":"4rem","space-xl":"2.5rem","space-lg":"1.5rem","margin":"2rem","space-xs":"0.25rem","space-3xl":"6rem"},fontFamily:{"label-caps":["Space Grotesk"],"title-sm":["Space Grotesk"],"headline-md":["Space Grotesk"],"body-md":["Inter"],"body-lg":["Inter"],"body-sm":["Inter"],"display-hero":["Space Grotesk"],"label-md":["Space Grotesk"],"headline-xl":["Space Grotesk"],"label-code":["JetBrains Mono"]},fontSize:{"label-caps":["11px",{lineHeight:"14px",letterSpacing:"0.12em",fontWeight:"700"}],"title-sm":["18px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"30px",letterSpacing:"-0.01em",fontWeight:"700"}],"body-md":["15px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"display-hero":["76px",{lineHeight:"82px",letterSpacing:"-0.04em",fontWeight:"800"}],"headline-xl":["52px",{lineHeight:"58px",letterSpacing:"-0.03em",fontWeight:"800"}],"label-code":["12px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"500"}]}}}};</script></head><body class="bg-[#F7F7F7] text-[#111111] font-body-md text-body-md min-h-screen selection:bg-[#111111] selection:text-white"><header class="fixed top-0 left-0 right-0 z-50 bg-[#F7F7F7]/90 backdrop-blur-md border-b border-[#E5E5E5]"><div class="h-20 max-w-[1360px] mx-auto px-margin-mobile md:px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm group" data-path="projects" href="#"><span class="font-headline-md text-[18px] md:text-[20px] font-bold tracking-tight text-[#111111] group-hover:text-[#2F6BFF] transition-colors">ADARSH CHANDRAN</span><span class="hidden lg:inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] text-[#111111] font-label-code text-[11px] font-semibold">Full Stack • AI</span></a></div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-[#2F6BFF] font-semibold"><a aria-current="page" class="transition-colors text-[#2F6BFF] font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-[#2F6BFF]" data-path="projects" href="#">Projects</a><a class="text-[#6B6B6B] hover:text-[#111111] transition-colors font-body-sm text-body-sm font-medium" data-path="about" href="#">About</a><a class="text-[#6B6B6B] hover:text-[#111111] transition-colors font-body-sm text-body-sm font-medium" data-path="experience-&amp;-skills" href="#">Experience &amp; Skills</a><a class="text-[#6B6B6B] hover:text-[#111111] transition-colors font-body-sm text-body-sm font-medium" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-sm"><a class="hidden sm:inline-flex items-center gap-space-xs px-3.5 py-1 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-all font-label-code text-[12px] font-medium" href="#"><span class="material-symbols-outlined text-[15px]">download</span><span class="">Resume</span></a><a aria-label="GitHub Profile" class="w-9 h-9 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white flex items-center justify-center transition-all" href="https://github.com" rel="noreferrer" target="_blank"><span class="material-symbols-outlined text-[17px]">code</span></a><a aria-label="LinkedIn Profile" class="w-9 h-9 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white flex items-center justify-center transition-all" href="https://linkedin.com" rel="noreferrer" target="_blank"><span class="material-symbols-outlined text-[17px]">share</span></a><a class="inline-flex items-center gap-space-xs px-space-lg py-1.5 rounded-full bg-[#111111] text-white hover:bg-[#2F6BFF] transition-all font-body-sm text-body-sm font-bold shadow-sm" data-path="contact" href="#"><span class="hidden xs:inline">Let's Talk</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><div class="w-8 h-8 rounded-full bg-[#111111] flex items-center justify-center shrink-0 text-white"><span class="material-symbols-outlined text-[16px]">person</span></div></div></div></header><main class="w-full pt-20 bg-[#F7F7F7] min-h-screen"><div class="flex flex-col w-full">
+<!-- HERO SECTION -->
+<section class="relative w-full overflow-hidden bg-[#F7F7F7] grid-bg py-space-2xl md:py-space-3xl border-b border-[#E5E5E5]">
+<!-- Subtle decorative grid square accents -->
+<div class="absolute top-[96px] left-[144px] w-12 h-12 bg-[#EAEAEA] border border-[#D5D5D5] pointer-events-none hidden lg:block"></div>
+<div class="absolute top-[288px] right-[192px] w-12 h-12 bg-[#E1E6F5] border border-[#2F6BFF]/30 pointer-events-none hidden lg:block"></div>
+<div class="absolute bottom-[48px] right-[96px] w-12 h-12 bg-[#EAEAEA] border border-[#D5D5D5] pointer-events-none hidden lg:block"></div>
+<div class="relative max-w-[1360px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-xl">
+<!-- Status Pill & Coordinates Accent -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="inline-flex items-center gap-space-sm px-3.5 py-1 rounded-full bg-[#FFFFFF] border-[1.5px] border-[#111111] text-[#111111] shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2F6BFF] opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-[#2F6BFF]"></span>
+</span>
+<span class="font-label-code text-[11px] font-bold text-[#111111] uppercase tracking-wider">AVAILABLE FOR JUNIOR FULL-STACK &amp; AI ROLES</span>
+</div>
+<div class="hidden sm:flex items-center gap-space-md text-[#6B6B6B] font-label-code text-label-code font-medium">
+<!-- Subtle 4-point sparkle icon -->
+<svg class="w-3.5 h-3.5 text-[#111111]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"></path></svg>
+<span class="">LOC: [08.5241° N, 76.9366° E]</span>
+<span class="">•</span>
+<span class="">INDEX: #01_ENGINEERING</span>
+<!-- Wireframe line icon -->
+<span class="material-symbols-outlined text-[16px] text-[#111111]">language</span>
+</div>
+</div>
+<!-- Monumental Display Headline with Transform/Bounding-Box Handle Corner Markers -->
+<div class="relative max-w-5xl py-space-md px- space-xs">
+<!-- Selection Handle Corner Markers -->
+<div class="absolute -top-2 -left-2 w-3 h-3 bg-white border-[1.5px] border-[#111111] z-10"></div>
+<div class="absolute -top-2 -right-2 w-3 h-3 bg-white border-[1.5px] border-[#111111] z-10"></div>
+<div class="absolute -bottom-2 -left-2 w-3 h-3 bg-white border-[1.5px] border-[#111111] z-10"></div>
+<div class="absolute -bottom-2 -right-2 w-3 h-3 bg-white border-[1.5px] border-[#111111] z-10"></div>
+<div class="absolute inset-0 border border-dashed border-[#111111]/30 pointer-events-none rounded-sm"></div>
+<div class="p-space-md flex flex-col gap-space-md">
+<h1 class="font-headline-xl text-[38px] sm:text-[54px] lg:text-[76px] text-[#111111] font-extrabold leading-[1.03] tracking-[-0.035em]">
+          Hi, I'm Adarsh Chandran. <br>
+<span class="text-[#111111] inline-block underline decoration-[#2F6BFF] decoration-[5px] underline-offset-8">PYTHON FULL STACK DEVELOPER</span> <br>
+          building AI-powered apps.
+        </h1>
+<p class="max-w-2xl font-body-lg text-body-lg text-[#6B6B6B] leading-relaxed pt-space-xs font-normal">
+          Crafting end-to-end intelligent systems, scalable Django &amp; React architectures, and agentic workflows that turn complex data into seamless user experiences.
+        </p>
+</div>
+</div>
+<!-- CTAs & Mini Status Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-xl pt-space-sm">
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Primary Inverted Button -->
+<a class="group inline-flex items-center gap-space-sm px-space-xl py-3 rounded-full bg-[#111111] text-white hover:bg-[#2F6BFF] transition-all duration-300 font-headline-md text-[15px] font-bold shadow-md" href="#featured-projects">
+<span class="">View Projects</span>
+<span class="material-symbols-outlined text-[19px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<!-- Secondary Gray Pill Button with 1.5px Black Outline -->
+<a class="inline-flex items-center gap-space-sm px-space-xl py-3 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-all duration-300 font-headline-md text-[15px] font-semibold" href="#">
+<span class="material-symbols-outlined text-[19px]">download</span>
+<span class="">Download Resume</span>
+</a>
+</div>
+<!-- Quick Tech Highlight Chips -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-md py-1 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] font-label-code text-[11px] text-[#111111] font-semibold hover:border-[#2F6BFF] transition-colors">Django / DRF</span>
+<span class="px-space-md py-1 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] font-label-code text-[11px] text-[#111111] font-semibold hover:border-[#2F6BFF] transition-colors">React</span>
+<span class="px-space-md py-1 rounded-full bg-white border-[1.5px] border-[#2F6BFF] font-label-code text-[11px] text-[#2F6BFF] font-bold transition-colors">LLMs &amp; RAG</span>
+<span class="px-space-md py-1 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] font-label-code text-[11px] text-[#111111] font-semibold hover:border-[#2F6BFF] transition-colors">AWS Cloud</span>
+</div>
+</div>
+<!-- Downward Scroll Indicator -->
+<div class="pt-space-lg flex items-center justify-between border-t border-[#E5E5E5]">
+<a class="inline-flex items-center gap-space-xs text-[#6B6B6B] hover:text-[#2F6BFF] transition-colors font-label-caps text-label-caps tracking-widest uppercase font-bold" href="#featured-projects">
+<span class="">Explore Work</span>
+<span class="material-symbols-outlined text-[16px] animate-bounce">south</span>
+</a>
+<div class="font-label-code text-label-code text-[#6B6B6B] flex items-center gap-2">
+<!-- Decorative 4-point star -->
+<svg class="w-3 h-3 text-[#111111]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"></path></svg>
+<span class="">SYS.STATUS: OPERATIONAL // 2025 PORTFOLIO</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SKILLS & CAPABILITIES TICKER -->
+<section class="w-full bg-white border-b border-[#E5E5E5] py-space-md overflow-hidden">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<div class="flex items-center justify-between gap-space-md overflow-x-auto no-scrollbar py-space-xs">
+<span class="shrink-0 font-label-caps text-label-caps uppercase text-[#111111] tracking-widest mr-space-md flex items-center gap-1.5 font-extrabold">
+<svg class="w-3 h-3 text-[#2F6BFF]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"></path></svg>
+Capabilities:
+</span>
+<div class="flex items-center gap-space-lg shrink-0 font-label-code text-label-code text-[#6B6B6B] font-medium">
+<span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>Python 3.12</span>
+<span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#2F6BFF]"></span>Django REST Framework</span>
+<span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>React 19 / Vite</span>
+<span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>PostgreSQL / MySQL</span>
+<span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#2F6BFF]"></span>LangChain / Vector RAG</span>
+<span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>AWS (EC2 / S3)</span>
+<span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>Docker &amp; CI/CD</span>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURED PROJECTS SECTION -->
+<section class="w-full bg-[#F7F7F7] grid-bg py-space-3xl" id="featured-projects">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-2xl">
+<!-- Section Header with Number Marker -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-2 mb-space-xs">
+<svg class="w-3.5 h-3.5 text-[#2F6BFF]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"></path></svg>
+<span class="font-label-code text-label-code text-[#2F6BFF] uppercase tracking-widest font-bold">// 01 • CURATED CASE STUDIES</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-[#111111] tracking-tight uppercase font-extrabold">Featured Projects</h2>
+</div>
+<p class="max-w-md font-body-sm text-body-sm text-[#6B6B6B] leading-relaxed">
+          Production-grade applications combining robust backend services, stateful database operations, and high-performance AI inference layers.
+        </p>
+</div>
+<!-- Grid of Projects -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- PROJECT 1: FLAGSHIP HERO CARD -->
+<article class="lg:col-span-12 rounded-2xl bg-[#FFFFFF] border-[1.5px] border-[#111111] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col lg:flex-row">
+<!-- Text and Meta Side -->
+<div class="p-space-xl md:p-space-2xl flex flex-col justify-between lg:w-1/2 gap-space-xl">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-space-md py-1 rounded-full bg-[#C9C9C9] border border-[#111111] text-[#111111] font-label-code text-[11px] font-bold">AI / Full Stack Architecture</span>
+<span class="font-label-code text-label-code text-[#6B6B6B]">Q4 2024</span>
+</div>
+<h3 class="font-headline-md text-[26px] md:text-[30px] text-[#111111] font-extrabold tracking-tight">Smart Tech Support System (RAG + GPT-4o)</h3>
+<p class="font-body-md text-body-md text-[#6B6B6B] leading-relaxed">
+                Enterprise knowledge-base retrieval, automated priority queue assignment, and live agent-customer chat with AI copilot assistance. Reduces Tier-1 support latency by 64% using dense vector semantic matching.
+              </p>
+<!-- Stack Tags -->
+<div class="flex flex-wrap gap-space-xs pt-space-xs">
+<span class="px-space-sm py-1 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] font-medium text-[#111111]">Django REST</span>
+<span class="px-space-sm py-1 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] font-medium text-[#111111]">React</span>
+<span class="px-space-sm py-1 rounded-full bg-white border border-[#2F6BFF] font-label-code text-[11px] font-bold text-[#2F6BFF]">OpenAI API</span>
+<span class="px-space-sm py-1 rounded-full bg-white border border-[#2F6BFF] font-label-code text-[11px] font-bold text-[#2F6BFF]">LangChain / RAG</span>
+<span class="px-space-sm py-1 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] font-medium text-[#111111]">ChromaDB</span>
+<span class="px-space-sm py-1 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] font-medium text-[#111111]">WebSockets</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center gap-space-md pt-space-md">
+<a class="inline-flex items-center gap-space-xs px-space-lg py-2.5 rounded-full bg-[#111111] text-white font-body-sm text-body-sm font-bold hover:bg-[#2F6BFF] transition-colors shadow-sm" href="#">
+<span class="">View Case Study</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+<a class="inline-flex items-center gap-space-xs px-space-lg py-2.5 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] text-[#111111] font-body-sm text-body-sm font-bold hover:bg-[#111111] hover:text-white transition-colors" href="https://github.com" rel="noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+<span class="">Live Demo</span>
+</a>
+<a aria-label="GitHub Repository" class="p-2.5 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-colors flex items-center justify-center" href="https://github.com" rel="noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">code</span>
+</a>
+</div>
+</div>
+<!-- Rich Interactive Terminal / UI Mockup Graphic (Lightened with high contrast) -->
+<div class="lg:w-1/2 bg-[#F7F7F7] border-t lg:border-t-0 lg:border-l border-[#E5E5E5] p-space-lg md:p-space-xl flex flex-col justify-center">
+<div class="rounded-xl bg-white border-[1.5px] border-[#111111] shadow-md overflow-hidden flex flex-col">
+<!-- Window top chrome -->
+<div class="px-space-md py-space-xs bg-[#EAEAEA] flex items-center justify-between border-b border-[#111111]">
+<div class="flex items-center gap-1.5">
+<div class="w-3 h-3 rounded-full bg-[#111111]"></div>
+<div class="w-3 h-3 rounded-full bg-[#C9C9C9] border border-[#111111]"></div>
+<div class="w-3 h-3 rounded-full bg-white border border-[#111111]"></div>
+</div>
+<span class="font-label-code text-[11px] font-bold text-[#111111]">support-copilot // v1.4.2 [Chroma: CONNECTED]</span>
+<span class="material-symbols-outlined text-[#2F6BFF] text-[18px]">memory</span>
+</div>
+<!-- Terminal & Copilot Visual Content -->
+<div class="p-space-lg flex flex-col gap-space-md font-label-code text-label-code">
+<!-- User Ticket Message -->
+<div class="p-space-sm rounded-lg bg-[#F7F7F7] border border-[#E5E5E5] flex flex-col gap-1">
+<div class="flex items-center justify-between text-[#6B6B6B] text-[11px]">
+<span class="text-[#2F6BFF] font-bold">CLIENT #4829</span>
+<span class="font-semibold text-[#111111]">Triage: Priority High</span>
+</div>
+<p class="text-[#111111] font-body-sm text-body-sm">"PostgreSQL connection timeout during batch embedding ingest on worker node 04."</p>
+</div>
+<!-- RAG Retrieval Visualizer -->
+<div class="rounded-lg bg-[#F7F7F7] border border-[#E5E5E5] p-space-sm flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] text-[#2F6BFF] font-bold">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">search_check</span> Top Vector Match (Similarity: 0.941)</span>
+<span class="text-[#6B6B6B] font-medium">doc_id: #pg_pool_sizing.md</span>
+</div>
+<div class="h-2 w-full bg-[#E5E5E5] rounded-full overflow-hidden border border-[#D5D5D5]">
+<div class="h-full bg-[#2F6BFF] w-[94%]"></div>
+</div>
+</div>
+<!-- AI Copilot Suggestion Box -->
+<div class="rounded-lg bg-white p-space-sm flex flex-col gap-1 border-l-4 border-[#2F6BFF] border-t border-r border-b border-[#E5E5E5]">
+<span class="text-[#2F6BFF] font-bold text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">smart_toy</span>
+                    GPT-4o Copilot Auto-Draft:
+                  </span>
+<p class="text-[#111111] font-body-sm text-body-sm">
+                    "Verify `max_connections` inside `pgbouncer.ini`. Recommended temporary fallback: recycle worker pool 04 with statement timeout overridden to 30s."
+                  </p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- PROJECT 2: Multi-Specialty Healthcare Management Solution (6 cols) -->
+<article class="lg:col-span-6 rounded-2xl bg-[#FFFFFF] border-[1.5px] border-[#111111] p-space-xl flex flex-col justify-between gap-space-lg hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col gap-space-md">
+<!-- Header Tag -->
+<div class="flex items-center justify-between">
+<span class="px-space-md py-1 rounded-full bg-[#C9C9C9] border border-[#111111] text-[#111111] font-label-code text-[11px] font-bold">Healthcare ERP / Full Stack</span>
+<a aria-label="Open Project Details" class="w-8 h-8 rounded-full bg-[#C9C9C9] border border-[#111111] hover:bg-[#111111] hover:text-white flex items-center justify-center transition-colors text-[#111111]" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+</a>
+</div>
+<!-- Title & Summary -->
+<div>
+<h3 class="font-headline-md text-headline-md text-[#111111] font-bold">Multi-Specialty Healthcare Management Solution</h3>
+<p class="font-body-sm text-body-sm text-[#6B6B6B] mt-space-xs leading-relaxed">
+                Comprehensive hospital ops covering digital patient onboarding, automated OPD doctor scheduling, and unified invoicing workflows for multi-department clinics.
+              </p>
+</div>
+<!-- Visual Dashboard Preview Component -->
+<div class="rounded-xl bg-[#F7F7F7] border border-[#E5E5E5] p-space-md flex flex-col gap-space-sm shadow-inner">
+<div class="flex items-center justify-between text-[#6B6B6B] font-label-code text-[12px]">
+<span class="font-bold text-[#111111]">OPD Roster • Cardiology</span>
+<span class="text-[#2F6BFF] font-bold">98.4% Occupancy</span>
+</div>
+<!-- Mini Calendar Slots Mockup -->
+<div class="grid grid-cols-4 gap-2">
+<div class="bg-white border border-[#E5E5E5] p-2 rounded-lg text-center">
+<span class="block text-[10px] text-[#6B6B6B] font-label-code">09:00 AM</span>
+<span class="text-[#111111] font-bold text-xs">Booked</span>
+</div>
+<div class="bg-white border border-[#2F6BFF] p-2 rounded-lg text-center">
+<span class="block text-[10px] text-[#6B6B6B] font-label-code">10:30 AM</span>
+<span class="text-[#2F6BFF] font-bold text-xs">Open</span>
+</div>
+<div class="bg-white border border-[#E5E5E5] p-2 rounded-lg text-center">
+<span class="block text-[10px] text-[#6B6B6B] font-label-code">11:15 AM</span>
+<span class="text-[#111111] font-bold text-xs">Booked</span>
+</div>
+<div class="bg-white border border-[#2F6BFF] p-2 rounded-lg text-center">
+<span class="block text-[10px] text-[#6B6B6B] font-label-code">02:00 PM</span>
+<span class="text-[#2F6BFF] font-bold text-xs">Open</span>
+</div>
+</div>
+</div>
+<!-- Stack Tags -->
+<div class="flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-1 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] text-[#111111] font-medium">Django REST</span>
+<span class="px-space-sm py-1 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] text-[#111111] font-medium">React</span>
+<span class="px-space-sm py-1 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] text-[#111111] font-medium">PostgreSQL</span>
+<span class="px-space-sm py-1 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] text-[#111111] font-medium">Bootstrap 5</span>
+</div>
+</div>
+<!-- Links -->
+<div class="flex items-center gap-space-md pt-space-sm">
+<a class="font-body-sm text-body-sm font-bold text-[#2F6BFF] hover:text-[#111111] transition-colors flex items-center gap-1" href="#">
+<span class="">View Case Study</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<a class="font-body-sm text-body-sm text-[#6B6B6B] hover:text-[#111111] transition-colors flex items-center gap-1 font-semibold" href="https://github.com" rel="noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[16px]">code</span>
+<span class="">GitHub</span>
+</a>
+</div>
+</article>
+<!-- PROJECT 3: Real-Estate Price Prediction Engine (6 cols) -->
+<article class="lg:col-span-6 rounded-2xl bg-[#FFFFFF] border-[1.5px] border-[#111111] p-space-xl flex flex-col justify-between gap-space-lg hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col gap-space-md">
+<!-- Header Tag -->
+<div class="flex items-center justify-between">
+<span class="px-space-md py-1 rounded-full bg-[#C9C9C9] border border-[#111111] text-[#111111] font-label-code text-[11px] font-bold">Machine Learning / Analytics</span>
+<a aria-label="Open Project Details" class="w-8 h-8 rounded-full bg-[#C9C9C9] border border-[#111111] hover:bg-[#111111] hover:text-white flex items-center justify-center transition-colors text-[#111111]" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+</a>
+</div>
+<!-- Title & Summary -->
+<div>
+<h3 class="font-headline-md text-headline-md text-[#111111] font-bold">Real-Estate Price Prediction Engine</h3>
+<p class="font-body-sm text-body-sm text-[#6B6B6B] mt-space-xs leading-relaxed">
+                Accurate property appraisal trained on the King County dataset with interactive feature weighting, geographic valuation heatmaps, and sub-100ms inference.
+              </p>
+</div>
+<!-- Visual Regression Curve / Stats Mockup -->
+<div class="rounded-xl bg-[#F7F7F7] border border-[#E5E5E5] p-space-md flex flex-col gap-space-sm shadow-inner">
+<div class="flex items-center justify-between font-label-code text-[12px]">
+<span class="text-[#6B6B6B] font-medium">Model: XGBoost Regressor</span>
+<span class="text-[#2F6BFF] font-bold">R²: 0.887 / MAE: $32.4K</span>
+</div>
+<!-- Interactive Inline SVG Sparkline Regression Visual -->
+<div class="w-full h-14 flex items-end">
+<svg class="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 300 60">
+<path class="text-[#111111]" d="M0 55 Q 50 48, 100 35 T 200 18 T 300 8" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+<circle class="fill-[#111111]" cx="100" cy="35" r="4"></circle>
+<circle class="fill-[#2F6BFF]" cx="200" cy="18" r="4"></circle>
+<circle class="fill-[#2F6BFF]" cx="300" cy="8" r="4"></circle>
+</svg>
+</div>
+</div>
+<!-- Stack Tags -->
+<div class="flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-1 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] text-[#111111] font-medium">Python</span>
+<span class="px-space-sm py-1 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] text-[#111111] font-medium">Scikit-learn</span>
+<span class="px-space-sm py-1 rounded-full bg-white border border-[#2F6BFF] font-label-code text-[11px] font-bold text-[#2F6BFF]">XGBoost</span>
+<span class="px-space-sm py-1 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] text-[#111111] font-medium">Pandas</span>
+<span class="px-space-sm py-1 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] text-[#111111] font-medium">FastAPI</span>
+</div>
+</div>
+<!-- Links -->
+<div class="flex items-center gap-space-md pt-space-sm">
+<a class="font-body-sm text-body-sm font-bold text-[#2F6BFF] hover:text-[#111111] transition-colors flex items-center gap-1" href="#">
+<span class="">View Case Study</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<a class="font-body-sm text-body-sm text-[#6B6B6B] hover:text-[#111111] transition-colors flex items-center gap-1 font-semibold" href="#">
+<span class="material-symbols-outlined text-[16px]">model_training</span>
+<span class="">Model Demo</span>
+</a>
+<a class="font-body-sm text-body-sm text-[#6B6B6B] hover:text-[#111111] transition-colors flex items-center gap-1 font-semibold" href="https://github.com" rel="noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[16px]">code</span>
+<span class="">GitHub</span>
+</a>
+</div>
+</article>
+<!-- PROJECT 4: Secondary Highlight - SportsArena Platform -->
+<article class="lg:col-span-12 rounded-2xl bg-[#FFFFFF] border-[1.5px] border-[#111111] p-space-xl flex flex-col md:flex-row md:items-center justify-between gap-space-lg hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col gap-space-xs max-w-3xl">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-0.5 rounded-full bg-[#C9C9C9] border border-[#111111] text-[#111111] font-label-code text-[11px] font-bold">Full Stack / Sports Tech</span>
+<span class="text-[#6B6B6B] font-label-code text-label-code font-medium">• Live Platform</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-[#111111] font-bold">SportsArena Booking &amp; Tournament Platform</h3>
+<p class="font-body-sm text-body-sm text-[#6B6B6B] leading-relaxed">
+              Automated turf &amp; badminton court scheduling engine with instant payment gateway reconciliation, player roster profiles, and tournament leaderboard tracking.
+            </p>
+<div class="flex flex-wrap gap-space-xs mt-space-xs">
+<span class="px-space-sm py-0.5 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] font-medium text-[#111111]">React</span>
+<span class="px-space-sm py-0.5 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] font-medium text-[#111111]">Django</span>
+<span class="px-space-sm py-0.5 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] font-medium text-[#111111]">MySQL</span>
+<span class="px-space-sm py-0.5 rounded-full bg-[#C9C9C9] border border-[#111111] font-label-code text-[11px] font-medium text-[#111111]">Payment Webhooks</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<a class="inline-flex items-center gap-space-xs px-space-lg py-2.5 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] hover:bg-[#111111] hover:text-white text-[#111111] font-body-sm text-body-sm font-bold transition-colors" href="#">
+<span class="">View Project</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- SHORT ABOUT TEASER SECTION -->
+<section class="w-full bg-white border-y border-[#E5E5E5] py-space-3xl">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl items-center">
+<!-- Philosophy Column -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<div class="flex items-center gap-2">
+<svg class="w-3.5 h-3.5 text-[#2F6BFF]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"></path></svg>
+<span class="font-label-code text-label-code text-[#2F6BFF] uppercase tracking-widest font-bold">// 02 • ENGINEERING PHILOSOPHY</span>
+</div>
+<h2 class="font-headline-xl text-[28px] md:text-[38px] text-[#111111] font-extrabold leading-tight">
+            “Anyone can write backend scripts. A dedicated full stack engineer bridges high-throughput APIs with intuitive user experiences.”
+          </h2>
+<div class="flex flex-col gap-space-sm text-[#6B6B6B] font-body-md text-body-md">
+<p class="">
+              Recently completed an intensive 6-month software engineering fellowship &amp; internship at <strong class="text-[#111111]">Faith Infotech Academy, Technopark</strong>. Built deep technical competencies across asynchronous architectures, distributed database schema design, and production deployment automation.
+            </p>
+<p class="">
+              I treat Python not just as a scripting tool, but as an engine for machine intelligence—connecting RAG pipelines directly to reactive frontend applications.
+            </p>
+</div>
+<div>
+<a class="inline-flex items-center gap-space-xs font-headline-md text-body-lg text-[#2F6BFF] hover:text-[#111111] transition-colors font-bold" data-path="about" href="#">
+<span class="">Read Full Story &amp; Technical Journey</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Metric & Credential Card -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="rounded-2xl bg-[#F7F7F7] border-[1.5px] border-[#111111] p-space-xl flex flex-col gap-space-lg shadow-sm">
+<div class="flex items-center justify-between border-b border-[#E5E5E5] pb-space-md">
+<span class="font-label-caps text-label-caps uppercase text-[#6B6B6B] font-bold">Core Foundation</span>
+<span class="font-label-code text-label-code text-[#2F6BFF] font-bold">TECHNOPARK, TVM</span>
+</div>
+<div class="grid grid-cols-2 gap-space-lg">
+<div>
+<span class="font-headline-xl text-[36px] text-[#111111] font-extrabold block">600+</span>
+<span class="font-body-sm text-body-sm text-[#6B6B6B]">Hours of Intensive Python &amp; Web Systems</span>
+</div>
+<div>
+<span class="font-headline-xl text-[36px] text-[#2F6BFF] font-extrabold block">10+</span>
+<span class="font-body-sm text-body-sm text-[#6B6B6B]">End-to-End Projects Deployed</span>
+</div>
+</div>
+<div class="pt-space-md border-t border-[#E5E5E5] flex flex-col gap-2">
+<span class="font-label-code text-label-code text-[#111111] font-bold">Specialization Focus:</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded-full bg-[#C9C9C9] border border-[#111111] text-xs font-label-code text-[#111111] font-medium">REST APIs</span>
+<span class="px-2.5 py-1 rounded-full bg-[#C9C9C9] border border-[#111111] text-xs font-label-code text-[#111111] font-medium">State Machines</span>
+<span class="px-2.5 py-1 rounded-full bg-[#C9C9C9] border border-[#111111] text-xs font-label-code text-[#111111] font-medium">Vector Embeddings</span>
+<span class="px-2.5 py-1 rounded-full bg-[#C9C9C9] border border-[#111111] text-xs font-label-code text-[#111111] font-medium">Clean Architecture</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- VISUAL & POSTER WORK SECTION -->
+<section class="w-full bg-[#F7F7F7] grid-bg py-space-3xl">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-2xl">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-2 mb-space-xs">
+<svg class="w-3.5 h-3.5 text-[#2F6BFF]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"></path></svg>
+<span class="font-label-code text-label-code text-[#2F6BFF] uppercase tracking-widest font-bold">// 03 • DESIGN &amp; BRAND VERSATILITY</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-[#111111] tracking-tight uppercase font-extrabold">Visual &amp; Poster Work</h2>
+</div>
+<p class="max-w-md font-body-sm text-body-sm text-[#6B6B6B] leading-relaxed">
+          Engineers with strong design intuition build superior software. A curated collection of poster layouts, typographic explorations, and event branding created with Canva &amp; Affinity.
+        </p>
+</div>
+<!-- Poster Grid (3 Visual Showcase Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Visual Card 1: Cyber-Tech Hackathon Poster -->
+<div class="rounded-2xl bg-white border-[1.5px] border-[#111111] overflow-hidden group flex flex-col hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-[4/5] bg-[#EAEAEA] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A dark brutalist hackathon poster designed with neon orange typography, high-contrast monochrome geometric grids, bold Swiss typography reading HACK LAB 2024, clean minimalist cyber aesthetic, photographed as a printed poster mock-up under soft studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxhO7g59ipvYsoUMsoVz_Wr4-9rUI-_5b-zFf2PuHQ4ZFMTpprnIxpzm2RoLuvYvFFBIRun-uvWHvJYgu9WNT1GrMDNibcaBmKQzmVcNcHtLJ8FC1cb1VMt0IY4v8E3poyJkaalAYLNsWJ7ODtumPaEVE52pdQ6lfWcy5LqPdWvWZNq9y8KV1TjkhmiJliFLfvpwyFCdKnXA2amVy0DJ9aeV6OvgrxbG-sOiZ6JRg">
+<div class="absolute inset-0 bg-gradient-to-t from-white/70 via-transparent to-transparent opacity-40"></div>
+<span class="absolute top-space-md left-space-md px-3 py-1 rounded-full bg-white/95 border border-[#111111] backdrop-blur-md font-label-code text-[11px] text-[#111111] font-bold">POSTER LAYOUT</span>
+</div>
+<div class="p-space-lg flex flex-col gap-space-xs">
+<h3 class="font-headline-md text-title-sm text-[#111111] font-bold">HackLab 24 // Tech Invitational</h3>
+<p class="font-body-sm text-body-sm text-[#6B6B6B]">High-impact typography experiment exploring asymmetric columns and visual anchors.</p>
+<span class="font-label-code text-[11px] text-[#6B6B6B] font-medium pt-space-xs">Canva • Affinity Designer</span>
+</div>
+</div>
+<!-- Visual Card 2: AI Symposium Branding -->
+<div class="rounded-2xl bg-white border-[1.5px] border-[#111111] overflow-hidden group flex flex-col hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-[4/5] bg-[#EAEAEA] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern editorial exhibition poster with warm electric amber accents and deep charcoal background, featuring fluid generative 3D wave ribbons and sharp serif and grotesque paired typography announcing an AI Design Symposium, clean scandinavian layout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH7LKTu4zJYpb09ARXhBnCgjb_oP-M3ZVYdstZjAQl353bTTePSMt0U4HOoY0UsvGdJgDAjE9GDsaBPiVRm1YgtI82LbwGz9GYwz6Q2b51VDGvAG19iU6Rrz-ZgpiyQ-0YnpAfqQWaQLMGjATCLrG_s7sjU9BttdOHvo0kyMPGz8artiznvm36uUvRBFfu2s-XeMvJOcaEDccBlM8DGZl-xScuoo_8r7dnlXB7BVk">
+<div class="absolute inset-0 bg-gradient-to-t from-white/70 via-transparent to-transparent opacity-40"></div>
+<span class="absolute top-space-md left-space-md px-3 py-1 rounded-full bg-white/95 border border-[#111111] backdrop-blur-md font-label-code text-[11px] text-[#2F6BFF] font-bold">EVENT BRANDING</span>
+</div>
+<div class="p-space-lg flex flex-col gap-space-xs">
+<h3 class="font-headline-md text-title-sm text-[#111111] font-bold">Symposium on Cognitive Interfaces</h3>
+<p class="font-body-sm text-body-sm text-[#6B6B6B]">Event identity package with cohesive badging, social graphics, and conference schedules.</p>
+<span class="font-label-code text-[11px] text-[#6B6B6B] font-medium pt-space-xs">Affinity • Figma</span>
+</div>
+</div>
+<!-- Visual Card 3: Minimalist Typography Series -->
+<div class="rounded-2xl bg-white border-[1.5px] border-[#111111] overflow-hidden group flex flex-col hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-[4/5] bg-[#EAEAEA] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist architectural exhibition print featuring sharp Swiss typographic hierarchy, large numbers in orange hue, stark negative space, structured 12-column layout grid lines, matte paper texture finish, editorial graphic design work." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJlHma2PzvAaNDq96-DMW4tmxgVsFrSu-Wau_cKtvOdOMpi2apBk6_PaQVTbcUIpqp52_7P0vLXPdOTle-jheRPO_zewzcnzLA_fpWNSxXTjqoivgldbA1qwqGdJmVy1ClHbluoi0_lAQkmZ_fFMRrCeYfym4o3-sLRCfWFozv0oNUEx7PiCg1BLeFNdW9FXkhI7WMP-GmHz1Ot2GiNa6Vz_b9mIEmlomQJ7--gHM">
+<div class="absolute inset-0 bg-gradient-to-t from-white/70 via-transparent to-transparent opacity-40"></div>
+<span class="absolute top-space-md left-space-md px-3 py-1 rounded-full bg-white/95 border border-[#111111] backdrop-blur-md font-label-code text-[11px] text-[#111111] font-bold">EDITORIAL PRINT</span>
+</div>
+<div class="p-space-lg flex flex-col gap-space-xs">
+<h3 class="font-headline-md text-title-sm text-[#111111] font-bold">Construct: Typographic Archetypes</h3>
+<p class="font-body-sm text-body-sm text-[#6B6B6B]">Exploring contrast ratios, baseline grids, and visual tension in monospaced compositions.</p>
+<span class="font-label-code text-[11px] text-[#6B6B6B] font-medium pt-space-xs">Canva Pro • Vector Craft</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- READY TO HIRE / DIRECT CALL TO ACTION -->
+<section class="w-full bg-white border-t border-[#E5E5E5] py-space-3xl">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<div class="rounded-2xl bg-[#F7F7F7] border-[1.5px] border-[#111111] p-space-2xl md:p-space-3xl flex flex-col lg:flex-row lg:items-center justify-between gap-space-2xl relative overflow-hidden shadow-sm">
+<!-- Background decorative coordinate element -->
+<div class="absolute -right-6 -bottom-8 font-label-code text-[120px] md:text-[140px] text-[#E5E5E5] font-extrabold pointer-events-none select-none">
+          2025
+        </div>
+<div class="max-w-2xl flex flex-col gap-space-md z-10">
+<div class="flex items-center gap-2">
+<svg class="w-3.5 h-3.5 text-[#2F6BFF]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"></path></svg>
+<span class="font-label-caps text-label-caps uppercase text-[#2F6BFF] tracking-widest font-bold">// READY TO ENGAGE</span>
+</div>
+<h2 class="font-headline-xl text-[32px] md:text-[44px] text-[#111111] font-extrabold tracking-tight">
+            Looking for a driven Junior<div><span style="letter-spacing: -0.025em;">Full-Stack or AI Developer?</span><br></div></h2>
+<p class="font-body-lg text-body-lg text-[#6B6B6B] leading-relaxed">
+            I am available immediately for full-time junior software engineering roles, technical internships, and innovative AI product contracts. Let's talk about what we can build.
+          </p>
+<div class="flex items-center gap-space-md text-[#111111] font-label-code text-label-code pt-space-xs font-semibold">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#2F6BFF]"></span>Immediate Joining</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#111111]"></span>Remote / On-site</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row lg:flex-col gap-space-md shrink-0 z-10">
+<a class="inline-flex items-center justify-center gap-space-sm px-space-2xl py-3 rounded-full bg-[#111111] text-white hover:bg-[#2F6BFF] transition-all duration-300 font-headline-md text-body-md font-bold shadow-md" data-path="contact" href="#">
+<span class="">Get In Touch</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center gap-space-sm px-space-xl py-3 rounded-full bg-[#C9C9C9] border-[1.5px] border-[#111111] hover:bg-[#111111] hover:text-white text-[#111111] transition-all font-label-code text-label-code font-bold" href="mailto:adarsh.chandran.dev@gmail.com">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span class="">adarshchandran320@gmail.com</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</div></main>
+<footer class="w-full bg-[#F7F7F7] border-t border-[#E5E5E5] pt-space-3xl pb-space-2xl"><div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-2xl"><div class="rounded-2xl bg-white border-[1.5px] border-[#111111] p-space-xl md:p-space-2xl flex flex-col md:flex-row md:items-center justify-between gap-space-xl shadow-sm"><div class="max-w-2xl"><span class="font-label-caps text-label-caps uppercase text-[#2F6BFF] tracking-widest block mb-space-sm font-bold">Collaborate</span><h2 class="font-headline-md text-[24px] md:text-[28px] text-[#111111] font-extrabold tracking-tight">Have an AI or Full-Stack project in mind? Let's build something extraordinary.</h2></div><a class="inline-flex items-center justify-center gap-space-sm px-space-xl py-3 rounded-full bg-[#111111] text-white hover:bg-[#2F6BFF] transition-all font-headline-md text-body-md font-bold shrink-0 shadow-md" data-path="contact" href="#"><span class="">Start a Conversation</span><span class="material-symbols-outlined text-[19px]">arrow_outward</span></a></div><div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg pt-space-lg text-[#6B6B6B] border-t border-[#E5E5E5]"><div class="flex flex-col gap-space-xs"><span class="font-label-code text-label-code text-[#111111] font-bold">adarsh.chandran.dev@gmail.com</span><span class="font-body-sm text-body-sm text-[#6B6B6B]">© 2025 Adarsh Chandran. Built with Python &amp; AI spirit.</span></div><div class="flex items-center gap-space-lg font-body-sm text-body-sm font-medium"><a class="hover:text-[#2F6BFF] transition-colors" data-path="projects" href="#">Projects</a><a class="hover:text-[#2F6BFF] transition-colors" data-path="about" href="#">About</a><a class="hover:text-[#2F6BFF] transition-colors" data-path="experience-&amp;-skills" href="#">Skills</a><a class="hover:text-[#2F6BFF] transition-colors" data-path="contact" href="#">Contact</a><a class="hover:text-[#2F6BFF] transition-colors" href="https://github.com" rel="noreferrer" target="_blank">GitHub</a><a class="hover:text-[#2F6BFF] transition-colors" href="https://linkedin.com" rel="noreferrer" target="_blank">LinkedIn</a></div></div></div></footer>
+
+</body></html>
