@@ -33,8 +33,8 @@
 ### Colors
 - `canvas`: `#F7F7F7` (Base page background)
 - `ink`: `#111111` (Primary text, dark borders, inverted buttons)
-- `muted`: `#6B6B6B` (Secondary text, metadata, subtle borders)
-- `accent`: `#2F6BFF` (Electric Cobalt Blue: interactive links, hover states, active indicators)
+- `muted`: `#5F5F5F` (Secondary text, metadata, subtle borders - WCAG AA compliant 5.96:1 on canvas)
+- `accent`: `#255DE0` (Electric Cobalt Blue: interactive links, hover states, active indicators - WCAG AA compliant 5.27:1 on canvas, 5.64:1 on surface)
 - `surface`: `#FFFFFF` (Card surfaces, inputs, modal containers)
 - `pill`: `#C9C9C9` (Tag fill background)
 - `grid-line`: `#E5E5E5` (1px background grid line stroke)
@@ -304,9 +304,11 @@ export const skills = {
 ---
 
 ## 7. Accessibility, Performance, and SEO
-- **Semantic HTML**: Proper `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>` landmarks.
-- **Focus Rings**: Electric cobalt `#2F6BFF` outline rings (`focus-visible:ring-2 focus-visible:ring-accent`).
+- **Semantic HTML**: Proper `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>` landmarks. Single `h1` per route.
+- **Focus Rings & Trapping**: Electric cobalt `#255DE0` outline rings (`focus-visible:ring-2 focus-visible:ring-accent`). Mobile menu features complete keyboard focus trapping and `Escape` key dismissal returning focus to toggle trigger.
 - **Accessible Email Copy Action**: The copyable email button has an electric cobalt focus ring (`focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2`) and triggers an `aria-live="polite"` screen-reader announcement (`Email copied to clipboard`) when clicked.
-- **Keyboard Navigation**: Accessible skip-to-content link, escape to close mobile menus.
-- **Motion Reduction**: All Framer Motion variants respect `useReducedMotion()`.
-- **Pre-Deploy Safety**: All TODO markers and fallback alerts must be resolved before production deployment.
+- **Keyboard Navigation**: Accessible skip-to-content link targeting `<main id="main-content">` on all routes.
+- **Motion Optimization**: Shared `useMotionPreference` hook built on `useReducedMotion()`. Under reduced motion, all animations switch to pure opacity fades or are disabled. No layout-triggering dimension changes (only `transform` and `opacity` animated). Hero headline word-by-word reveal completes within 0.8s and provides single `aria-label` for screen readers.
+- **Performance & Assets**: Lazy loading on all gallery and project images with explicit `width`, `height`, and `decoding="async"` attributes to guarantee 0 CLS. Dynamic route splitting with `React.lazy()` and minimal accessible `Suspense` fallback. Fonts preloaded with `font-display: swap`. Immutable asset caching configured in `vercel.json`.
+- **SEO & Social Graph**: `react-helmet-async` for route-level title and description. Canonical URLs rendered dynamically via `VITE_SITE_URL`. Open Graph and Twitter Card tags. 404 page enforces `noindex`. Generated `public/robots.txt`, `public/sitemap.xml`, and `public/og-image.png` (1200x630 placeholder).
+- **Pre-Deploy Safety**: All items in `docs/pre-deploy-checklist.md` must be satisfied before production release.

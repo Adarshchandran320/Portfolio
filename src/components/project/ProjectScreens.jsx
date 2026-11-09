@@ -13,7 +13,10 @@ function ScreenItem({ screen, slug, index }) {
           <img
             src={imageSrc}
             alt={screen.caption || screen.title || `Project screen ${index + 1}`}
+            width="800"
+            height="450"
             loading="lazy"
+            decoding="async"
             onError={() => setImageError(true)}
             className="w-full h-full object-cover"
           />

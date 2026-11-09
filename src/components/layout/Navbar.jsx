@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { profile } from '../../data/profile';
 import { isRealData } from '../../utils/projects';
@@ -7,6 +7,8 @@ import Button from '../common/Button';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const toggleButtonRef = useRef(null);
+  const drawerRef = useRef(null);
 
   const navLinks = [
     { name: 'Projects', to: '/projects' },
@@ -17,6 +19,55 @@ export default function Navbar() {
   const hasResume = Boolean(isRealData(profile.resumePath) && profile.resumePath);
   const hasGithub = Boolean(isRealData(profile.githubUrl) && profile.githubUrl);
   const hasLinkedin = Boolean(isRealData(profile.linkedinUrl) && profile.linkedinUrl);
+
+  // Focus trap and Escape key listener for mobile menu
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    // Trap focus inside drawer
+    const drawerElement = drawerRef.current;
+    if (!drawerElement) return;
+
+    const focusableElements = drawerElement.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    // Initial focus on first interactive element
+    firstElement?.focus();
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setMobileMenuOpen(false);
+        toggleButtonRef.current?.focus();
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        if (focusableElements.length === 0) {
+          e.preventDefault();
+          return;
+        }
+
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement?.focus();
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement?.focus();
+          }
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-grid-line">
@@ -109,11 +160,13 @@ export default function Navbar() {
 
           {/* Mobile Menu Toggle Button */}
           <button
+            ref={toggleButtonRef}
             type="button"
             className="md:hidden w-9 h-9 rounded-full bg-surface border-1.5 border-ink text-ink flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-dialog"
           >
             <span className="material-symbols-outlined text-[20px]">
               {mobileMenuOpen ? 'close' : 'menu'}
@@ -124,7 +177,14 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-grid-line bg-canvas px-margin-mobile py-space-md flex flex-col gap-space-md animate-in slide-in-from-top-2 duration-200">
+        <div
+          id="mobile-nav-dialog"
+          ref={drawerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation Menu"
+          className="md:hidden border-t border-grid-line bg-canvas px-margin-mobile py-space-md flex flex-col gap-space-md animate-in slide-in-from-top-2 duration-200"
+        >
           <nav className="flex flex-col gap-space-sm" aria-label="Mobile Navigation">
             {navLinks.map((link) => (
               <NavLink

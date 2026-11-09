@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useMotionPreference } from '../../hooks/useMotionPreference';
 
 export default function MotionSection({
   children,
@@ -8,23 +9,18 @@ export default function MotionSection({
   delay = 0,
   ...props
 }) {
-  const shouldReduceMotion = useReducedMotion();
+  const { shouldReduceMotion, fadeUpVariant, viewportOnce } = useMotionPreference();
 
-  const variants = {
-    hidden: {
-      opacity: shouldReduceMotion ? 1 : 0,
-      y: shouldReduceMotion ? 0 : 24,
-    },
+  const customVariant = delay > 0 && !shouldReduceMotion ? {
+    hidden: fadeUpVariant.hidden,
     visible: {
-      opacity: 1,
-      y: 0,
+      ...fadeUpVariant.visible,
       transition: {
-        duration: shouldReduceMotion ? 0 : 0.5,
-        delay: shouldReduceMotion ? 0 : delay,
-        ease: [0.25, 0.1, 0.25, 1],
+        ...fadeUpVariant.visible.transition,
+        delay,
       },
     },
-  };
+  } : fadeUpVariant;
 
   return (
     <motion.section
@@ -32,8 +28,8 @@ export default function MotionSection({
       className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-60px' }}
-      variants={variants}
+      viewport={viewportOnce}
+      variants={customVariant}
       {...props}
     >
       {children}

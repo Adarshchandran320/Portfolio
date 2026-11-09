@@ -123,13 +123,34 @@ Create `GEMINI.md` / `CLAUDE.md` with:
 - Created `docs/adding-a-project.md` and added commented template entry to `src/data/projects.js`.
 - Run automated verification test suite.
 
-### Phase 4: About & Contact Pages (NEXT SCOPE)
+### Phase 4: About & Contact Pages (COMPLETED)
 - `/about` with 6-month Technopark internship experience, Computer Science education (strictly no DOB, no CGPA), and client-side filterable skills matrix (Web, AI-Data, Tools).
 - `/contact` with one-line availability status from `profile.js` (`availabilityStatus`), Formspree form (dev mock vs prod error fallback with mailto), accessible copyable email (visible focus ring & aria-live "Copied" announcement), and direct channels (GitHub, LinkedIn, location).
 - Explicitly excluded: no availability stats numbers, no interactive Python terminal card.
 
-### Phase 5: Polish, Accessibility, SEO & Quality Pass (LATER)
-- Scroll animations, responsive pass (360px, 768px, 1280px+), Lighthouse audit, keyboard navigation, focus states.
+### Phase 5: Polish, Accessibility, SEO & Performance (COMPLETED)
+- **Motion (Framer Motion)**:
+  - Created shared `useMotionPreference` hook wrapping `useReducedMotion()`.
+  - Staggered reveals (0.08s), 24px fade up, 0.25s page transition fade, card lift 4px, button scale 1.02.
+  - Hero headline word-by-word reveal in <0.8s with screen reader single `aria-label`.
+  - Zero layout-thrashing animations (only `transform` and `opacity`).
+- **Accessibility & Contrast**:
+  - Theme tokens adjusted in `tailwind.config.js`: `accent` to `#255DE0` (5.27:1) and `muted` to `#5F5F5F` (5.96:1) for full WCAG AA compliance.
+  - Mobile drawer keyboard focus trap, `Escape` key close listener, `aria-modal="true"`, `role="dialog"`.
+  - Accessible skip-to-content link targeting `<main id="main-content">` on all routes.
+  - Single `h1` per page, descriptive image alt text, and `aria-hidden` on decorative SVG icons.
+- **Performance & Asset Delivery**:
+  - Image lazy-loading with explicit `width`, `height`, and `decoding="async"`.
+  - Dynamic route code-splitting via `React.lazy()` and `Suspense` (`RouteFallback`).
+  - Google Fonts preloaded with `font-display: swap` in `index.html`.
+  - Immutable asset caching and header directives in `vercel.json`.
+- **SEO & Search Graph**:
+  - Canonical URL dynamically generated with `VITE_SITE_URL` from `.env`.
+  - Open Graph and Twitter Card tags per-route using `react-helmet-async`.
+  - `NotFoundPage` sets `noindex`.
+  - Static `public/sitemap.xml`, `public/robots.txt`, and generated 1200x630 placeholder `public/og-image.png`.
+- **Deploy Readiness**:
+  - Comprehensive pre-deploy checklist document created at `docs/pre-deploy-checklist.md`.
 
 ---
 

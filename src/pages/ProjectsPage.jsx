@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import SEO from '../components/seo/SEO';
 import PageTransition from '../components/layout/PageTransition';
 import SectionHeading from '../components/common/SectionHeading';
@@ -10,9 +10,10 @@ import {
   getUniqueStackTags,
   filterProjectsByTag,
 } from '../utils/projects';
+import { useMotionPreference } from '../hooks/useMotionPreference';
 
 export default function ProjectsPage() {
-  const shouldReduceMotion = useReducedMotion();
+  const { staggerContainerVariant, fadeUpVariant } = useMotionPreference();
   const [selectedTag, setSelectedTag] = useState('All');
 
   // 1. Get visible projects (caseStudy !== false OR has liveUrl/githubUrl), sorted by date
@@ -27,28 +28,6 @@ export default function ProjectsPage() {
   // Show filter chips row ONLY when there are more than 6 projects
   const showFilterChips = visibleProjects.length > 6;
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.08,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 16 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0 : 0.35,
-        ease: 'easeOut',
-      },
-    },
-  };
-
   return (
     <PageTransition>
       <SEO
@@ -62,6 +41,7 @@ export default function ProjectsPage() {
           {/* Header */}
           <div className="flex flex-col gap-space-md">
             <SectionHeading
+              headingLevel="h1"
               kicker="// ENGINEERING ARCHIVE"
               title="All Projects &amp; Case Studies"
               description="A complete catalog of full-stack platforms, autonomous RAG architectures, machine learning models, and production web systems."
@@ -101,7 +81,7 @@ export default function ProjectsPage() {
 
           {/* Project Cards Grid */}
           <motion.div
-            variants={containerVariants}
+            variants={staggerContainerVariant}
             initial="hidden"
             animate="visible"
             key={selectedTag}
@@ -109,25 +89,24 @@ export default function ProjectsPage() {
           >
             {filteredProjects.length === 0 ? (
               <div className="lg:col-span-12 p-space-2xl rounded-2xl bg-surface border-1.5 border-ink text-center flex flex-col items-center gap-space-sm shadow-sm">
-                <span className="material-symbols-outlined text-4xl text-muted">search_off</span>
+                <span className="material-symbols-outlined text-4xl text-muted" aria-hidden="true">search_off</span>
                 <h3 className="font-headline text-xl font-bold text-ink">No matching projects found</h3>
                 <p className="font-body text-sm text-muted">No projects found with the "{selectedTag}" stack filter.</p>
                 <button
                   type="button"
                   onClick={() => setSelectedTag('All')}
-                  className="mt-2 px-4 py-1.5 rounded-full bg-ink text-surface font-headline text-xs font-bold hover:bg-accent transition-colors"
+                  className="mt-2 px-4 py-1.5 rounded-full bg-ink text-surface font-headline text-xs font-bold hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   Reset Filter
                 </button>
               </div>
             ) : (
               filteredProjects.map((project, index) => {
-                // If viewing all projects, first card can be flagship (12 cols) for prominence
                 const isFirst = index === 0 && selectedTag === 'All';
                 const colSpan = isFirst ? 'lg:col-span-12' : 'lg:col-span-6';
 
                 return (
-                  <motion.div key={project.slug} variants={itemVariants} className={colSpan}>
+                  <motion.div key={project.slug} variants={fadeUpVariant} className={colSpan}>
                     <ProjectCard project={project} isFlagship={isFirst} />
                   </motion.div>
                 );

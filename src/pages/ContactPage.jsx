@@ -1,13 +1,14 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import SEO from '../components/seo/SEO';
 import PageTransition from '../components/layout/PageTransition';
 import ContactForm from '../components/contact/ContactForm';
 import ChannelCard from '../components/contact/ChannelCard';
 import { profile } from '../data/profile';
+import { useMotionPreference } from '../hooks/useMotionPreference';
 
 export default function ContactPage() {
-  const shouldReduceMotion = useReducedMotion();
+  const { fadeUpVariant } = useMotionPreference();
 
   return (
     <PageTransition>
@@ -19,9 +20,9 @@ export default function ContactPage() {
       <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin py-space-xl md:py-space-2xl flex flex-col gap-space-2xl">
         {/* Availability Header */}
         <motion.div
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.4 }}
+          variants={fadeUpVariant}
+          initial="hidden"
+          animate="visible"
           className="flex flex-col gap-space-md max-w-4xl"
         >
           {profile.availabilityStatus && (

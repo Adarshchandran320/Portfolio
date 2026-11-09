@@ -43,7 +43,7 @@ export default function ProjectDetailPage() {
   return (
     <PageTransition>
       <SEO
-        title={project.title}
+        title={`${project.title} | Case Study`}
         description={project.subtitle}
       />
 
@@ -185,7 +185,7 @@ export default function ProjectDetailPage() {
                     </span>
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-space-sm font-body text-sm text-ink list-none p-0">
                       {project.whatIBuilt.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2 p- space-xs">
+                        <li key={idx} className="flex items-start gap-2 p-space-xs">
                           <span className="material-symbols-outlined text-accent text-[18px] shrink-0 mt-0.5">
                             check_circle
                           </span>

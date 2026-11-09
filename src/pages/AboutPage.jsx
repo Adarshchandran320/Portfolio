@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import SEO from '../components/seo/SEO';
 import PageTransition from '../components/layout/PageTransition';
 import Button from '../components/common/Button';
@@ -8,9 +8,10 @@ import EducationCard from '../components/about/EducationCard';
 import SkillsGrid from '../components/about/SkillsGrid';
 import { profile } from '../data/profile';
 import { isRealData } from '../utils/projects';
+import { useMotionPreference } from '../hooks/useMotionPreference';
 
 export default function AboutPage() {
-  const shouldReduceMotion = useReducedMotion();
+  const { fadeUpVariant } = useMotionPreference();
   const hasResume = Boolean(isRealData(profile.resumePath) && profile.resumePath);
 
   return (
@@ -24,9 +25,9 @@ export default function AboutPage() {
         {/* Top Hero / Intro Section */}
         <section className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin w-full">
           <motion.div
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.4 }}
+            variants={fadeUpVariant}
+            initial="hidden"
+            animate="visible"
             className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start"
           >
             {/* Bio and Headline Column */}

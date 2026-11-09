@@ -1,0 +1,5 @@
+# robots.txt for adarshchandran.dev
+User-agent: *
+Allow: /
+
+Sitemap: https://adarshchandran.dev/sitemap.xml

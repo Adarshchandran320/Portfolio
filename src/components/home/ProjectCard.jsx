@@ -124,7 +124,7 @@ export default function ProjectCard({ project, isFlagship = false }) {
 
   if (isFlagship) {
     return (
-      <article className="lg:col-span-12 rounded-2xl bg-surface border-1.5 border-ink overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col lg:flex-row">
+      <article className="lg:col-span-12 rounded-2xl bg-surface border-1.5 border-ink overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 motion-reduce:hover:translate-y-0 transition-all duration-300 flex flex-col lg:flex-row">
         {/* Left Side: Meta & Content */}
         <div className={`p-space-lg md:p-space-xl flex flex-col justify-between ${visualMockup ? 'lg:w-1/2' : 'w-full'} gap-space-lg`}>
           <div className="flex flex-col gap-space-md">
@@ -215,7 +215,7 @@ export default function ProjectCard({ project, isFlagship = false }) {
 
   // Standard Card Layout
   return (
-    <article className="rounded-2xl bg-surface border-1.5 border-ink p-space-lg md:p-space-xl flex flex-col justify-between gap-space-md hover:shadow-xl transition-all duration-300">
+    <article className="rounded-2xl bg-surface border-1.5 border-ink p-space-lg md:p-space-xl flex flex-col justify-between gap-space-md hover:shadow-xl hover:-translate-y-1 motion-reduce:hover:translate-y-0 transition-all duration-300">
       <div className="flex flex-col gap-space-md">
         <div className="flex items-center justify-between gap-2">
           <Tag variant="default" size="sm">

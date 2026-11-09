@@ -9,8 +9,8 @@ export default {
       colors: {
         canvas: "#F7F7F7",
         ink: "#111111",
-        muted: "#6B6B6B",
-        accent: "#2F6BFF",
+        muted: "#5F5F5F",
+        accent: "#255DE0",
         surface: "#FFFFFF",
         pill: "#C9C9C9",
         "grid-line": "#E5E5E5",

@@ -1,33 +1,12 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { visualWorks } from '../../data/visualWork';
+import { useMotionPreference } from '../../hooks/useMotionPreference';
 import SectionHeading from '../common/SectionHeading';
 import Tag from '../common/Tag';
 
 export default function DesignGallery() {
-  const shouldReduceMotion = useReducedMotion();
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.1,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 16 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0 : 0.4,
-        ease: 'easeOut',
-      },
-    },
-  };
+  const { staggerContainerVariant, fadeUpVariant, viewportOnce } = useMotionPreference();
 
   return (
     <section className="w-full bg-canvas grid-bg py-space-2xl md:py-space-3xl">
@@ -44,25 +23,28 @@ export default function DesignGallery() {
 
         {/* 3 Visual Showcase Cards */}
         <motion.div
-          variants={containerVariants}
+          variants={staggerContainerVariant}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={viewportOnce}
           className="grid grid-cols-1 md:grid-cols-3 gap-space-lg"
         >
           {visualWorks.map((work) => (
             <motion.article
               key={work.id}
-              variants={cardVariants}
-              className="rounded-2xl bg-surface border-1.5 border-ink overflow-hidden group flex flex-col hover:shadow-xl transition-all duration-300"
+              variants={fadeUpVariant}
+              className="rounded-2xl bg-surface border-1.5 border-ink overflow-hidden group flex flex-col hover:shadow-xl hover:-translate-y-1 motion-reduce:hover:translate-y-0 transition-all duration-300"
             >
               {/* Media Container with 4:5 Aspect Ratio */}
               <div className="relative aspect-[4/5] bg-surface-container-low overflow-hidden">
                 <img
                   src={work.imageUrl}
                   alt={work.alt}
+                  width="400"
+                  height="500"
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-105 motion-reduce:group-hover:scale-100 transition-transform duration-500"
                 />
                 
                 {/* Category Pill Overlay */}

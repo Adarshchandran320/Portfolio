@@ -10,6 +10,7 @@ export default function NotFoundPage() {
       <SEO
         title="404 - Not Found"
         description="The requested route does not exist."
+        noindex={true}
       />
 
       <div className="min-h-[70vh] w-full bg-canvas grid-bg flex flex-col items-center justify-center px-margin-mobile md:px-margin py-space-3xl text-center">
