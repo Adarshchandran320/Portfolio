@@ -8,9 +8,14 @@
   }
 
   html {
-    scroll-behavior: smooth;
     background-color: #F7F7F7;
     color: #111111;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {

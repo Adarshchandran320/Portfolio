@@ -4,6 +4,7 @@ import { profile } from '../../data/profile';
 import { isRealData } from '../../utils/projects';
 import { useMotionPreference } from '../../hooks/useMotionPreference';
 import Button from '../common/Button';
+import SplitText from '../effects/SplitText';
 
 export default function ContactCTA() {
   const { fadeUpVariant, viewportOnce } = useMotionPreference();
@@ -36,9 +37,11 @@ export default function ContactCTA() {
               </span>
             </div>
 
-            <h2 className="font-headline text-3xl sm:text-4xl lg:text-5xl text-ink font-extrabold tracking-tight">
-              {cta.headline}
-            </h2>
+            <SplitText
+              as="h2"
+              text={cta.headline}
+              className="font-headline text-3xl sm:text-4xl lg:text-5xl text-ink font-extrabold tracking-tight"
+            />
 
             <p className="font-body text-base sm:text-lg text-muted leading-relaxed">
               {cta.description}

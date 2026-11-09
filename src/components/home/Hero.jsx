@@ -1,5 +1,5 @@
-import React, { useRef, Suspense, lazy } from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef, useState, useEffect, Suspense, lazy } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { profile } from '../../data/profile';
 import { skills } from '../../data/skills';
 import { useMotionPreference } from '../../hooks/useMotionPreference';
@@ -22,6 +22,31 @@ const HeroGridField = lazy(() => {
 export default function Hero() {
   const heroRef = useRef(null);
   const { shouldReduceMotion, wordRevealVariant } = useMotionPreference();
+
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    setIsDesktop(mq.matches);
+    const handler = (e) => setIsDesktop(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  // Hero scroll-linked effect: headline moves up slightly (max 60px), fades to 0.4, scales to 0.97
+  // Starts from normal state (0, 1, 1). Only animates transform and opacity.
+  // Disabled under prefers-reduced-motion and on screens < 768px.
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const headlineOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.4]);
+  const headlineScale = useTransform(scrollYProgress, [0, 1], [1, 0.97]);
+
+  const canAnimateScroll = !shouldReduceMotion && isDesktop;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -108,62 +133,71 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Monumental Display Headline with Word-by-Word Reveal */}
+          {/* Monumental Display Headline with Word-by-Word Reveal & Scroll-linked Transform */}
           <motion.div variants={itemVariants}>
-            <BoundingBox className="max-w-5xl py-space-md">
-              <div className="p-space-md flex flex-col gap-space-md">
-                <h1
-                  aria-label={`Hi, I'm ${profile.name}. PYTHON FULL STACK DEVELOPER building AI-powered apps.`}
-                  className="font-headline text-[36px] sm:text-[52px] lg:text-[72px] text-ink font-extrabold leading-[1.04] tracking-tight"
-                >
-                  {/* Line 1 */}
-                  <span className="block">
-                    {line1Words.map((word, i) => (
-                      <motion.span
-                        key={i}
-                        variants={wordRevealVariant}
-                        aria-hidden="true"
-                        className="inline-block mr-3 sm:mr-4"
-                      >
-                        {word}
-                      </motion.span>
-                    ))}
-                  </span>
+            <motion.div
+              style={
+                canAnimateScroll
+                  ? { y: headlineY, opacity: headlineOpacity, scale: headlineScale }
+                  : undefined
+              }
+              className="will-change-transform"
+            >
+              <BoundingBox className="max-w-5xl py-space-md">
+                <div className="p-space-md flex flex-col gap-space-md">
+                  <h1
+                    aria-label={`Hi, I'm ${profile.name}. PYTHON FULL STACK DEVELOPER building AI-powered apps.`}
+                    className="font-headline text-[36px] sm:text-[52px] lg:text-[72px] text-ink font-extrabold leading-[1.04] tracking-tight"
+                  >
+                    {/* Line 1 */}
+                    <span className="block">
+                      {line1Words.map((word, i) => (
+                        <motion.span
+                          key={i}
+                          variants={wordRevealVariant}
+                          aria-hidden="true"
+                          className="inline-block mr-3 sm:mr-4"
+                        >
+                          {word}
+                        </motion.span>
+                      ))}
+                    </span>
 
-                  {/* Line 2 with Accent Underline */}
-                  <span className="inline-block underline decoration-accent decoration-[4px] sm:decoration-[5px] underline-offset-8 mt-1">
-                    {line2Words.map((word, i) => (
-                      <motion.span
-                        key={i}
-                        variants={wordRevealVariant}
-                        aria-hidden="true"
-                        className="inline-block mr-2.5 sm:mr-3.5 text-ink"
-                      >
-                        {word}
-                      </motion.span>
-                    ))}
-                  </span>
+                    {/* Line 2 with Accent Underline */}
+                    <span className="inline-block underline decoration-accent decoration-[4px] sm:decoration-[5px] underline-offset-8 mt-1">
+                      {line2Words.map((word, i) => (
+                        <motion.span
+                          key={i}
+                          variants={wordRevealVariant}
+                          aria-hidden="true"
+                          className="inline-block mr-2.5 sm:mr-3.5 text-ink"
+                        >
+                          {word}
+                        </motion.span>
+                      ))}
+                    </span>
 
-                  {/* Line 3 */}
-                  <span className="block mt-1">
-                    {line3Words.map((word, i) => (
-                      <motion.span
-                        key={i}
-                        variants={wordRevealVariant}
-                        aria-hidden="true"
-                        className="inline-block mr-2.5 sm:mr-3"
-                      >
-                        {word}
-                      </motion.span>
-                    ))}
-                  </span>
-                </h1>
+                    {/* Line 3 */}
+                    <span className="block mt-1">
+                      {line3Words.map((word, i) => (
+                        <motion.span
+                          key={i}
+                          variants={wordRevealVariant}
+                          aria-hidden="true"
+                          className="inline-block mr-2.5 sm:mr-3"
+                        >
+                          {word}
+                        </motion.span>
+                      ))}
+                    </span>
+                  </h1>
 
-                <p className="max-w-2xl font-body text-base sm:text-lg text-muted leading-relaxed pt-space-xs font-normal">
-                  {profile.heroSubtitle}
-                </p>
-              </div>
-            </BoundingBox>
+                  <p className="max-w-2xl font-body text-base sm:text-lg text-muted leading-relaxed pt-space-xs font-normal">
+                    {profile.heroSubtitle}
+                  </p>
+                </div>
+              </BoundingBox>
+            </motion.div>
           </motion.div>
 
           {/* CTAs & Highlight Chips */}

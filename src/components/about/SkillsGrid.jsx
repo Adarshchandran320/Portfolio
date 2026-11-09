@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { skills } from '../../data/skills';
 import Tag from '../common/Tag';
+import SplitText from '../effects/SplitText';
 
 export default function SkillsGrid() {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -60,9 +61,12 @@ export default function SkillsGrid() {
           <span className="font-mono text-xs text-accent uppercase tracking-widest block mb-1 font-bold">
             {'// 02 • ARSENAL'}
           </span>
-          <h2 id="skills-matrix-heading" className="font-headline text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
-            Technical Skills Matrix
-          </h2>
+          <SplitText
+            as="h2"
+            id="skills-matrix-heading"
+            text="Technical Skills Matrix"
+            className="font-headline text-2xl sm:text-3xl font-extrabold text-ink tracking-tight scroll-mt-24"
+          />
         </div>
 
         {/* Filter Tabs */}

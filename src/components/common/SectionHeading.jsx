@@ -1,4 +1,5 @@
 import React from 'react';
+import SplitText from '../effects/SplitText';
 
 export default function SectionHeading({
   kicker,
@@ -24,9 +25,11 @@ export default function SectionHeading({
         </div>
       )}
       {title && (
-        <HeadingTag className="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight uppercase">
-          {title}
-        </HeadingTag>
+        <SplitText
+          as={HeadingTag}
+          text={title}
+          className="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight uppercase"
+        />
       )}
       {description && (
         <p className={`font-body text-sm sm:text-base text-muted max-w-2xl leading-relaxed mt-1 ${isCenter ? 'mx-auto' : ''}`}>

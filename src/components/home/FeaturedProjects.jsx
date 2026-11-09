@@ -11,7 +11,7 @@ export default function FeaturedProjects() {
   const featuredList = getFeaturedProjects(projects, 4);
 
   return (
-    <section id="featured-projects" className="w-full bg-canvas grid-bg py-space-2xl md:py-space-3xl">
+    <section id="featured-projects" className="w-full bg-canvas grid-bg py-space-2xl md:py-space-3xl scroll-mt-24">
       <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-2xl">
         
         {/* Section Header */}

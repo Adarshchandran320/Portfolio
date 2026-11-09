@@ -158,6 +158,15 @@ Create `GEMINI.md` / `CLAUDE.md` with:
   - Comprehensive pre-deploy checklist document created at `docs/pre-deploy-checklist.md`.
   - Social links centralized in `src/data/profile.js` (`githubUrl`, `linkedinUrl`) and verified across all views.
   - Automated build-time validation script `scripts/check-links.js` integrated into `npm run build` to enforce valid HTTPS URLs on `github.com` and `linkedin.com` with zero "TODO" or "Vanity" tokens.
+- **Scroll & Text Motion Enhancements**:
+  - `SplitText.jsx` created using Framer Motion with word-level overflow-hidden masks, 0.04s stagger, 0.5s ease-out, `aria-label` accessibility on parent container, `aria-hidden` on split spans, `pb-[0.14em] -mb-[0.14em]` descender clipping protection, and reduced-motion static fallback.
+  - Applied `SplitText` to section H2s across Home, Projects, About, and Contact (`SectionHeading`, `AboutTeaser`, `ContactCTA`, `AboutPage`, `SkillsGrid`, `ContactForm`, `Footer`).
+  - Implemented the Hero scroll effect as the single approved exception to "no parallax": `useScroll` with `["start start", "end start"]`, moving headline up max 60px, fading to 0.4 opacity, and scaling to 0.97 (animating only `transform` and `opacity`; disabled on screens < 768px and under `prefers-reduced-motion`).
+  - Scoped `html { scroll-behavior: smooth }` inside `@media (prefers-reduced-motion: no-preference)` in `src/index.css`.
+  - Added `scroll-mt-24` across all anchored sections (`#featured-projects`, `#skills-matrix-heading`, `#trajectory-heading`, `#about-teaser`, `#visual-work`).
+  - Updated `ScrollToTop.jsx` with hash scroll targeting, focus management (`focus({ preventScroll: true })`), and top scroll on non-hash route change.
+  - Added accessible "Back to top" button in `Footer.jsx` with electric cobalt focus ring.
+  - Verified 0 new dependencies (no GSAP, no Lenis), 0 lint errors/warnings, clean build, and 100% test pass rate in `scripts/test-scroll-text-effects.js`.
 
 ---
 

@@ -9,6 +9,7 @@ import SkillsGrid from '../components/about/SkillsGrid';
 import { profile } from '../data/profile';
 import { isRealData } from '../utils/projects';
 import { useMotionPreference } from '../hooks/useMotionPreference';
+import SplitText from '../components/effects/SplitText';
 
 export default function AboutPage() {
   const { fadeUpVariant } = useMotionPreference();
@@ -161,9 +162,12 @@ export default function AboutPage() {
                 <span className="font-mono text-xs uppercase text-accent tracking-widest block mb-1 font-bold">
                   {'// 01 • TRAJECTORY'}
                 </span>
-                <h2 id="trajectory-heading" className="font-headline text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
-                  Professional Experience &amp; Education
-                </h2>
+                <SplitText
+                  as="h2"
+                  id="trajectory-heading"
+                  text="Professional Experience & Education"
+                  className="font-headline text-2xl sm:text-3xl font-extrabold text-ink tracking-tight scroll-mt-24"
+                />
               </div>
               <p className="font-body text-xs sm:text-sm text-muted max-w-md">
                 Demonstrated engineering rigor through intensive full stack internship training, modern stack deployment, and academic foundation.

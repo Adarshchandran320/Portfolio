@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { profile } from '../../data/profile';
 import Button from '../common/Button';
+import SplitText from '../effects/SplitText';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -156,9 +157,11 @@ export default function ContactForm() {
           <span className="font-mono text-xs text-accent tracking-widest uppercase block font-bold">
             {'// DIRECT TRANSMISSION'}
           </span>
-          <h2 className="font-headline text-xl sm:text-2xl font-extrabold text-ink">
-            Send a Message
-          </h2>
+          <SplitText
+            as="h2"
+            text="Send a Message"
+            className="font-headline text-xl sm:text-2xl font-extrabold text-ink"
+          />
         </div>
         <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-pill border border-ink font-mono text-xs text-ink font-semibold">
           <span className="w-2 h-2 rounded-full bg-accent" />

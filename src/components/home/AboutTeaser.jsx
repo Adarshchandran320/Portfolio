@@ -4,13 +4,14 @@ import { motion } from 'framer-motion';
 import { profile } from '../../data/profile';
 import { useMotionPreference } from '../../hooks/useMotionPreference';
 import Tag from '../common/Tag';
+import SplitText from '../effects/SplitText';
 
 export default function AboutTeaser() {
   const { fadeUpVariant, viewportOnce } = useMotionPreference();
   const teaser = profile.aboutTeaser;
 
   return (
-    <section className="w-full bg-surface border-y border-grid-line py-space-2xl md:py-space-3xl">
+    <section id="about-teaser" className="w-full bg-surface border-y border-grid-line py-space-2xl md:py-space-3xl scroll-mt-24">
       <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
         <motion.div
           variants={fadeUpVariant}
@@ -30,9 +31,11 @@ export default function AboutTeaser() {
               </span>
             </div>
 
-            <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl text-ink font-extrabold leading-tight">
-              “{teaser.quote}”
-            </h2>
+            <SplitText
+              as="h2"
+              text={`“${teaser.quote}”`}
+              className="font-headline text-2xl sm:text-3xl lg:text-4xl text-ink font-extrabold leading-tight"
+            />
 
             <div className="flex flex-col gap-space-sm text-muted font-body text-sm sm:text-base leading-relaxed">
               {teaser.body.map((paragraph, index) => (

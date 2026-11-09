@@ -43,7 +43,7 @@ export default function ProjectsPage() {
             <SectionHeading
               headingLevel="h1"
               kicker="// ENGINEERING ARCHIVE"
-              title="All Projects &amp; Case Studies"
+              title="All Projects & Case Studies"
               description="A complete catalog of full-stack platforms, autonomous RAG architectures, machine learning models, and production web systems."
             />
 
