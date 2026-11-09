@@ -151,6 +151,8 @@ Create `GEMINI.md` / `CLAUDE.md` with:
   - Static `public/sitemap.xml`, `public/robots.txt`, and generated 1200x630 placeholder `public/og-image.png`.
 - **Deploy Readiness**:
   - Comprehensive pre-deploy checklist document created at `docs/pre-deploy-checklist.md`.
+  - Social links centralized in `src/data/profile.js` (`githubUrl`, `linkedinUrl`) and verified across all views.
+  - Automated build-time validation script `scripts/check-links.js` integrated into `npm run build` to enforce valid HTTPS URLs on `github.com` and `linkedin.com` with zero "TODO" or "Vanity" tokens.
 
 ---
 

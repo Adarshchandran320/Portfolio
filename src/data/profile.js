@@ -8,8 +8,8 @@ export const profile = {
   systemIndex: "SYS.STATUS: OPERATIONAL // 2025 PORTFOLIO",
   location: "Trivandrum, Kerala, India",
   email: "adarshchandran320@gmail.com",
-  githubUrl: "https://github.com/adarshchandran", // TODO: Update with user's verified handle
-  linkedinUrl: "https://linkedin.com/in/adarshchandran", // TODO: Update with user's verified handle
+  githubUrl: "https://github.com/Adarshchandran320",
+  linkedinUrl: "https://www.linkedin.com/in/adarsh--chandran",
   resumePath: "/resume.pdf",
   aboutTeaser: {
     kicker: "// 02 • ENGINEERING PHILOSOPHY",

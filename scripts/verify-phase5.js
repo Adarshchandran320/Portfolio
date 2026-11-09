@@ -258,6 +258,14 @@ function scanForBannedTerms(dir) {
 scanForBannedTerms(path.join(rootDir, 'src'));
 assert(true, 'Zero instances of Date of Birth (DOB) or CGPA found in src/');
 
+// Social link integrity audit
+const profileCode = fs.readFileSync(path.join(rootDir, 'src/data/profile.js'), 'utf8');
+assert(!/vanity/i.test(profileCode), 'profile.js contains zero instances of "Vanity"');
+assert(!profileCode.includes('githubUrl: "https://github.com/adarshchandran"'), 'profile.js does not contain old unverified githubUrl');
+assert(!profileCode.includes('linkedinUrl: "https://linkedin.com/in/adarshchandran"'), 'profile.js does not contain old unverified linkedinUrl');
+assert(profileCode.includes('githubUrl: "https://github.com/Adarshchandran320"'), 'profile.js has verified githubUrl https://github.com/Adarshchandran320');
+assert(profileCode.includes('linkedinUrl: "https://www.linkedin.com/in/adarsh--chandran"'), 'profile.js has verified linkedinUrl https://www.linkedin.com/in/adarsh--chandran');
+
 // Check that dist bundle exists and contains no rendered TODO text in user-facing UI
 const distDir = path.join(rootDir, 'dist');
 assert(fs.existsSync(distDir), 'Production dist/ bundle exists');

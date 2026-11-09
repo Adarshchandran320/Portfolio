@@ -126,11 +126,11 @@ export default function Navbar() {
             <a
               href={profile.githubUrl}
               target="_blank"
-              rel="noreferrer noopener"
-              aria-label="GitHub Profile"
+              rel="noopener noreferrer"
+              aria-label={`${profile.name} on GitHub (opens in a new tab)`}
               className="w-9 h-9 rounded-full bg-pill border-1.5 border-ink text-ink hover:bg-ink hover:text-surface flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <span className="material-symbols-outlined text-[17px]">code</span>
+              <span className="material-symbols-outlined text-[17px]" aria-hidden="true">code</span>
             </a>
           )}
 
@@ -139,11 +139,11 @@ export default function Navbar() {
             <a
               href={profile.linkedinUrl}
               target="_blank"
-              rel="noreferrer noopener"
-              aria-label="LinkedIn Profile"
+              rel="noopener noreferrer"
+              aria-label={`${profile.name} on LinkedIn (opens in a new tab)`}
               className="w-9 h-9 rounded-full bg-pill border-1.5 border-ink text-ink hover:bg-ink hover:text-surface flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <span className="material-symbols-outlined text-[17px]">share</span>
+              <span className="material-symbols-outlined text-[17px]" aria-hidden="true">share</span>
             </a>
           )}
 
@@ -226,6 +226,33 @@ export default function Navbar() {
             >
               Let's Talk
             </Button>
+
+            {(hasGithub || hasLinkedin) && (
+              <div className="flex items-center justify-center gap-space-md pt-2 border-t border-grid-line">
+                {hasGithub && (
+                  <a
+                    href={profile.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${profile.name} on GitHub (opens in a new tab)`}
+                    className="w-10 h-10 rounded-full bg-pill border-1.5 border-ink text-ink hover:bg-ink hover:text-surface flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+                  </a>
+                )}
+                {hasLinkedin && (
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${profile.name} on LinkedIn (opens in a new tab)`}
+                    className="w-10 h-10 rounded-full bg-pill border-1.5 border-ink text-ink hover:bg-ink hover:text-surface flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}

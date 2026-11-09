@@ -44,9 +44,11 @@ Check `src/data/profile.js` and `src/data/projects.js`:
   - Fill in `liveUrl` and `githubUrl` when repositories and live instances become public.
   - Any URL left as `null` will have its button automatically hidden—no dead links or "TODO" labels will appear in the UI.
   - Keep role descriptions faithful to your brief ("Python Full Stack Developer building AI-powered apps").
-- [ ] **Social & Contact Links**
-  - Ensure `profile.email` is your active contact email (`adarshchandran2002@gmail.com`).
-  - Ensure `profile.githubUrl` and `profile.linkedinUrl` point to your live profiles.
+- [x] **Social & Contact Links (Configured & Verified in `src/data/profile.js`)**
+  - Verified active contact email: `profile.email` (`adarshchandran320@gmail.com`).
+  - Verified active GitHub profile: `profile.githubUrl` (`https://github.com/Adarshchandran320`).
+  - Verified active LinkedIn profile: `profile.linkedinUrl` (`https://www.linkedin.com/in/adarsh--chandran`).
+  - Click both links on the deployed site to verify they open your live profiles in a new tab without redirection issues.
 
 ---
 

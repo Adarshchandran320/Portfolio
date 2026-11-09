@@ -65,8 +65,9 @@ export default function Footer() {
               <a
                 href={profile.githubUrl}
                 target="_blank"
-                rel="noreferrer noopener"
-                className="hover:text-accent transition-colors"
+                rel="noopener noreferrer"
+                aria-label={`${profile.name} on GitHub (opens in a new tab)`}
+                className="hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
               >
                 GitHub
               </a>
@@ -75,8 +76,9 @@ export default function Footer() {
               <a
                 href={profile.linkedinUrl}
                 target="_blank"
-                rel="noreferrer noopener"
-                className="hover:text-accent transition-colors"
+                rel="noopener noreferrer"
+                aria-label={`${profile.name} on LinkedIn (opens in a new tab)`}
+                className="hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
               >
                 LinkedIn
               </a>

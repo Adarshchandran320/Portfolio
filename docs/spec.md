@@ -121,8 +121,8 @@ export const profile = {
   location: "Trivandrum, Kerala, India",
   coordinates: "08.5241° N, 76.9366° E",
   email: "adarshchandran320@gmail.com",
-  github: "https://github.com/adarshchandran", // TODO: Update with user's verified handle
-  linkedin: "https://linkedin.com/in/adarshchandran", // TODO: Update with user's verified handle
+  githubUrl: "https://github.com/Adarshchandran320",
+  linkedinUrl: "https://www.linkedin.com/in/adarsh--chandran",
   resumePath: "/resume.pdf"
 };
 ```

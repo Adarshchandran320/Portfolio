@@ -81,19 +81,20 @@ export default function ChannelCard() {
         <a
           href={profile.githubUrl}
           target="_blank"
-          rel="noreferrer noopener"
+          rel="noopener noreferrer"
+          aria-label={`${profile.name} on GitHub (opens in a new tab)`}
           className="bg-surface border-1.5 border-ink rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-sm group hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-pill border border-ink text-ink flex items-center justify-center">
-                <span className="material-symbols-outlined text-[18px]">code</span>
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
               </div>
               <span className="font-mono text-xs uppercase text-muted font-bold">
                 GitHub Profile
               </span>
             </div>
-            <span className="material-symbols-outlined text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all text-[20px]">
+            <span className="material-symbols-outlined text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all text-[20px]" aria-hidden="true">
               arrow_outward
             </span>
           </div>
@@ -111,19 +112,20 @@ export default function ChannelCard() {
         <a
           href={profile.linkedinUrl}
           target="_blank"
-          rel="noreferrer noopener"
+          rel="noopener noreferrer"
+          aria-label={`${profile.name} on LinkedIn (opens in a new tab)`}
           className="bg-surface border-1.5 border-ink rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-sm group hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-pill border border-ink text-ink flex items-center justify-center">
-                <span className="material-symbols-outlined text-[18px]">share</span>
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
               </div>
               <span className="font-mono text-xs uppercase text-muted font-bold">
                 LinkedIn Profile
               </span>
             </div>
-            <span className="material-symbols-outlined text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all text-[20px]">
+            <span className="material-symbols-outlined text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all text-[20px]" aria-hidden="true">
               arrow_outward
             </span>
           </div>
@@ -140,7 +142,7 @@ export default function ChannelCard() {
       {profile.location && (
         <article className="bg-surface border-1.5 border-ink rounded-2xl p-space-lg shadow-sm flex items-center gap-space-md">
           <div className="w-10 h-10 rounded-full bg-pill border border-ink text-ink flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-[20px]">location_on</span>
+            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
           </div>
           <div className="flex flex-col">
             <span className="font-mono text-[11px] text-muted uppercase font-bold">

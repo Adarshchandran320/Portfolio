@@ -13,6 +13,8 @@ import { useMotionPreference } from '../hooks/useMotionPreference';
 export default function AboutPage() {
   const { fadeUpVariant } = useMotionPreference();
   const hasResume = Boolean(isRealData(profile.resumePath) && profile.resumePath);
+  const hasGithub = Boolean(isRealData(profile.githubUrl) && profile.githubUrl);
+  const hasLinkedin = Boolean(isRealData(profile.linkedinUrl) && profile.linkedinUrl);
 
   return (
     <PageTransition>
@@ -72,6 +74,30 @@ export default function AboutPage() {
                 >
                   Discuss an Opportunity
                 </Button>
+
+                {hasGithub && (
+                  <a
+                    href={profile.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${profile.name} on GitHub (opens in a new tab)`}
+                    className="w-11 h-11 rounded-full bg-surface border-1.5 border-ink text-ink hover:bg-ink hover:text-surface flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-sm"
+                  >
+                    <span className="material-symbols-outlined text-[19px]" aria-hidden="true">code</span>
+                  </a>
+                )}
+
+                {hasLinkedin && (
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${profile.name} on LinkedIn (opens in a new tab)`}
+                    className="w-11 h-11 rounded-full bg-surface border-1.5 border-ink text-ink hover:bg-ink hover:text-surface flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-sm"
+                  >
+                    <span className="material-symbols-outlined text-[19px]" aria-hidden="true">share</span>
+                  </a>
+                )}
               </div>
             </div>
 

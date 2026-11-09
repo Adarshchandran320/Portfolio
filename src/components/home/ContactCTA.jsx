@@ -1,12 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { profile } from '../../data/profile';
+import { isRealData } from '../../utils/projects';
 import { useMotionPreference } from '../../hooks/useMotionPreference';
 import Button from '../common/Button';
 
 export default function ContactCTA() {
   const { fadeUpVariant, viewportOnce } = useMotionPreference();
   const cta = profile.contactCTA;
+  const hasGithub = Boolean(isRealData(profile.githubUrl) && profile.githubUrl);
+  const hasLinkedin = Boolean(isRealData(profile.linkedinUrl) && profile.linkedinUrl);
 
   return (
     <section className="w-full bg-surface border-t border-grid-line py-space-2xl md:py-space-3xl">
@@ -73,6 +76,35 @@ export default function ContactCTA() {
             >
               {profile.email}
             </Button>
+
+            {(hasGithub || hasLinkedin) && (
+              <div className="flex items-center justify-center lg:justify-start gap-space-sm pt-1">
+                {hasGithub && (
+                  <a
+                    href={profile.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${profile.name} on GitHub (opens in a new tab)`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border-1.5 border-ink text-ink hover:bg-ink hover:text-surface text-xs font-mono font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">code</span>
+                    <span>GitHub</span>
+                  </a>
+                )}
+                {hasLinkedin && (
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${profile.name} on LinkedIn (opens in a new tab)`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border-1.5 border-ink text-ink hover:bg-ink hover:text-surface text-xs font-mono font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">share</span>
+                    <span>LinkedIn</span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
         </motion.div>
