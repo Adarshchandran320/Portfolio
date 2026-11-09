@@ -1,157 +1,162 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import SEO from '../components/seo/SEO';
 import PageTransition from '../components/layout/PageTransition';
-import Tag from '../components/common/Tag';
 import Button from '../components/common/Button';
+import ExperienceCard from '../components/about/ExperienceCard';
+import EducationCard from '../components/about/EducationCard';
+import SkillsGrid from '../components/about/SkillsGrid';
 import { profile } from '../data/profile';
-import { skills } from '../data/skills';
+import { isRealData } from '../utils/projects';
 
 export default function AboutPage() {
+  const shouldReduceMotion = useReducedMotion();
+  const hasResume = Boolean(isRealData(profile.resumePath) && profile.resumePath);
+
   return (
     <PageTransition>
       <SEO
         title="About & Skills"
-        description="Learn about Adarsh Chandran, full-stack engineer and applied AI builder based in Trivandrum, India."
+        description="Learn about Adarsh Chandran, Python Full Stack Developer building AI-powered applications, with training from Faith Infotech Academy, Technopark."
       />
 
-      <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin py-space-xl flex flex-col gap-space-2xl">
-        {/* Header */}
-        <div className="flex flex-col gap-space-md max-w-4xl">
-          <div className="inline-flex items-center gap-space-xs self-start px-3 py-1 rounded-full bg-pill border-1.5 border-ink text-ink font-mono text-xs font-bold uppercase tracking-wider">
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-            <span>ABOUT ME &amp; EXPERTISE</span>
-          </div>
+      <div className="w-full flex flex-col gap-space-2xl md:gap-space-3xl py-space-xl md:py-space-2xl">
+        {/* Top Hero / Intro Section */}
+        <section className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin w-full">
+          <motion.div
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4 }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start"
+          >
+            {/* Bio and Headline Column */}
+            <div className="lg:col-span-8 flex flex-col gap-space-md">
+              <div className="inline-flex items-center gap-space-xs self-start px-3 py-1 rounded-full bg-pill border-1.5 border-ink text-ink font-mono text-xs uppercase tracking-widest font-bold">
+                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                <span>ABOUT ME &amp; EXPERTISE</span>
+              </div>
 
-          <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl text-ink tracking-tight font-extrabold leading-[1.08]">
-            Building at the intersection of{' '}
-            <span className="text-accent underline decoration-2 decoration-accent/40 underline-offset-4">
-              robust backend architecture
-            </span>{' '}
-            and intelligent AI agents.
-          </h1>
+              <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl text-ink tracking-tight leading-[1.08] font-extrabold">
+                Building at the intersection of{' '}
+                <span className="text-accent underline decoration-2 decoration-accent/40 underline-offset-4">
+                  robust backend architecture
+                </span>{' '}
+                and intelligent AI systems.
+              </h1>
 
-          <p className="font-body text-base sm:text-lg text-muted max-w-3xl leading-relaxed">
-            {profile.bio}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-space-md pt-space-xs">
-            <Button
-              href={profile.resumePath}
-              variant="primary"
-              size="md"
-              download="Adarsh_Chandran_Resume.pdf"
-              icon={<span className="material-symbols-outlined text-[19px]">download</span>}
-              iconPosition="left"
-            >
-              Download Complete Resume
-            </Button>
-            <Button to="/contact" variant="secondary" size="md">
-              Discuss an Opportunity
-            </Button>
-          </div>
-        </div>
-
-        {/* Experience & Education Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
-          {/* Active Experience Card */}
-          <div className="lg:col-span-7 rounded-2xl bg-surface border-1.5 border-ink p-space-xl flex flex-col gap-space-md shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-grid-line pb-space-sm">
-              <div>
-                <span className="font-mono text-xs text-accent font-bold uppercase tracking-wider">
-                  Professional Experience
-                </span>
-                <h2 className="font-headline text-xl font-bold text-ink">
-                  {profile.internship.role}
-                </h2>
-                <p className="font-body text-xs text-muted">
-                  {profile.internship.organization} • {profile.internship.location}
+              {profile.bio && (
+                <p className="font-body text-base sm:text-lg text-muted max-w-3xl leading-relaxed mt-1 font-normal">
+                  {profile.bio}
                 </p>
-              </div>
-              <Tag variant="default" size="sm" className="self-start sm:self-auto font-bold">
-                {profile.internship.duration}
-              </Tag>
-            </div>
+              )}
 
-            <ul className="flex flex-col gap-2 font-body text-sm text-ink list-disc list-inside">
-              {profile.internship.highlights.map((h, i) => (
-                <li key={i} className="leading-relaxed">
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Education Card (Strictly no DOB, no CGPA) */}
-          <div className="lg:col-span-5 rounded-2xl bg-surface border-1.5 border-ink p-space-xl flex flex-col gap-space-md shadow-sm">
-            <div className="border-b border-grid-line pb-space-sm">
-              <span className="font-mono text-xs text-accent font-bold uppercase tracking-wider">
-                Academic Foundation
-              </span>
-              <h2 className="font-headline text-xl font-bold text-ink">
-                {profile.education.degree}
-              </h2>
-              <div className="flex items-center justify-between text-xs text-muted mt-1">
-                <span>{profile.education.institution}</span>
-                <Tag variant="default" size="sm" className="font-bold">
-                  {profile.education.years}
-                </Tag>
+              <div className="flex flex-wrap items-center gap-space-md pt-space-md">
+                {hasResume && (
+                  <Button
+                    href={profile.resumePath}
+                    variant="primary"
+                    size="md"
+                    download="Adarsh_Chandran_Resume.pdf"
+                    icon={<span className="material-symbols-outlined text-[19px]">download</span>}
+                    iconPosition="left"
+                  >
+                    Download Resume
+                  </Button>
+                )}
+                <Button
+                  to="/contact"
+                  variant="secondary"
+                  size="md"
+                  icon={<span className="material-symbols-outlined text-[18px]">north_east</span>}
+                >
+                  Discuss an Opportunity
+                </Button>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {profile.education.focus.map((item, idx) => (
-                <div key={idx} className="p-2.5 rounded-xl bg-canvas border border-grid-line flex flex-col">
-                  <span className="font-headline text-xs font-bold text-ink">
-                    {item.topic}
+            {/* Quick Spec Sidebar Card */}
+            <div className="lg:col-span-4 flex flex-col gap-space-md">
+              <div className="p-space-lg rounded-2xl bg-surface border border-grid-line shadow-sm flex flex-col gap-space-md">
+                <div className="flex items-center justify-between border-b border-grid-line pb-space-sm">
+                  <span className="font-mono text-xs uppercase font-bold text-muted">
+                    ENGINEER PROFILE
                   </span>
-                  <span className="font-mono text-[10px] text-muted">
-                    {item.note}
+                  <span className="font-mono text-xs text-accent font-bold">
+                    ACTIVE
                   </span>
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
 
-        {/* Skills Preview */}
-        <div className="rounded-2xl bg-surface border-1.5 border-ink p-space-xl shadow-sm flex flex-col gap-space-lg">
-          <div>
-            <span className="font-mono text-xs text-accent font-bold uppercase tracking-wider">
-              {'// ARSENAL'}
-            </span>
-            <h2 className="font-headline text-2xl font-bold text-ink">
-              Core Technical Skills
-            </h2>
-          </div>
+                <div className="grid grid-cols-2 gap-space-md">
+                  <div>
+                    <span className="font-mono text-[11px] text-accent uppercase font-bold block">
+                      Status
+                    </span>
+                    <p className="font-headline text-sm sm:text-base text-ink font-extrabold mt-0.5">
+                      Open for Roles
+                    </p>
+                  </div>
+                  <div>
+                    <span className="font-mono text-[11px] text-muted uppercase font-bold block">
+                      Location
+                    </span>
+                    <p className="font-mono text-xs sm:text-sm text-ink font-bold mt-0.5">
+                      Trivandrum, IN
+                    </p>
+                  </div>
+                </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
-            <div className="flex flex-col gap-2">
-              <span className="font-mono text-xs font-bold text-ink uppercase">Web &amp; Systems</span>
-              <div className="flex flex-wrap gap-1.5">
-                {skills.web.map((s) => (
-                  <Tag key={s} variant="default" size="sm">{s}</Tag>
-                ))}
+                <div className="pt-space-sm border-t border-grid-line flex items-center justify-between text-xs font-mono">
+                  <div className="flex flex-col">
+                    <span className="text-muted">Core Language</span>
+                    <span className="font-bold text-ink">Python 3.12+</span>
+                  </div>
+                  <div className="w-px h-8 bg-grid-line" />
+                  <div className="flex flex-col">
+                    <span className="text-muted">Architecture</span>
+                    <span className="font-bold text-ink">DRF &amp; RAG</span>
+                  </div>
+                  <div className="w-px h-8 bg-grid-line" />
+                  <div className="flex flex-col">
+                    <span className="text-muted">Focus</span>
+                    <span className="font-bold text-accent">Full Stack</span>
+                  </div>
+                </div>
               </div>
             </div>
+          </motion.div>
+        </section>
 
-            <div className="flex flex-col gap-2">
-              <span className="font-mono text-xs font-bold text-accent uppercase">AI &amp; Data Science</span>
-              <div className="flex flex-wrap gap-1.5">
-                {skills.aiData.map((s) => (
-                  <Tag key={s} variant="default" size="sm">{s}</Tag>
-                ))}
+        {/* Experience & Education Section */}
+        <section className="w-full bg-surface border-y border-grid-line py-space-2xl md:py-space-3xl" aria-labelledby="trajectory-heading">
+          <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-2xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+              <div>
+                <span className="font-mono text-xs uppercase text-accent tracking-widest block mb-1 font-bold">
+                  {'// 01 • TRAJECTORY'}
+                </span>
+                <h2 id="trajectory-heading" className="font-headline text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+                  Professional Experience &amp; Education
+                </h2>
               </div>
+              <p className="font-body text-xs sm:text-sm text-muted max-w-md">
+                Demonstrated engineering rigor through intensive full stack internship training, modern stack deployment, and academic foundation.
+              </p>
             </div>
 
-            <div className="flex flex-col gap-2">
-              <span className="font-mono text-xs font-bold text-ink uppercase">Tools &amp; Workflows</span>
-              <div className="flex flex-wrap gap-1.5">
-                {skills.tools.map((s) => (
-                  <Tag key={s} variant="default" size="sm">{s}</Tag>
-                ))}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+              <div className="lg:col-span-7">
+                <ExperienceCard />
+              </div>
+              <div className="lg:col-span-5">
+                <EducationCard />
               </div>
             </div>
           </div>
+        </section>
+
+        {/* Skills Matrix Section */}
+        <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin w-full">
+          <SkillsGrid />
         </div>
       </div>
     </PageTransition>

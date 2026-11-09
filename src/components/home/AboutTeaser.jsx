@@ -62,18 +62,39 @@ export default function AboutTeaser() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-space-lg">
-                {teaser.stats.map((stat, idx) => (
-                  <div key={idx}>
-                    <span className={`font-headline text-3xl sm:text-4xl font-extrabold block ${idx === 1 ? 'text-accent' : 'text-ink'}`}>
-                      {stat.value}
+              {teaser.stats && Array.isArray(teaser.stats) ? (
+                <div className="grid grid-cols-2 gap-space-lg">
+                  {teaser.stats.map((stat, idx) => (
+                    <div key={idx}>
+                      <span className={`font-headline text-3xl sm:text-4xl font-extrabold block ${idx === 1 ? 'text-accent' : 'text-ink'}`}>
+                        {stat.value}
+                      </span>
+                      <span className="font-body text-xs text-muted leading-tight block mt-1">
+                        {stat.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-space-lg">
+                  <div>
+                    <span className="font-headline text-3xl sm:text-4xl font-extrabold block text-ink">
+                      {profile.internship.duration}
                     </span>
                     <span className="font-body text-xs text-muted leading-tight block mt-1">
-                      {stat.label}
+                      {profile.internship.organization}
                     </span>
                   </div>
-                ))}
-              </div>
+                  <div>
+                    <span className="font-headline text-3xl sm:text-4xl font-extrabold block text-accent">
+                      {profile.education.degree.split(' ')[0]}
+                    </span>
+                    <span className="font-body text-xs text-muted leading-tight block mt-1">
+                      {profile.education.years}
+                    </span>
+                  </div>
+                </div>
+              )}
 
               <div className="pt-space-md border-t border-grid-line flex flex-col gap-2">
                 <span className="font-mono text-xs text-ink font-bold">

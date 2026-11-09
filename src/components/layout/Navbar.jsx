@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { profile } from '../../data/profile';
+import { isRealData } from '../../utils/projects';
 import Tag from '../common/Tag';
 import Button from '../common/Button';
 
@@ -12,6 +13,10 @@ export default function Navbar() {
     { name: 'About', to: '/about' },
     { name: 'Contact', to: '/contact' },
   ];
+
+  const hasResume = Boolean(isRealData(profile.resumePath) && profile.resumePath);
+  const hasGithub = Boolean(isRealData(profile.githubUrl) && profile.githubUrl);
+  const hasLinkedin = Boolean(isRealData(profile.linkedinUrl) && profile.linkedinUrl);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-grid-line">
@@ -51,39 +56,45 @@ export default function Navbar() {
         {/* Right Action Icons & Buttons */}
         <div className="flex items-center gap-2 sm:gap-space-sm">
           {/* Resume Download Button */}
-          <Button
-            href={profile.resumePath}
-            variant="secondary"
-            size="sm"
-            download="Adarsh_Chandran_Resume.pdf"
-            className="hidden sm:inline-flex"
-            icon={<span className="material-symbols-outlined text-[16px]">download</span>}
-            iconPosition="left"
-          >
-            Resume
-          </Button>
+          {hasResume && (
+            <Button
+              href={profile.resumePath}
+              variant="secondary"
+              size="sm"
+              download="Adarsh_Chandran_Resume.pdf"
+              className="hidden sm:inline-flex"
+              icon={<span className="material-symbols-outlined text-[16px]">download</span>}
+              iconPosition="left"
+            >
+              Resume
+            </Button>
+          )}
 
           {/* GitHub Icon Link */}
-          <a
-            href={profile.githubUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label="GitHub Profile"
-            className="w-9 h-9 rounded-full bg-pill border-1.5 border-ink text-ink hover:bg-ink hover:text-surface flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <span className="material-symbols-outlined text-[17px]">code</span>
-          </a>
+          {hasGithub && (
+            <a
+              href={profile.githubUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="GitHub Profile"
+              className="w-9 h-9 rounded-full bg-pill border-1.5 border-ink text-ink hover:bg-ink hover:text-surface flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <span className="material-symbols-outlined text-[17px]">code</span>
+            </a>
+          )}
 
           {/* LinkedIn Icon Link */}
-          <a
-            href={profile.linkedinUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label="LinkedIn Profile"
-            className="w-9 h-9 rounded-full bg-pill border-1.5 border-ink text-ink hover:bg-ink hover:text-surface flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <span className="material-symbols-outlined text-[17px]">share</span>
-          </a>
+          {hasLinkedin && (
+            <a
+              href={profile.linkedinUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="LinkedIn Profile"
+              className="w-9 h-9 rounded-full bg-pill border-1.5 border-ink text-ink hover:bg-ink hover:text-surface flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <span className="material-symbols-outlined text-[17px]">share</span>
+            </a>
+          )}
 
           {/* Contact CTA Button */}
           <Button
@@ -134,16 +145,18 @@ export default function Navbar() {
           </nav>
 
           <div className="pt-space-xs border-t border-grid-line flex flex-col gap-2">
-            <Button
-              href={profile.resumePath}
-              variant="secondary"
-              download="Adarsh_Chandran_Resume.pdf"
-              className="w-full justify-center"
-              icon={<span className="material-symbols-outlined text-[16px]">download</span>}
-              iconPosition="left"
-            >
-              Download Resume
-            </Button>
+            {hasResume && (
+              <Button
+                href={profile.resumePath}
+                variant="secondary"
+                download="Adarsh_Chandran_Resume.pdf"
+                className="w-full justify-center"
+                icon={<span className="material-symbols-outlined text-[16px]">download</span>}
+                iconPosition="left"
+              >
+                Download Resume
+              </Button>
+            )}
             <Button
               to="/contact"
               variant="primary"

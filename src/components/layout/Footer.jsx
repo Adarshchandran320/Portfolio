@@ -1,9 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { profile } from '../../data/profile';
+import { isRealData } from '../../utils/projects';
 import Button from '../common/Button';
 
 export default function Footer() {
+  const hasEmail = Boolean(isRealData(profile.email) && profile.email);
+  const hasGithub = Boolean(isRealData(profile.githubUrl) && profile.githubUrl);
+  const hasLinkedin = Boolean(isRealData(profile.linkedinUrl) && profile.linkedinUrl);
+
   return (
     <footer className="w-full bg-canvas border-t border-grid-line pt-space-2xl pb-space-xl">
       <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-2xl">
@@ -33,12 +38,14 @@ export default function Footer() {
         {/* Footer Metadata & Secondary Links */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg pt-space-lg text-muted border-t border-grid-line">
           <div className="flex flex-col gap-1">
-            <a
-              href={`mailto:${profile.email}`}
-              className="font-mono text-xs text-ink font-bold hover:text-accent transition-colors"
-            >
-              {profile.email}
-            </a>
+            {hasEmail && (
+              <a
+                href={`mailto:${profile.email}`}
+                className="font-mono text-xs text-ink font-bold hover:text-accent transition-colors"
+              >
+                {profile.email}
+              </a>
+            )}
             <span className="font-body text-xs text-muted">
               © {new Date().getFullYear()} {profile.name}. Built with Python &amp; AI spirit.
             </span>
@@ -54,22 +61,26 @@ export default function Footer() {
             <Link to="/contact" className="hover:text-accent transition-colors">
               Contact
             </Link>
-            <a
-              href={profile.githubUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="hover:text-accent transition-colors"
-            >
-              GitHub
-            </a>
-            <a
-              href={profile.linkedinUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="hover:text-accent transition-colors"
-            >
-              LinkedIn
-            </a>
+            {hasGithub && (
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="hover:text-accent transition-colors"
+              >
+                GitHub
+              </a>
+            )}
+            {hasLinkedin && (
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="hover:text-accent transition-colors"
+              >
+                LinkedIn
+              </a>
+            )}
           </div>
         </div>
 

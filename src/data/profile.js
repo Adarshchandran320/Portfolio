@@ -11,30 +11,19 @@ export const profile = {
   githubUrl: "https://github.com/adarshchandran", // TODO: Update with user's verified handle
   linkedinUrl: "https://linkedin.com/in/adarshchandran", // TODO: Update with user's verified handle
   resumePath: "/resume.pdf",
-  responseTime: "< 4 Hours",
-  timezone: "IST (UTC +5:30)",
-  experienceSummary: {
-    hours: "600+",
-    projectsCount: "10+",
-    focus: "Python, Django REST, React, RAG & Vector Search"
-  },
   aboutTeaser: {
     kicker: "// 02 • ENGINEERING PHILOSOPHY",
-    quote: "Anyone can write backend scripts. A dedicated full stack engineer bridges high-throughput APIs with intuitive user experiences.",
+    quote: "A dedicated full stack engineer bridges high-throughput APIs with intuitive user experiences.",
     body: [
-      "Recently completed an intensive 6-month software engineering fellowship & internship at Faith Infotech Academy, Technopark. Built deep technical competencies across asynchronous architectures, distributed database schema design, and production deployment automation.",
-      "I treat Python not just as a scripting tool, but as an engine for machine intelligence—connecting RAG pipelines directly to reactive frontend applications."
+      "Completed an intensive 6-month software engineering fellowship & internship at Faith Infotech Academy, Technopark. Built practical competencies across Django REST Framework, React, and applied machine learning.",
+      "I treat Python not just as a scripting language, but as an engine for machine intelligence—connecting RAG pipelines directly to reactive frontend applications."
     ],
-    metricsTitle: "Core Foundation",
+    metricsTitle: "Practical Foundation",
     metricsLocation: "TECHNOPARK, TVM",
-    stats: [
-      { value: "600+", label: "Hours of Intensive Python & Web Systems" },
-      { value: "10+", label: "End-to-End Projects Deployed" }
-    ],
     specializationFocus: [
       "REST APIs",
-      "State Machines",
-      "Vector Embeddings",
+      "React UI",
+      "RAG Pipelines",
       "Clean Architecture"
     ]
   },
