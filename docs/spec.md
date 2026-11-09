@@ -19,11 +19,11 @@
 
 | Route | View Component | Description |
 |---|---|---|
-| `/` | `Home` | Hero with drafting bounding-box markers, capabilities ticker, featured projects grid (4 apps), about teaser, visual work showcase, hire CTA, footer. |
-| `/projects` | `ProjectsPage` | Full project catalog listing every project where `caseStudy !== false` OR has links (`liveUrl`/`githubUrl`), sorted by date (newest first). Filter chips rendered when >6 projects. |
-| `/projects/:slug` | `ProjectDetail` | Case study view driven by slug matching in `src/data/projects.js`. Fallback renders `NotFound` if slug is unrecognized or `caseStudy: false`. Sections (metrics, architecture, challenges, screens, outcome) render **only** when corresponding data is present. |
-| `/about` | `About` | Detailed professional trajectory, 6-month Technopark internship, Computer Science education (strictly no DOB/CGPA), full interactive skills matrix. |
-| `/contact` | `Contact` | Availability stats, Formspree contact form with honeypot & dev mock, interactive Python terminal card, direct channels & copyable email. |
+| `/` | `Home` | Hero with drafting bounding-box markers, static skills strip (Web / AI-Data / Tools, matching brief, no looping animation), featured projects grid (4 apps), about teaser, visual work showcase, hire CTA, footer. |
+| `/projects` | `ProjectsPage` | Full project catalog listing every project where `caseStudy !== false` OR has links (`liveUrl`/`githubUrl`), sorted by date (newest first; null dates placed last in file order). Automated stack filter chips rendered when >6 projects. |
+| `/projects/:slug` | `ProjectDetail` | Case study view driven by slug matching in `src/data/projects.js`. Fallback renders `NotFound` if slug is unrecognized or `caseStudy: false`. Optional sections (summary, metrics, problem, architecture, screens with fallback placeholder tiles, challenges, outcome) render **only** when corresponding non-null, non-TODO data is present. External live/source buttons hidden if URLs are null. |
+| `/about` | `About` | Detailed professional trajectory, 6-month Technopark internship, Computer Science education (strictly no DOB/CGPA), full interactive skills matrix grouped Web / AI-Data / Tools matching brief. |
+| `/contact` | `Contact` | One-line availability status from `profile.js` (`availabilityStatus`), Formspree contact form with honeypot, validation, dev mock vs prod error mailto fallback, direct channels (GitHub, LinkedIn, location), accessible copyable email (visible focus ring & aria-live "Copied" message). No availability stats numbers, no interactive Python terminal card. |
 | `*` | `NotFound` | Cohesive 404 page with technical error display and links back to Home and `/projects`. |
 
 ---
@@ -85,23 +85,26 @@ src/
 │   │   └── SEO.jsx             # Route-level title & meta description via react-helmet-async
 │   ├── home/
 │   │   ├── Hero.jsx            # Display headline, status badge, coordinates, primary/secondary CTAs
-│   │   ├── SkillsStrip.jsx     # Capabilities marquee/ticker
+│   │   ├── SkillsStrip.jsx     # Static skills strip (grouped Web / AI-Data / Tools, matching brief, no looping animation)
 │   │   ├── FeaturedProjects.jsx# 4-project curated showcase cards
-│   │   ├── AboutTeaser.jsx     # Engineering philosophy & Technopark internship metrics
+│   │   ├── AboutTeaser.jsx     # Engineering philosophy & Technopark internship highlight (no fabricated metrics)
 │   │   ├── DesignGallery.jsx   # Visual & poster work 3-column cards
-│   │   └── ReadyToHire.jsx     # Direct conversion banner with contact CTAs
+│   │   └── ContactCTA.jsx      # Direct conversion banner with contact CTAs
 │   ├── project/
-│   │   ├── BentoMetrics.jsx    # Key impact statistics grid (conditional rendering)
-│   │   ├── WorkflowVisual.jsx  # Traditional vs AI workflow comparison diagram (conditional)
-│   │   └── ArchitectureCards.jsx # System components breakdown (conditional)
+│   │   ├── ProjectMetrics.jsx       # Measured impact statistics (conditional)
+│   │   ├── ProjectProblem.jsx       # Challenge breakdown & pain points (conditional)
+│   │   ├── ProjectArchitecture.jsx  # System components breakdown (conditional)
+│   │   ├── ProjectScreens.jsx       # Screenshot gallery with fallback placeholder tiles
+│   │   ├── ProjectChallenges.jsx    # Engineering trade-offs & solutions (conditional)
+│   │   ├── ProjectOutcome.jsx       # Key takeaways & outcomes (conditional)
+│   │   └── ProjectNav.jsx           # Previous & next case study navigation footer
 │   ├── about/
 │   │   ├── ExperienceCard.jsx  # Faith Infotech Academy internship details
-│   │   ├── EducationCard.jsx   # Bachelor of Computer Science (no CGPA, no DOB)
+│   │   ├── EducationCard.jsx   # Bachelor of Computer Science (strictly no CGPA, no DOB)
 │   │   └── SkillsGrid.jsx      # Filterable skills matrix (Web, AI-Data, Tools)
 │   └── contact/
-│       ├── ContactForm.jsx     # Formspree form with honeypot, validation, states
-│       ├── TerminalCard.jsx    # Mock interactive Python agent session
-│       └── ChannelCard.jsx     # Email copy card, GitHub, LinkedIn, location
+│       ├── ContactForm.jsx     # Formspree form with honeypot, validation, dev mock vs prod error
+│       └── ChannelCard.jsx     # Accessible email copy button (visible focus ring & aria-live "Copied" message), GitHub, LinkedIn, location
 ```
 
 ---
@@ -120,14 +123,7 @@ export const profile = {
   email: "adarshchandran320@gmail.com",
   github: "https://github.com/adarshchandran", // TODO: Update with user's verified handle
   linkedin: "https://linkedin.com/in/adarshchandran", // TODO: Update with user's verified handle
-  resumePath: "/resume.pdf",
-  responseTime: "< 4 Hours",
-  timezone: "IST (UTC +5:30)",
-  experienceSummary: {
-    hours: "600+",
-    projectsCount: "10+",
-    focus: "Python, Django REST, React, RAG & Vector Search"
-  }
+  resumePath: "/resume.pdf"
 };
 ```
 
@@ -310,6 +306,7 @@ export const skills = {
 ## 7. Accessibility, Performance, and SEO
 - **Semantic HTML**: Proper `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>` landmarks.
 - **Focus Rings**: Electric cobalt `#2F6BFF` outline rings (`focus-visible:ring-2 focus-visible:ring-accent`).
+- **Accessible Email Copy Action**: The copyable email button has an electric cobalt focus ring (`focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2`) and triggers an `aria-live="polite"` screen-reader announcement (`Email copied to clipboard`) when clicked.
 - **Keyboard Navigation**: Accessible skip-to-content link, escape to close mobile menus.
 - **Motion Reduction**: All Framer Motion variants respect `useReducedMotion()`.
 - **Pre-Deploy Safety**: All TODO markers and fallback alerts must be resolved before production deployment.

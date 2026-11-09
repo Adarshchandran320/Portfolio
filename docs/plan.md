@@ -46,10 +46,10 @@ portfolio/
 │   │   │   └── SEO.jsx              # Route-level title & meta description via react-helmet-async
 │   │   ├── home/
 │   │   │   ├── Hero.jsx             # Hero section with headline and CTAs
-│   │   │   ├── SkillsStrip.jsx      # Capabilities ticker
+│   │   │   ├── SkillsStrip.jsx      # Static skills strip (no looping animation)
 │   │   │   ├── FeaturedProjects.jsx # 4 project cards showcase
 │   │   │   ├── ProjectCard.jsx      # Individual project card with conditional links & mockups
-│   │   │   ├── AboutTeaser.jsx      # Philosophy quote & Technopark metrics
+│   │   │   ├── AboutTeaser.jsx      # Philosophy quote & Technopark internship highlight (no fabricated metrics)
 │   │   │   ├── DesignGallery.jsx    # Visual poster work grid
 │   │   │   └── ContactCTA.jsx       # Immediate hiring banner with direct mailto & contact button
 │   │   ├── project/
@@ -61,13 +61,12 @@ portfolio/
 │   │   │   ├── ProjectOutcome.jsx       # Key takeaways & outcomes (conditional)
 │   │   │   └── ProjectNav.jsx           # Previous & next case study navigation footer
 │   │   ├── about/
-│   │   │   ├── ExperienceCard.jsx   # Faith Infotech Academy internship
+│   │   │   ├── ExperienceCard.jsx   # Faith Infotech Academy internship details
 │   │   │   ├── EducationCard.jsx    # Bachelor of CS details (strictly no DOB/CGPA)
 │   │   │   └── SkillsGrid.jsx       # Category-filtered skill tags
 │   │   └── contact/
 │   │       ├── ContactForm.jsx      # Formspree form with honeypot, validation, dev mock vs prod error
-│   │       ├── TerminalCard.jsx     # Mock Python interactive terminal
-│   │       └── ChannelCard.jsx      # Copy email, GitHub, LinkedIn, location
+│   │       └── ChannelCard.jsx      # Accessible copy email (visible focus ring & aria-live "Copied" message), GitHub, LinkedIn, location
 │   └── pages/
 │       ├── HomePage.jsx             # Route: `/`
 │       ├── ProjectsPage.jsx         # Route: `/projects`
@@ -108,9 +107,9 @@ Create `GEMINI.md` / `CLAUDE.md` with:
 
 ### Phase 2: Home Page Implementation (COMPLETED)
 - Hero with corner drafting handles, availability status pill, headline, and CTAs.
-- Capabilities ticker grouped strictly into Web, AI-Data, and Tools.
+- Static skills strip grouped strictly into Web, AI-Data, and Tools (no looping animation).
 - 4 featured project cards with interactive visual mockups using theme tokens.
-- About teaser with philosophy quote, story, and Technopark internship metrics.
+- About teaser with philosophy quote, story, and Technopark internship highlight (no fabricated metrics).
 - Visual poster work gallery with SVG placeholders in `public/design/`.
 - Ready-to-hire conversion CTA with direct mailto link and contact button.
 - Build/lint run and verified against `design/home_adarsh_chandran_portfolio/screen.png`.
@@ -125,8 +124,9 @@ Create `GEMINI.md` / `CLAUDE.md` with:
 - Run automated verification test suite.
 
 ### Phase 4: About & Contact Pages (NEXT SCOPE)
-- `/about` with experience, education (no DOB, no CGPA), and filterable skills matrix.
-- `/contact` with Formspree form (dev mock vs prod error fallback), interactive terminal, and contact channels.
+- `/about` with 6-month Technopark internship experience, Computer Science education (strictly no DOB, no CGPA), and client-side filterable skills matrix (Web, AI-Data, Tools).
+- `/contact` with one-line availability status from `profile.js` (`availabilityStatus`), Formspree form (dev mock vs prod error fallback with mailto), accessible copyable email (visible focus ring & aria-live "Copied" announcement), and direct channels (GitHub, LinkedIn, location).
+- Explicitly excluded: no availability stats numbers, no interactive Python terminal card.
 
 ### Phase 5: Polish, Accessibility, SEO & Quality Pass (LATER)
 - Scroll animations, responsive pass (360px, 768px, 1280px+), Lighthouse audit, keyboard navigation, focus states.
