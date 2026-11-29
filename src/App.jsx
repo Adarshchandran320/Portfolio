@@ -33,7 +33,7 @@ export default function App() {
   const location = useLocation();
 
   return (
-    <div className="flex flex-col min-h-screen bg-canvas text-ink">
+    <div className="flex flex-col min-h-screen bg-canvas grid-bg text-ink">
       {/* Skip to Content accessible landmark */}
       <a
         href="#main-content"

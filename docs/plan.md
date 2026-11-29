@@ -30,7 +30,8 @@ portfolio/
 │   │   ├── skills.js                # Strict taxonomy matching brief (no Docker/Linux)
 │   │   └── visualWork.js            # Visual/poster work cards metadata
 │   ├── utils/
-│   │   └── projects.js              # Project query and sorting helpers (getFeaturedProjects, etc.)
+│   │   ├── projects.js              # Project query and sorting helpers (getFeaturedProjects, etc.)
+│   │   └── lanyardPhysics.js        # Pure rubber-band, clamping, and angle calculations for LanyardBadge
 │   ├── components/
 │   │   ├── layout/
 │   │   │   ├── Navbar.jsx           # Global header with mobile slide-out menu
@@ -52,6 +53,9 @@ portfolio/
 │   │   │   ├── AboutTeaser.jsx      # Philosophy quote & Technopark internship highlight (no fabricated metrics)
 │   │   │   ├── DesignGallery.jsx    # Visual poster work grid
 │   │   │   └── ContactCTA.jsx       # Immediate hiring banner with direct mailto & contact button
+│   │   ├── effects/
+│   │   │   ├── HeroGridField.jsx    # Reactive canvas grid field (idle-loaded)
+│   │   │   └── LanyardBadge.jsx     # Interactive hanging ID badge with Framer Motion spring physics (idle-loaded)
 │   │   ├── project/
 │   │   │   ├── ProjectMetrics.jsx       # Measured impact statistics (conditional)
 │   │   │   ├── ProjectProblem.jsx       # Challenge breakdown & pain points (conditional)
@@ -158,7 +162,14 @@ Create `GEMINI.md` / `CLAUDE.md` with:
   - Comprehensive pre-deploy checklist document created at `docs/pre-deploy-checklist.md`.
   - Social links centralized in `src/data/profile.js` (`githubUrl`, `linkedinUrl`) and verified across all views.
   - Automated build-time validation script `scripts/check-links.js` integrated into `npm run build` to enforce valid HTTPS URLs on `github.com` and `linkedin.com` with zero "TODO" or "Vanity" tokens.
-- **Scroll & Text Motion Enhancements**:
+- **Lanyard Badge Two-Body Kinematics Rework**:
+  - Decoupled single-body model into a two-part system: woven texture strap (`strap.webp`, 97x725 natural scale, anchored at bottom of overflow-hidden box, extending 80px above top-center pivot) + card and clip group (`card-clip.webp`, 520x1029).
+  - Strap bottom sits 4px below card top edge under card (`z-index: 1` strap, `z-index: 2` card). Card pivot at `50% 25px` (inside ring).
+  - Exported physics constants: `LANYARD_REST_LENGTH = 160`, `STRAP_MAX_LENGTH = 340`, `MAX_DRAG_X = 180`, `MAX_DRAG_DOWN = 120`, `MAX_DRAG_UP = 60`, `CARD_FOLLOW = 0.6`, `SPRING_X = { stiffness: 90, damping: 7, mass: 1 }`, `SPRING_Y = { stiffness: 180, damping: 8, mass: 1 }`, `SPRING_CARD_ANGLE = { stiffness: 60, damping: 5, mass: 1 }`.
+  - Pure physics unit tests in `tests/lanyardPhysics.test.js` (6 passing tests): horizontal rubber-band symmetry, vertical stretch & slack limits, exact geometry and angle calculations, `STRAP_MAX_LENGTH` clamp, and viewport boundary clamp (8px margin).
+  - Replaced `src/assets/badge.webp` import; asset is preserved unimported in `src/assets/badge.webp`.
+  - Added `ResizeObserver` scaling on hero container: enforces rest height <= 88% hero height, hides when scale < 0.7.
+  - Zero React state per frame (`useMotionValue` + Framer Motion `animate()`). Frames stop at rest.
   - `SplitText.jsx` created using Framer Motion with word-level overflow-hidden masks, 0.04s stagger, 0.5s ease-out, `aria-label` accessibility on parent container, `aria-hidden` on split spans, `pb-[0.14em] -mb-[0.14em]` descender clipping protection, and reduced-motion static fallback.
   - Applied `SplitText` to section H2s across Home, Projects, About, and Contact (`SectionHeading`, `AboutTeaser`, `ContactCTA`, `AboutPage`, `SkillsGrid`, `ContactForm`, `Footer`).
   - Implemented the Hero scroll effect as the single approved exception to "no parallax": `useScroll` with `["start start", "end start"]`, moving headline up max 60px, fading to 0.4 opacity, and scaling to 0.97 (animating only `transform` and `opacity`; disabled on screens < 768px and under `prefers-reduced-motion`).
@@ -167,6 +178,27 @@ Create `GEMINI.md` / `CLAUDE.md` with:
   - Updated `ScrollToTop.jsx` with hash scroll targeting, focus management (`focus({ preventScroll: true })`), and top scroll on non-hash route change.
   - Added accessible "Back to top" button in `Footer.jsx` with electric cobalt focus ring.
   - Verified 0 new dependencies (no GSAP, no Lenis), 0 lint errors/warnings, clean build, and 100% test pass rate in `scripts/test-scroll-text-effects.js`.
+
+- **Redesigned Site Footer**:
+  - Replaced legacy static collaboration banner and separate Home page `ContactCTA` band with unified two-column layout (`w-full` container, transparent background with continuous `grid-bg`).
+  - Integrated `src/assets/footer/snake.webp` (972x880px, 52.51KB, ink pixel-art) positioned at right column (`clamp(280px, 36vw, 520px)`, bottom-aligned, `pointer-events: none`, no motion or hover effects, max 70% width on mobile/tablet, 0 horizontal scroll).
+  - Left column features blue availability status badge from `profile.availabilityStatus`, `h2` heading wrapped in `BoundingBox` drafting frame (`profile.footerHeading`), supporting text (`profile.footerText`), action row with accessible `CopyEmailButton` and secondary resume download, semantic `<nav>` route links (`Projects`, `About`, `Contact`), and verified social links (`GitHub`, `LinkedIn`).
+  - Conditional route rendering: on `/contact`, the secondary resume button and `Contact` route link are omitted.
+  - Bottom bar displays current year copyright, Google Flow generation credit (`profile.footerCredit`), and keyboard-accessible "Back to top" button that shifts focus to `#main-content`.
+  - Contrast ratios for all text tokens on grid canvas background verified at >= 4.5:1 (ink: 17.73:1, muted: 5.98:1, accent: 5.29:1).
+  - Clean build and lint: 0 errors, 0 warnings, 0 new runtime dependencies.
+
+- **Capabilities Sliding Logo Marquee (Approved Exception to Phase 5 "No Looping Animation")**:
+  - Built `src/components/home/CapabilitiesMarquee.jsx` replacing static skills strip.
+  - Sourced 17 monochrome vector brand icons from Simple Icons (CC0 license, recorded in `docs/credits.md`) into `src/assets/tech-icons/` as inline SVG components inheriting `fill="currentColor"`.
+  - Non-brand concepts and skills without official logos (`ML`, `DL`, `NLP`, `RAG`, `LLM APIs`, `Agentic AI`, `Django REST Framework`, `AWS EC2 & RDS`, `Matplotlib`) render as clean text-only chips sharing exact vertical baseline alignment with logo items.
+  - Pure GPU compositor animation translating `translate3d(0, 0, 0)` to `translate3d(-50%, 0, 0)` at ~40px/s across seamless duplicate track with zero layout shift.
+  - Left and right edge alpha mask fades via CSS `mask-image: linear-gradient(...)`.
+  - Full pausing support: Pause/Play button with `aria-pressed`, hover pausing, focus-within pausing, and off-screen pausing via `IntersectionObserver`.
+  - Accessible reduced-motion fallback: renders a static wrapped flex layout with no duplicates or edge masks, hiding the pause button.
+  - Screen reader accessibility: full skills inventory voiced once via semantic hidden `sr-only` list with group hierarchy (`WEB`, `AI·DATA`, `TOOLS`).
+  - Replaced hardcoded portfolio year in hero footer status line with `profile.portfolioYear: 2026`.
+  - Investigated `HeroGridField` canvas: verified 0 residual pixels, confirming the pale grey square observed by the user is the baseline 48px square CSS grid background from `.grid-bg`.
 
 ---
 

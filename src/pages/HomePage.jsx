@@ -3,11 +3,10 @@ import { useLocation } from 'react-router-dom';
 import SEO from '../components/seo/SEO';
 import PageTransition from '../components/layout/PageTransition';
 import Hero from '../components/home/Hero';
-import SkillsStrip from '../components/home/SkillsStrip';
+import CapabilitiesMarquee from '../components/home/CapabilitiesMarquee';
 import FeaturedProjects from '../components/home/FeaturedProjects';
 import AboutTeaser from '../components/home/AboutTeaser';
 import DesignGallery from '../components/home/DesignGallery';
-import ContactCTA from '../components/home/ContactCTA';
 import { profile } from '../data/profile';
 
 export default function HomePage({ scrollToProjects = false }) {
@@ -33,8 +32,8 @@ export default function HomePage({ scrollToProjects = false }) {
         {/* 1. Hero Section */}
         <Hero />
 
-        {/* 2. Skills & Capabilities Strip */}
-        <SkillsStrip />
+        {/* 2. Skills & Capabilities Marquee Strip */}
+        <CapabilitiesMarquee />
 
         {/* 3. Featured Projects Showcase */}
         <FeaturedProjects />
@@ -44,9 +43,6 @@ export default function HomePage({ scrollToProjects = false }) {
 
         {/* 5. Design & Visual Work Gallery */}
         <DesignGallery />
-
-        {/* 6. Ready to Hire / Direct Contact CTA */}
-        <ContactCTA />
       </div>
     </PageTransition>
   );

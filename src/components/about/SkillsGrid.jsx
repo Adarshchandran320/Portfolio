@@ -129,15 +129,16 @@ export default function SkillsGrid() {
                   Verified Skills:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
-                  {cat.items.map((skill) => {
-                    const isKeySkill = skill === cat.highlightTag;
+                  {cat.items.map((skillItem) => {
+                    const skillName = typeof skillItem === 'object' ? skillItem.name : skillItem;
+                    const isKeySkill = skillName === cat.highlightTag;
                     return (
                       <Tag
-                        key={skill}
+                        key={skillName}
                         variant={isKeySkill ? 'accent' : 'default'}
                         size="sm"
                       >
-                        {skill}
+                        {skillName}
                       </Tag>
                     );
                   })}

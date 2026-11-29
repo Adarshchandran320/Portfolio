@@ -19,7 +19,7 @@
 
 | Route | View Component | Description |
 |---|---|---|
-| `/` | `Home` | Hero with drafting bounding-box markers, static skills strip (Web / AI-Data / Tools, matching brief, no looping animation), featured projects grid (4 apps), about teaser, visual work showcase, hire CTA, footer. |
+| `/` | `Home` | Hero with drafting bounding-box markers, sliding logo marquee capabilities strip (the one approved exception to the Phase 5 'no looping animation' rule), featured projects grid (4 apps), about teaser, visual work showcase, and redesigned site footer with snake pixel illustration (replacing separate contact CTA band). |
 | `/projects` | `ProjectsPage` | Full project catalog listing every project where `caseStudy !== false` OR has links (`liveUrl`/`githubUrl`), sorted by date (newest first; null dates placed last in file order). Automated stack filter chips rendered when >6 projects. |
 | `/projects/:slug` | `ProjectDetail` | Case study view driven by slug matching in `src/data/projects.js`. Fallback renders `NotFound` if slug is unrecognized or `caseStudy: false`. Optional sections (summary, metrics, problem, architecture, screens with fallback placeholder tiles, challenges, outcome) render **only** when corresponding non-null, non-TODO data is present. External live/source buttons hidden if URLs are null. |
 | `/about` | `About` | Detailed professional trajectory, 6-month Technopark internship, Computer Science education (strictly no DOB/CGPA), full interactive skills matrix grouped Web / AI-Data / Tools matching brief. |
@@ -55,7 +55,32 @@
   - Label Caps: `11px`, tracking `0.12em`, uppercase, weight `700`
   - Label Code: `12px` to `13px`, tracking `0.02em` to `0.04em`, weight `500`
 
-### Spacing & Metrics
+### Hero Motion Effects Rule
+The Home Hero contains exactly two performance-optimized motion effects:
+1. `HeroGridField`: Canvas-based interactive grid distortion effect that responds to pointer proximity with a 4-second decaying spring physics model (lazy-loaded via `requestIdleCallback`).
+2. `LanyardBadge`: An interactive hanging vertical student ID badge and strap system in the top right of the hero:
+   - Two-part decoupled kinematics:
+     - Strap: Woven texture (`src/assets/lanyard/strap.webp`, 97x725 rendered at 48.5x362.5 CSS px natural scale, never stretched) inside an overflow-hidden container anchored at its bottom edge, rotating around top-center pivot (`50% 0%`) and extending 80px above the pivot so no gap or cut end is ever exposed.
+     - Card & Clip: Ring, hook, and card (`src/assets/lanyard/card-clip.webp`, 520x1029 rendered at 260x514.5 CSS px) centered horizontally with strap bottom sitting 4px below the top of the card clip. Rotates around card pivot at `50% 25px` (inside the ring).
+   - Reworked Physics Model & Constants:
+     - `LANYARD_REST_LENGTH = 160` (CSS px from pivot to top of card clip at rest)
+     - `STRAP_MAX_LENGTH = 340` (hard cap on strap length)
+     - `MAX_DRAG_X = 180`, `MAX_DRAG_DOWN = 120`, `MAX_DRAG_UP = 60` (rubber-band limits)
+     - `CARD_FOLLOW = 0.6` (card tilts toward 60% of strap angle)
+     - `SPRING_X = { stiffness: 90, damping: 7, mass: 1 }`
+     - `SPRING_Y = { stiffness: 180, damping: 8, mass: 1 }`
+     - `SPRING_CARD_ANGLE = { stiffness: 60, damping: 5, mass: 1 }`
+   - Interaction & Settlement:
+     - Pure geometry calculates endpoint `(dx, rest + dy)`, `hypot` (clamped to `STRAP_MAX_LENGTH`), and `strapAngle = atan2(dx, rest + dy)`.
+     - Pointer release velocity is fed into `SPRING_X` and `SPRING_Y`. Card angle follows with `SPRING_CARD_ANGLE` and settles after the strap over 2-4 oscillations.
+     - Viewport clamping via `clampCardDx`: guarantees minimum 8px margin from left/right viewport boundaries at all times.
+     - `ResizeObserver` on hero scales badge uniformly from top-center so rest height <= 88% hero height (renders null if scale < 0.7).
+     - Visibility: Only rendered on screens `>= 1280px` with a fine pointer (`(pointer: fine)`). Under `prefers-reduced-motion: reduce`, displays static hanging straight without interaction. Hidden completely on mobile, tablet, and touch screens.
+     - Zero React state updates per frame: Driven exclusively by `useMotionValue` and Framer Motion's `animate()`. At rest, zero animation frames run.
+   - Asset Status:
+     - `strap.webp` (17.86 KB, 97x725) active in `src/assets/lanyard/`.
+     - `card-clip.webp` (81.47 KB, 520x1029) active in `src/assets/lanyard/` (generated per Option B from `badge.webp` with top-row fade-in).
+     - `badge.webp` (87.85 KB) retired and no longer imported.
 - Canvas Grid: `48px x 48px` squares, `1px` lines in `#E5E5E5`
 - Max Content Width: `1360px`
 - Border Radii:
@@ -73,11 +98,12 @@ src/
 ├── components/
 │   ├── layout/
 │   │   ├── Navbar.jsx          # Header with logo, nav links, resume CTA, socials, mobile hamburger
-│   │   ├── Footer.jsx          # Collaboration banner, copyright, quick links
+│   │   ├── Footer.jsx          # Redesigned site footer with transparent grid, two columns (content + snake illustration), copyable email, resume CTA, navigation, credits, and back-to-top
 │   │   ├── PageTransition.jsx  # Framer Motion wrapper for route views
 │   │   └── ScrollToTop.jsx     # Route change scroll reset
 │   ├── common/
 │   │   ├── Button.jsx          # Primary (black/inverted), Secondary (pill gray), Ghost (underlined)
+│   │   ├── CopyEmailButton.jsx # Accessible clipboard email button with aria-live confirmation and focus ring
 │   │   ├── Tag.jsx             # Pill tags (gray fill with 1.5px ink border, accent active state)
 │   │   ├── SectionHeading.jsx  # Numbered kicker (`// 01 • TITLE`), headline, description
 │   │   └── BoundingBox.jsx     # Decorative drafting corner anchors & dashed outline container
@@ -85,11 +111,14 @@ src/
 │   │   └── SEO.jsx             # Route-level title & meta description via react-helmet-async
 │   ├── home/
 │   │   ├── Hero.jsx            # Display headline, status badge, coordinates, primary/secondary CTAs
-│   │   ├── SkillsStrip.jsx     # Static skills strip (grouped Web / AI-Data / Tools, matching brief, no looping animation)
+│   │   ├── CapabilitiesMarquee.jsx # Sliding logo marquee (the one approved exception to Phase 5 "no looping animation" rule)
+│   │   ├── SkillsStrip.jsx     # Re-export wrapper for CapabilitiesMarquee
 │   │   ├── FeaturedProjects.jsx# 4-project curated showcase cards
 │   │   ├── AboutTeaser.jsx     # Engineering philosophy & Technopark internship highlight (no fabricated metrics)
-│   │   ├── DesignGallery.jsx   # Visual & poster work 3-column cards
-│   │   └── ContactCTA.jsx      # Direct conversion banner with contact CTAs
+│   │   └── DesignGallery.jsx   # Visual & poster work 3-column cards (followed directly by redesigned Footer)
+│   ├── effects/
+│   │   ├── HeroGridField.jsx   # Interactive canvas-based grid distortion field (lazy-loaded on idle)
+│   │   └── LanyardBadge.jsx    # Interactive hanging ID badge with Framer Motion spring physics (lazy-loaded on idle)
 │   ├── project/
 │   │   ├── ProjectMetrics.jsx       # Measured impact statistics (conditional)
 │   │   ├── ProjectProblem.jsx       # Challenge breakdown & pain points (conditional)
@@ -319,4 +348,11 @@ export const skills = {
   - `Footer.jsx` provides an accessible "Back to top" button with an electric cobalt focus ring (`focus-visible:ring-2 focus-visible:ring-accent`), smoothly returning the user to the top and focusing the main content container.
 - **Performance & Assets**: Lazy loading on all gallery and project images with explicit `width`, `height`, and `decoding="async"` attributes to guarantee 0 CLS. Dynamic route splitting with `React.lazy()` and minimal accessible `Suspense` fallback. Fonts preloaded with `font-display: swap`. Immutable asset caching configured in `vercel.json`.
 - **SEO & Social Graph**: `react-helmet-async` for route-level title and description. Canonical URLs rendered dynamically via `VITE_SITE_URL`. Open Graph and Twitter Card tags. 404 page enforces `noindex`. Generated `public/robots.txt`, `public/sitemap.xml`, and `public/og-image.png` (1200x630 placeholder).
+- **Capabilities Marquee (Single Approved Looping Animation Exception)**: In accordance with the Phase 5 baseline ("no looping animation"), automated infinite loops are strictly prohibited across the site. The **single approved exception** is the Home page Capabilities strip (`CapabilitiesMarquee.jsx`):
+  - Modelled on a "Trusted by" sliding logo bar with left-aligned label, visible keyboard-operable Pause/Play toggle button (`aria-pressed`), and a full-width continuous track.
+  - Smooth infinite linear marquee animating exclusively via GPU compositor `translate3d(0, 0, 0)` to `translate3d(-50%, 0, 0)` at ~40px/s (duration derived dynamically from measured content width).
+  - Left and right edge fades implemented via pure CSS alpha mask (`mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)`).
+  - Pausing logic: `animation-play-state: paused` triggers on hover, on focus-within, when the pause toggle is pressed, and when scrolled off-screen via `IntersectionObserver`.
+  - Under `prefers-reduced-motion: reduce`, the animation, duplicate copy, and edge mask are completely disabled, rendering a clean static wrapped flex layout with the pause button hidden.
+  - Complete skills list provided once to screen readers via a visually hidden `sr-only` list with semantic group hierarchy (`WEB`, `AI·DATA`, `TOOLS`).
 - **Pre-Deploy Safety**: All items in `docs/pre-deploy-checklist.md` must be satisfied before production release.

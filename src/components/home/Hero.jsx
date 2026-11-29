@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect, Suspense, lazy } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { profile } from '../../data/profile';
 import { skills } from '../../data/skills';
 import { useMotionPreference } from '../../hooks/useMotionPreference';
@@ -19,11 +19,23 @@ const HeroGridField = lazy(() => {
   });
 });
 
+// Lazy-load interactive hanging LanyardBadge on idle after primary hero content has rendered
+const LanyardBadge = lazy(() => {
+  return new Promise((resolve) => {
+    const load = () => import('../effects/LanyardBadge').then(resolve);
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      window.requestIdleCallback(load, { timeout: 2500 });
+    } else {
+      setTimeout(load, 300);
+    }
+  });
+});
+
 export default function Hero() {
   const heroRef = useRef(null);
   const { shouldReduceMotion, wordRevealVariant } = useMotionPreference();
 
-  const [isDesktop, setIsDesktop] = useState(false);
+  const [, setIsDesktop] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -33,20 +45,6 @@ export default function Hero() {
     mq.addEventListener('change', handler);
     return () => mq.removeEventListener('change', handler);
   }, []);
-
-  // Hero scroll-linked effect: headline moves up slightly (max 60px), fades to 0.4, scales to 0.97
-  // Starts from normal state (0, 1, 1). Only animates transform and opacity.
-  // Disabled under prefers-reduced-motion and on screens < 768px.
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const headlineOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.4]);
-  const headlineScale = useTransform(scrollYProgress, [0, 1], [1, 0.97]);
-
-  const canAnimateScroll = !shouldReduceMotion && isDesktop;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -78,11 +76,11 @@ export default function Hero() {
 
   // Top highlight chips from the exact brief skills
   const heroHighlightSkills = [
-    skills.web[1], // Django
-    skills.web[8], // React.js
-    skills.aiData[7], // RAG
-    skills.aiData[8], // LLM APIs
-    skills.web[11], // AWS EC2 & RDS
+    skills.web[1]?.name || skills.web[1], // Django
+    skills.web[8]?.name || skills.web[8], // React.js
+    skills.aiData[7]?.name || skills.aiData[7], // RAG
+    skills.aiData[8]?.name || skills.aiData[8], // LLM APIs
+    skills.web[11]?.name || skills.web[11], // AWS EC2 & RDS
   ];
 
   return (
@@ -93,6 +91,11 @@ export default function Hero() {
       {/* Pointer-reactive background grid field (loaded on idle, behind all content) */}
       <Suspense fallback={null}>
         <HeroGridField heroRef={heroRef} />
+      </Suspense>
+
+      {/* Interactive Hanging ID Badge (loaded on idle, displays on >= 1280px with fine pointer) */}
+      <Suspense fallback={null}>
+        <LanyardBadge />
       </Suspense>
 
       {/* Decorative background grid square accents */}
@@ -110,7 +113,7 @@ export default function Hero() {
           {/* Top Status Pill & Coordinates Accent */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap items-center justify-between gap-space-md"
+            className="flex flex-wrap items-center justify-between gap-space-md xl:pr-72 2xl:pr-80"
           >
             <div className="inline-flex items-center gap-space-sm px-3.5 py-1 rounded-full bg-surface border-1.5 border-ink text-ink shadow-sm">
               <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -133,17 +136,11 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Monumental Display Headline with Word-by-Word Reveal & Scroll-linked Transform */}
+          {/* Monumental Display Headline with Word-by-Word Reveal */}
           <motion.div variants={itemVariants}>
-            <motion.div
-              style={
-                canAnimateScroll
-                  ? { y: headlineY, opacity: headlineOpacity, scale: headlineScale }
-                  : undefined
-              }
-              className="will-change-transform"
-            >
-              <BoundingBox className="max-w-5xl py-space-md">
+            <div>
+              {/* Adjusted max-width at xl to guarantee 100% clearance from the hanging lanyard badge */}
+              <BoundingBox className="max-w-5xl xl:max-w-[52rem] 2xl:max-w-[56rem] py-space-md">
                 <div className="p-space-md flex flex-col gap-space-md">
                   <h1
                     aria-label={`Hi, I'm ${profile.name}. PYTHON FULL STACK DEVELOPER building AI-powered apps.`}
@@ -197,7 +194,7 @@ export default function Hero() {
                   </p>
                 </div>
               </BoundingBox>
-            </motion.div>
+            </div>
           </motion.div>
 
           {/* CTAs & Highlight Chips */}
@@ -228,11 +225,14 @@ export default function Hero() {
 
             {/* Quick Tech Highlight Chips from exact brief */}
             <div className="flex flex-wrap items-center gap-1.5" aria-label="Core Technology Highlights">
-              {heroHighlightSkills.map((tech) => (
-                <Tag key={tech} variant="default" size="md">
-                  {tech}
-                </Tag>
-              ))}
+              {heroHighlightSkills.map((techItem) => {
+                const tech = typeof techItem === 'object' ? techItem.name : techItem;
+                return (
+                  <Tag key={tech} variant="default" size="md">
+                    {tech}
+                  </Tag>
+                );
+              })}
             </div>
           </motion.div>
 
