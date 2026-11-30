@@ -33,3 +33,7 @@
    - Respect `prefers-reduced-motion`.
    - Responsive breakpoints: 360px (mobile), 768px (tablet), 1280px+ (desktop).
    - Focus rings in electric cobalt blue token (`focus-visible:ring-2 focus-visible:ring-accent`).
+7. **Pinned Scroll & Sticky Standards**:
+   - In pinned / sticky scroll-linked sections (e.g. `AboutPinnedHero`), ancestors must never declare `overflow: hidden` or `overflow: auto` (which breaks sticky positioning). Horizontal overflow clipping must strictly use `overflow-x: clip` on the frame itself.
+   - All scrolling rows are purely decorative (`aria-hidden="true"`). The page maintains exactly one visible `<h1>` (`profile.aboutHeading`, default "About me").
+   - Scroll-linked transforms animate strictly on the GPU compositor via `will-change: transform`. Under `prefers-reduced-motion: reduce`, all pinning and scroll motion collapse to a clean static layout.

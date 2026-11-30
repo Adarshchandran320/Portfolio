@@ -19,7 +19,7 @@ function RouteFallback() {
     <div
       role="status"
       aria-label="Loading page content"
-      className="min-h-[50vh] w-full flex items-center justify-center bg-canvas"
+      className="min-h-screen w-full flex items-center justify-center bg-canvas"
     >
       <div className="flex items-center gap-2 font-mono text-xs text-muted">
         <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />

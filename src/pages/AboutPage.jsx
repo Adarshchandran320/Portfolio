@@ -6,6 +6,7 @@ import Button from '../components/common/Button';
 import ExperienceCard from '../components/about/ExperienceCard';
 import EducationCard from '../components/about/EducationCard';
 import SkillsGrid from '../components/about/SkillsGrid';
+import AboutPinnedHero from '../components/about/AboutPinnedHero';
 import { profile } from '../data/profile';
 import { isRealData } from '../utils/projects';
 import { useMotionPreference } from '../hooks/useMotionPreference';
@@ -24,8 +25,11 @@ export default function AboutPage() {
         description="Learn about Adarsh Chandran, Python Full Stack Developer building AI-powered applications, with training from Faith Infotech Academy, Technopark."
       />
 
+      {/* Pinned Photo & Sideways Scrolling Text Section */}
+      <AboutPinnedHero />
+
       <div className="w-full flex flex-col gap-space-2xl md:gap-space-3xl py-space-xl md:py-space-2xl">
-        {/* Top Hero / Intro Section */}
+        {/* Bio / Core Focus Section */}
         <section className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin w-full">
           <motion.div
             variants={fadeUpVariant}
@@ -37,16 +41,16 @@ export default function AboutPage() {
             <div className="lg:col-span-8 flex flex-col gap-space-md">
               <div className="inline-flex items-center gap-space-xs self-start px-3 py-1 rounded-full bg-pill border-1.5 border-ink text-ink font-mono text-xs uppercase tracking-widest font-bold">
                 <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                <span>ABOUT ME &amp; EXPERTISE</span>
+                <span>ENGINEERING PHILOSOPHY</span>
               </div>
 
-              <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl text-ink tracking-tight leading-[1.08] font-extrabold">
+              <h2 className="font-headline text-3xl sm:text-4xl lg:text-5xl text-ink tracking-tight leading-[1.08] font-extrabold">
                 Building at the intersection of{' '}
                 <span className="text-accent underline decoration-2 decoration-accent/40 underline-offset-4">
                   robust backend architecture
                 </span>{' '}
                 and intelligent AI systems.
-              </h1>
+              </h2>
 
               {profile.bio && (
                 <p className="font-body text-base sm:text-lg text-muted max-w-3xl leading-relaxed mt-1 font-normal">

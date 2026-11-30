@@ -194,11 +194,36 @@ Create `GEMINI.md` / `CLAUDE.md` with:
   - Non-brand concepts and skills without official logos (`ML`, `DL`, `NLP`, `RAG`, `LLM APIs`, `Agentic AI`, `Django REST Framework`, `AWS EC2 & RDS`, `Matplotlib`) render as clean text-only chips sharing exact vertical baseline alignment with logo items.
   - Pure GPU compositor animation translating `translate3d(0, 0, 0)` to `translate3d(-50%, 0, 0)` at ~40px/s across seamless duplicate track with zero layout shift.
   - Left and right edge alpha mask fades via CSS `mask-image: linear-gradient(...)`.
-  - Full pausing support: Pause/Play button with `aria-pressed`, hover pausing, focus-within pausing, and off-screen pausing via `IntersectionObserver`.
-  - Accessible reduced-motion fallback: renders a static wrapped flex layout with no duplicates or edge masks, hiding the pause button.
-  - Screen reader accessibility: full skills inventory voiced once via semantic hidden `sr-only` list with group hierarchy (`WEB`, `AI·DATA`, `TOOLS`).
-  - Replaced hardcoded portfolio year in hero footer status line with `profile.portfolioYear: 2026`.
-  - Investigated `HeroGridField` canvas: verified 0 residual pixels, confirming the pale grey square observed by the user is the baseline 48px square CSS grid background from `.grid-bg`.
+  - Strip cleanup: Removed visible "Capabilities:" label and manual pause button; pausing triggered by hover, focus-within, and off-screen (`IntersectionObserver`).
+  - Accessible reduced-motion fallback: renders a static wrapped flex layout with no duplicates or edge masks.
+  - Screen reader accessibility: full skills inventory voiced once via semantic hidden `<h2 className="sr-only">Capabilities</h2>` and `sr-only` list with group hierarchy (`WEB`, `AI·DATA`, `TOOLS`).
+
+- **Single-Image Lanyard Pendulum (`badge-long.webp`)**:
+  - Replaced two-layer strap + card-clip model with single flattened asset `src/assets/badge/badge-long.webp` (520x1749 px, display 260x874.5 CSS px).
+  - Pivot at 50% horizontally and 200px (CSS) from image top edge, sitting at hero top edge (`top: 0`). Top 200px hidden strap is never exposed.
+  - Rigid pendulum drags toward pointer (pointer right produces negative angle in CSS rotate convention). Clamped to 25 degrees with rubber-band beyond.
+  - Vertical stretch/slack along rotated strap axis (down up to 120px, up to 60px). Springs back with `SPRING_ANGLE` and `SPRING_Y` over 2-4 decay oscillations.
+  - Maintained viewport clamping (>= 8px margin), desktop 1280px+ with fine pointer only, static fallback under reduced motion, and entrance drop-in.
+  - Unused assets: `strap.webp`, `card-clip.webp`, and `badge.webp` retained in repository without deletion.
+
+- **Compact Footer Layout**:
+  - Enforced strict rendered height limits: <= 340px at 1440x900, <= 460px at 768px, <= 560px at 360px.
+  - Desktop two-column layout: Left column has status pill, heading (`text-3xl sm:text-4xl` without BoundingBox), supporting sentence, action row (copyable email + download resume). Right column has snake pixel art (`max-h-[190px]`, `w-auto`, bottom-aligned).
+  - Navigation, GitHub, LinkedIn, copyright, credit, and Back to top button combined into ONE single-line bottom bar that wraps on mobile.
+  - On `/contact`: omitted resume button and Contact route link.
+  - Transparent background showing page grid; contrast >= 4.5:1.
+
+- **About Page Pinned Hero Section ("Photo Stays, Text Scrolls Sideways")**:
+  - Converted original transparent cutout artifact (`media_1795854831499_ee5cc46e.png`) to `src/assets/about-portrait.webp` (900x900 px, 50.54 KB, all corner alphas 0).
+  - Built `src/components/about/AboutPinnedHero.jsx`:
+    - Tall wrapper (`250vh`, `-mt-20` offset for navbar) with sticky frame (`top: 0`, `height: 100vh`).
+    - Horizontal clipping via `overflow-x: clip` on frame (ancestors maintain 0 `overflow: hidden`/`auto` to preserve sticky pinning).
+    - Portrait stays fixed in frame middle, bottom-aligned (`max-h-[80vh]`, `object-contain object-bottom`), loaded with `fetchPriority="high"`, `loading="eager"`, and `decoding="async"` as LCP element.
+    - Three decorative text rows derived from `profile.headline` and `skills.js` (`font-headline`, `font-extrabold`, `text-[clamp(56px,11vw,168px)]`, `text-ink/15`, `aria-hidden="true"`).
+    - Motion: `useScroll` with `offset: ["start start", "end end"]`; rows 1 and 3 move LEFT (`["5%", "-45%"]` and `["0%", "-40%"]`), row 2 moves RIGHT (`["-45%", "5%"]`).
+    - Accessible page heading: exactly one visible `<h1>` (`profile.aboutHeading`, default "About me") positioned as a small mono pill near frame bottom (contrast >= 4.5:1).
+    - Reduced motion fallback: wrapper drops to `h-auto` with static centered portrait and clipped rows, scrolling naturally.
+    - Preserved all existing content below sticky frame (bio, resume, socials, trajectory, skills grid).
 
 ---
 

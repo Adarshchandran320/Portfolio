@@ -12,6 +12,7 @@ export const profile = {
   githubUrl: "https://github.com/Adarshchandran320",
   linkedinUrl: "https://www.linkedin.com/in/adarsh--chandran",
   resumePath: "/resume.pdf",
+  aboutHeading: "About me",
   footerHeading: "Let's build something.",
   footerText: "Open to junior full-stack and AI roles. Send me a message.",
   footerCredit: "Illustration generated with Google Flow",

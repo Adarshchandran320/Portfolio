@@ -1,31 +1,33 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
-import strapWebp from '../../assets/lanyard/strap.webp';
-import cardClipWebp from '../../assets/lanyard/card-clip.webp';
+import { motion, useMotionValue, animate } from 'framer-motion';
+import badgeLongWebp from '../../assets/badge/badge-long.webp';
 import {
-  calculateDragX,
+  SPRING_ANGLE,
+  SPRING_Y,
+  MAX_ANGLE,
+  MAX_DRAG_DOWN,
+  MAX_DRAG_UP,
+  PIVOT_Y_OFFSET,
+  BADGE_WIDTH,
+  BADGE_HEIGHT,
+  REST_HEIGHT,
+  calculatePendulumAngle,
+  clampAngleToViewport,
   calculateDragY,
-  calculateStrapGeometry,
-  clampCardDx,
 } from '../../utils/lanyardPhysics';
 
-/**
- * Named physics and spring configuration constants as specified in the brief.
- * Exposed at top-level for straightforward tuning and verification.
- * All springs are deliberately underdamped for lively, organic settling.
- */
-export const LANYARD_REST_LENGTH = 160;
-export const STRAP_MAX_LENGTH = 340;
-export const MAX_DRAG_X = 180;
-export const MAX_DRAG_DOWN = 120;
-export const MAX_DRAG_UP = 60;
-export const CARD_FOLLOW = 0.6;
-// eslint-disable-next-line react-refresh/only-export-components
-export const SPRING_X = { stiffness: 90, damping: 7, mass: 1 };
-// eslint-disable-next-line react-refresh/only-export-components
-export const SPRING_Y = { stiffness: 180, damping: 8, mass: 1 };
-// eslint-disable-next-line react-refresh/only-export-components
-export const SPRING_CARD_ANGLE = { stiffness: 60, damping: 5, mass: 1 };
+// Re-export constants for external tuning and testing
+export {
+  SPRING_ANGLE,
+  SPRING_Y,
+  MAX_ANGLE,
+  MAX_DRAG_DOWN,
+  MAX_DRAG_UP,
+  PIVOT_Y_OFFSET,
+  BADGE_WIDTH,
+  BADGE_HEIGHT,
+  REST_HEIGHT,
+};
 
 // Module-level flag: plays entrance drop-in exactly once per full page load.
 // Client-side route changes back to Home do not replay it.
@@ -41,80 +43,35 @@ export default function LanyardBadge() {
 
   const containerRef = useRef(null);
 
-  // If first load without reduced-motion, start fully above viewport (-700px)
+  // If first load without reduced-motion, start fully above viewport (-900px)
   const initialDy =
     !hasPlayedEntrance &&
     typeof window !== 'undefined' &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? -700
+      ? -900
       : 0;
 
   // Motion values drive transforms directly with zero React re-renders per frame
-  // dx and dy are displacements from rest position (0, LANYARD_REST_LENGTH)
-  const dx = useMotionValue(0);
+  const angle = useMotionValue(0);
   const dy = useMotionValue(initialDy);
-  const cardAngle = useMotionValue(0);
-
-  // Derived transforms for the strap
-  const strapAngle = useTransform([dx, dy], ([latestDx, latestDy]) => {
-    return calculateStrapGeometry(latestDx, latestDy, LANYARD_REST_LENGTH, STRAP_MAX_LENGTH).strapAngle;
-  });
-
-  const strapLength = useTransform([dx, dy], ([latestDx, latestDy]) => {
-    return calculateStrapGeometry(latestDx, latestDy, LANYARD_REST_LENGTH, STRAP_MAX_LENGTH).strapLength;
-  });
-
-  // Strap box extends 80px above pivot so rotation never exposes a gap or cut end
-  const strapBoxHeight = useTransform(strapLength, (len) => len + 80);
-
-  // Card translation tracks the strap's lower endpoint
-  // Overlap: strap bottom edge sits 4px below top edge of card-clip.webp.
-  // Card rotates around (50%, 25px). To maintain exact attachment (distance <= 0.5px) at the 4px ring anchor:
-  // x = dx - 21 * sin(cardAngleRad)
-  // y = LANYARD_REST_LENGTH + dy - 25 + 21 * cos(cardAngleRad)
-  const cardX = useTransform([dx, cardAngle], ([latestDx, latestAngle]) => {
-    const rad = (latestAngle || 0) * (Math.PI / 180);
-    return latestDx - 21 * Math.sin(rad);
-  });
-
-  const cardY = useTransform([dy, cardAngle], ([latestDy, latestAngle]) => {
-    const rad = (latestAngle || 0) * (Math.PI / 180);
-    return LANYARD_REST_LENGTH + latestDy - 25 + 21 * Math.cos(rad);
-  });
 
   // Drag interaction tracking refs
   const dragRef = useRef({
     isDragging: false,
     startX: 0,
     startY: 0,
-    lastX: 0,
-    lastY: 0,
+    pivotX: 0,
+    pivotY: 0,
+    lastAngle: 0,
+    lastDy: 0,
     lastTime: 0,
-    velocityX: 0,
-    velocityY: 0,
-    springXAnim: null,
+    velocityAngle: 0,
+    velocityDy: 0,
+    springAngleAnim: null,
     springYAnim: null,
-    cardAngleAnim: null,
-    entranceXAnim: null,
+    entranceAngleAnim: null,
     entranceYAnim: null,
   });
-
-  // Lagging card follow: whenever strapAngle changes, cardAngle springs toward strapAngle * CARD_FOLLOW
-  useEffect(() => {
-    const currentDrag = dragRef.current;
-    const unsubscribe = strapAngle.on('change', (latestStrapAngle) => {
-      const targetAngle = latestStrapAngle * CARD_FOLLOW;
-      currentDrag.cardAngleAnim = animate(cardAngle, targetAngle, {
-        type: 'spring',
-        ...SPRING_CARD_ANGLE,
-      });
-    });
-
-    return () => {
-      unsubscribe();
-      if (currentDrag.cardAngleAnim) currentDrag.cardAngleAnim.stop();
-    };
-  }, [strapAngle, cardAngle]);
 
   // Evaluate visibility rules and media queries:
   // Render badge only when: width >= 1280px AND pointer is fine.
@@ -153,7 +110,7 @@ export default function LanyardBadge() {
 
   // Entrance drop-in animation:
   // Plays once per full page load after hero text has rendered (idle callback with fallback).
-  // Drops in with SPRING_Y and SPRING_X with a random slight sideways swing (+/-120 px/s).
+  // Drops in with SPRING_Y and sideways swing with SPRING_ANGLE.
   useEffect(() => {
     if (hasPlayedEntrance || !isVisible || isStatic) {
       if (isStatic && dy.get() !== 0) dy.set(0);
@@ -168,10 +125,10 @@ export default function LanyardBadge() {
         type: 'spring',
         ...SPRING_Y,
       });
-      dragRef.current.entranceXAnim = animate(dx, 0, {
+      dragRef.current.entranceAngleAnim = animate(angle, 0, {
         type: 'spring',
-        ...SPRING_X,
-        velocity: randomSide * 120, // initial dx velocity about +/-120 px/s
+        ...SPRING_ANGLE,
+        velocity: randomSide * 20, // initial angular swing velocity (~20 deg/s)
       });
     };
 
@@ -189,12 +146,12 @@ export default function LanyardBadge() {
       if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
       if (timerId) clearTimeout(timerId);
       if (currentDrag.entranceYAnim) currentDrag.entranceYAnim.stop();
-      if (currentDrag.entranceXAnim) currentDrag.entranceXAnim.stop();
+      if (currentDrag.entranceAngleAnim) currentDrag.entranceAngleAnim.stop();
     };
-  }, [isVisible, isStatic, dy, dx]);
+  }, [isVisible, isStatic, dy, angle]);
 
   // Scaling logic: Use the SHORTER of hero height and viewport height
-  // Total badge rest height = 160 + 514.5 = 674.5px.
+  // Total badge rest height = REST_HEIGHT (674.5px).
   // Rest height must be <= 88% of shorter height.
   // If scale < 0.7, render nothing.
   useEffect(() => {
@@ -203,17 +160,14 @@ export default function LanyardBadge() {
     const heroElement = document.getElementById('hero') || containerRef.current?.closest('section');
     if (!heroElement) return;
 
-    const badgeRestHeight = LANYARD_REST_LENGTH + 514.5;
-
     const evaluateScale = () => {
       const heroHeight = heroElement.getBoundingClientRect().height;
       if (heroHeight <= 0) return;
 
       const viewportHeight = window.innerHeight;
-      // Use the SHORTER of hero height and viewport height
       const effectiveHeight = Math.min(heroHeight, viewportHeight);
       const maxAllowedHeight = effectiveHeight * 0.88;
-      const computedScale = Math.min(1, maxAllowedHeight / badgeRestHeight);
+      const computedScale = Math.min(1, maxAllowedHeight / REST_HEIGHT);
 
       if (computedScale < 0.7) {
         setIsTooShort(true);
@@ -239,12 +193,11 @@ export default function LanyardBadge() {
   const handlePointerDown = (e) => {
     if (isStatic) return;
 
-    // Stop any ongoing entrance or spring animations on interaction
+    // Stop ongoing spring animations on interaction
     if (dragRef.current.entranceYAnim) dragRef.current.entranceYAnim.stop();
-    if (dragRef.current.entranceXAnim) dragRef.current.entranceXAnim.stop();
-    if (dragRef.current.springXAnim) dragRef.current.springXAnim.stop();
+    if (dragRef.current.entranceAngleAnim) dragRef.current.entranceAngleAnim.stop();
+    if (dragRef.current.springAngleAnim) dragRef.current.springAngleAnim.stop();
     if (dragRef.current.springYAnim) dragRef.current.springYAnim.stop();
-    if (dragRef.current.cardAngleAnim) dragRef.current.cardAngleAnim.stop();
 
     try {
       e.target.setPointerCapture(e.pointerId);
@@ -252,15 +205,25 @@ export default function LanyardBadge() {
       // Fallback if capture is not supported
     }
 
+    let pX = window.innerWidth - BADGE_WIDTH / 2 - 32;
+    let pY = 0;
+    if (containerRef.current) {
+      const rect = containerRef.current.getBoundingClientRect();
+      pX = rect.left + rect.width / 2;
+      pY = rect.top;
+    }
+
     const now = performance.now();
     dragRef.current.isDragging = true;
     dragRef.current.startX = e.clientX;
     dragRef.current.startY = e.clientY;
-    dragRef.current.lastX = e.clientX;
-    dragRef.current.lastY = e.clientY;
+    dragRef.current.pivotX = pX;
+    dragRef.current.pivotY = pY;
+    dragRef.current.lastAngle = angle.get();
+    dragRef.current.lastDy = dy.get();
     dragRef.current.lastTime = now;
-    dragRef.current.velocityX = 0;
-    dragRef.current.velocityY = 0;
+    dragRef.current.velocityAngle = 0;
+    dragRef.current.velocityDy = 0;
 
     setIsGrabbing(true);
     if (!hasInteracted) setHasInteracted(true);
@@ -270,34 +233,41 @@ export default function LanyardBadge() {
     if (!dragRef.current.isDragging) return;
 
     const now = performance.now();
-    const dt = Math.max((now - dragRef.current.lastTime) / 1000, 0.008); // seconds
+    const dt = Math.max((now - dragRef.current.lastTime) / 1000, 0.008);
 
-    const rawDeltaX = e.clientX - dragRef.current.startX;
-    const rawDeltaY = e.clientY - dragRef.current.startY;
+    // Delta relative to pivot for angle calculation
+    const deltaX = e.clientX - dragRef.current.pivotX;
+    const deltaY = e.clientY - dragRef.current.pivotY;
 
-    // Compute pointer velocity for release flick
-    const moveX = e.clientX - dragRef.current.lastX;
-    const moveY = e.clientY - dragRef.current.lastY;
-    dragRef.current.velocityX = moveX / dt;
-    dragRef.current.velocityY = moveY / dt;
-
-    dragRef.current.lastX = e.clientX;
-    dragRef.current.lastY = e.clientY;
-    dragRef.current.lastTime = now;
-
-    // Non-linear rubber-band resistance
-    const targetDx = calculateDragX(rawDeltaX, MAX_DRAG_X);
-    const targetDy = calculateDragY(rawDeltaY, MAX_DRAG_DOWN, MAX_DRAG_UP);
+    // Rigid pendulum angle calculation (with CSS sign convention & rubber band)
+    const targetAngle = calculatePendulumAngle(deltaX, deltaY, MAX_ANGLE);
 
     // Viewport clamping: preserve >= 8px margin from window boundaries
-    let anchorX = window.innerWidth - 130 - 32; // Default fallback estimate
-    if (containerRef.current) {
-      const rect = containerRef.current.getBoundingClientRect();
-      anchorX = rect.left + rect.width / 2;
-    }
-    const clampedDx = clampCardDx(targetDx, anchorX, 260, window.innerWidth, 8);
+    const clampedAngle = clampAngleToViewport(
+      targetAngle,
+      REST_HEIGHT,
+      dragRef.current.pivotX,
+      BADGE_WIDTH,
+      window.innerWidth,
+      8
+    );
 
-    dx.set(clampedDx);
+    // Vertical stretch / slack along strap's axis:
+    // User dragging downward pulls the lanyard down; dragging upward produces slack
+    const rawDeltaY = e.clientY - dragRef.current.startY;
+    const targetDy = calculateDragY(rawDeltaY, MAX_DRAG_DOWN, MAX_DRAG_UP);
+
+    // Track velocities for release flick
+    const dAngle = clampedAngle - dragRef.current.lastAngle;
+    const dDy = targetDy - dragRef.current.lastDy;
+    dragRef.current.velocityAngle = dAngle / dt;
+    dragRef.current.velocityDy = dDy / dt;
+
+    dragRef.current.lastAngle = clampedAngle;
+    dragRef.current.lastDy = targetDy;
+    dragRef.current.lastTime = now;
+
+    angle.set(clampedAngle);
     dy.set(targetDy);
   };
 
@@ -314,21 +284,21 @@ export default function LanyardBadge() {
       // Fallback
     }
 
-    // Feed release velocity into both springX and springY
+    // Feed release velocity into both springAngle and springY
     // Clamped to reasonable bounds to prevent unnatural overshoot on extreme flicks
-    const velX = Math.max(Math.min(dragRef.current.velocityX, 1200), -1200);
-    const velY = Math.max(Math.min(dragRef.current.velocityY, 1200), -1200);
+    const velAngle = Math.max(Math.min(dragRef.current.velocityAngle, 450), -450);
+    const velDy = Math.max(Math.min(dragRef.current.velocityDy, 1200), -1200);
 
-    dragRef.current.springXAnim = animate(dx, 0, {
+    dragRef.current.springAngleAnim = animate(angle, 0, {
       type: 'spring',
-      ...SPRING_X,
-      velocity: velX,
+      ...SPRING_ANGLE,
+      velocity: velAngle,
     });
 
     dragRef.current.springYAnim = animate(dy, 0, {
       type: 'spring',
       ...SPRING_Y,
-      velocity: velY,
+      velocity: velDy,
     });
   };
 
@@ -341,130 +311,93 @@ export default function LanyardBadge() {
       ref={containerRef}
       aria-hidden="true"
       style={{
-        width: '260px',
-        height: `${LANYARD_REST_LENGTH + 514.5}px`,
+        width: `${BADGE_WIDTH}px`,
+        height: `${REST_HEIGHT}px`,
         transform: `scale(${scale})`,
         transformOrigin: '50% 0%',
       }}
       className="absolute top-0 right-[2%] xl:right-[3%] 2xl:right-[6%] z-20 pointer-events-none select-none"
     >
       {/* 
-        1. STRAP CONTAINER:
-        Rotates by strapAngle around its top-center pivot (50% 0%).
-        Extends 80px above pivot (top: -80px) so rotation never exposes a cut end.
-        Anchored at its BOTTOM edge inside an overflow-hidden box.
-        Natural scale texture (48.5px x 362.5px), never stretched.
+        RIGID PENDULUM ELEMENT:
+        - Pivot is at 50% horizontally and 200px (css) from the image top edge.
+        - Positioned so the pivot sits on the hero's top edge (top: 0).
+        - Whole image rotates about the pivot by `angle` (CSS clockwise convention).
       */}
       <motion.div
-        data-testid="strap-container"
+        data-testid="badge-pendulum"
         style={{
           position: 'absolute',
           top: 0,
-          left: '50%',
-          marginLeft: '-24.25px', // Center 48.5px width on 260px container
-          width: '48.5px',
+          left: 0,
+          width: `${BADGE_WIDTH}px`,
+          height: `${REST_HEIGHT}px`,
           transformOrigin: '50% 0px',
-          rotate: isStatic ? 0 : strapAngle,
-          zIndex: 1,
+          rotate: isStatic ? 0 : angle,
         }}
       >
+        {/*
+          AXIAL TRANSLATION ELEMENT:
+          - Translates the whole image along its own rotated axis by `dy` for stretch/slack.
+        */}
         <motion.div
+          data-testid="badge-axial"
           style={{
             position: 'absolute',
-            top: -80, // Extends 80px above pivot
+            top: 0,
             left: 0,
-            width: '48.5px',
-            height: isStatic ? `${LANYARD_REST_LENGTH + 80}px` : strapBoxHeight,
-            overflow: 'hidden',
+            width: `${BADGE_WIDTH}px`,
+            height: `${REST_HEIGHT}px`,
+            y: isStatic ? 0 : dy,
           }}
+          className={`flex flex-col items-center ${isStatic ? 'pointer-events-none' : 'pointer-events-auto'}`}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={releaseBadge}
+          onPointerCancel={releaseBadge}
+          onLostPointerCapture={releaseBadge}
         >
+          {/*
+            SINGLE FLATTENED BADGE IMAGE:
+            - Display size: 260px x 874.5px (520x1749 real px).
+            - marginTop: -200px places the 200px hidden strap above the hero's top edge.
+            - Even at maximum stretch (dy = +120px), -200 + 120 = -80px <= 0px,
+              so the strap top cut is never exposed.
+          */}
           <img
-            src={strapWebp}
+            src={badgeLongWebp}
             alt=""
-            width={97}
-            height={725}
+            width={520}
+            height={1749}
             draggable={false}
             tabIndex={-1}
             fetchPriority="low"
             decoding="async"
             style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              width: '48.5px',
-              height: '362.5px',
-              pointerEvents: 'none',
+              width: `${BADGE_WIDTH}px`,
+              height: `${BADGE_HEIGHT}px`,
+              marginTop: `-${PIVOT_Y_OFFSET}px`,
+              cursor: isStatic ? 'default' : isGrabbing ? 'grabbing' : 'grab',
+              touchAction: 'none',
               userSelect: 'none',
               WebkitUserDrag: 'none',
             }}
+            className="filter drop-shadow-md transition-shadow hover:drop-shadow-lg"
           />
-          {/* Test anchor marker for transformed bottom-centre */}
-          <div data-testid="strap-bottom-marker" style={{ position: 'absolute', bottom: 0, left: '50%', width: 0, height: 0, pointerEvents: 'none' }} />
+
+          {/* DRAG ME subtle hint: disappears after first drag interaction */}
+          {!isStatic && !hasInteracted && (
+            <motion.div
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ delay: 1.2, duration: 0.4 }}
+              className="mt-2 px-2.5 py-0.5 rounded-full bg-surface border border-ink text-ink font-mono text-[10px] tracking-widest font-bold shadow-sm select-none pointer-events-none"
+            >
+              DRAG ME
+            </motion.div>
+          )}
         </motion.div>
-      </motion.div>
-
-      {/* 
-        2. CARD & CLIP CONTAINER:
-        Translated to strap's lower endpoint (cardX, cardY).
-        Rotated around card pivot: 50% horizontally and 25px from top (inside ring).
-        Strap bottom edge sits 4px below top edge of card-clip.webp (card drawn on top, z-index: 2).
-      */}
-      <motion.div
-        data-testid="card-container"
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '260px',
-          height: '514.5px',
-          x: isStatic ? 0 : cardX,
-          y: isStatic ? LANYARD_REST_LENGTH - 4 : cardY,
-          transformOrigin: '50% 25px',
-          rotate: isStatic ? 0 : cardAngle,
-          zIndex: 2,
-        }}
-        className={`flex flex-col items-center ${isStatic ? 'pointer-events-none' : 'pointer-events-auto'}`}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={releaseBadge}
-        onPointerCancel={releaseBadge}
-        onLostPointerCapture={releaseBadge}
-      >
-        {/* Test anchor marker for transformed top-centre ring anchor (4px below card top edge) */}
-        <div data-testid="card-ring-marker" style={{ position: 'absolute', top: 4, left: '50%', width: 0, height: 0, pointerEvents: 'none' }} />
-        {/* Card and clip image: display width 260px, display height 514.5px (520x1029 real px) */}
-        <img
-          src={cardClipWebp}
-          alt=""
-          width={520}
-          height={1029}
-          draggable={false}
-          tabIndex={-1}
-          fetchPriority="low"
-          decoding="async"
-          style={{
-            width: '260px',
-            height: '514.5px',
-            cursor: isStatic ? 'default' : isGrabbing ? 'grabbing' : 'grab',
-            touchAction: 'none',
-            userSelect: 'none',
-            WebkitUserDrag: 'none',
-          }}
-          className="filter drop-shadow-md transition-shadow hover:drop-shadow-lg"
-        />
-
-        {/* DRAG ME subtle hint: disappears after first drag interaction */}
-        {!isStatic && !hasInteracted && (
-          <motion.div
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ delay: 1.2, duration: 0.4 }}
-            className="mt-2 px-2.5 py-0.5 rounded-full bg-surface border border-ink text-ink font-mono text-[10px] tracking-widest font-bold shadow-sm select-none pointer-events-none"
-          >
-            DRAG ME
-          </motion.div>
-        )}
       </motion.div>
     </div>
   );

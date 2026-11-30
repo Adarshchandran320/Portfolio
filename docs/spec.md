@@ -22,7 +22,7 @@
 | `/` | `Home` | Hero with drafting bounding-box markers, sliding logo marquee capabilities strip (the one approved exception to the Phase 5 'no looping animation' rule), featured projects grid (4 apps), about teaser, visual work showcase, and redesigned site footer with snake pixel illustration (replacing separate contact CTA band). |
 | `/projects` | `ProjectsPage` | Full project catalog listing every project where `caseStudy !== false` OR has links (`liveUrl`/`githubUrl`), sorted by date (newest first; null dates placed last in file order). Automated stack filter chips rendered when >6 projects. |
 | `/projects/:slug` | `ProjectDetail` | Case study view driven by slug matching in `src/data/projects.js`. Fallback renders `NotFound` if slug is unrecognized or `caseStudy: false`. Optional sections (summary, metrics, problem, architecture, screens with fallback placeholder tiles, challenges, outcome) render **only** when corresponding non-null, non-TODO data is present. External live/source buttons hidden if URLs are null. |
-| `/about` | `About` | Detailed professional trajectory, 6-month Technopark internship, Computer Science education (strictly no DOB/CGPA), full interactive skills matrix grouped Web / AI-Data / Tools matching brief. |
+| `/about` | `About` | Pinned hero section ("photo stays, text scrolls sideways" with transparent cutout portrait and 3 scroll-linked decorative typography tracks), followed by engineering trajectory, Technopark internship details, Computer Science education (strictly no DOB/CGPA), and interactive skills matrix. |
 | `/contact` | `Contact` | One-line availability status from `profile.js` (`availabilityStatus`), Formspree contact form with honeypot, validation, dev mock vs prod error mailto fallback, direct channels (GitHub, LinkedIn, location), accessible copyable email (visible focus ring & aria-live "Copied" message). No availability stats numbers, no interactive Python terminal card. |
 | `*` | `NotFound` | Cohesive 404 page with technical error display and links back to Home and `/projects`. |
 
@@ -58,29 +58,29 @@
 ### Hero Motion Effects Rule
 The Home Hero contains exactly two performance-optimized motion effects:
 1. `HeroGridField`: Canvas-based interactive grid distortion effect that responds to pointer proximity with a 4-second decaying spring physics model (lazy-loaded via `requestIdleCallback`).
-2. `LanyardBadge`: An interactive hanging vertical student ID badge and strap system in the top right of the hero:
-   - Two-part decoupled kinematics:
-     - Strap: Woven texture (`src/assets/lanyard/strap.webp`, 97x725 rendered at 48.5x362.5 CSS px natural scale, never stretched) inside an overflow-hidden container anchored at its bottom edge, rotating around top-center pivot (`50% 0%`) and extending 80px above the pivot so no gap or cut end is ever exposed.
-     - Card & Clip: Ring, hook, and card (`src/assets/lanyard/card-clip.webp`, 520x1029 rendered at 260x514.5 CSS px) centered horizontally with strap bottom sitting 4px below the top of the card clip. Rotates around card pivot at `50% 25px` (inside the ring).
+2. `LanyardBadge`: An interactive hanging vertical student ID badge single-image rigid pendulum system in the top right of the hero:
+   - Single Flattened Asset:
+     - `src/assets/badge/badge-long.webp` (520x1749 px rendered at 260x874.5 CSS px display size, transparent). ONE flattened image containing long strap, ring, hook, and card.
+     - Stop importing `strap.webp`, `card-clip.webp`, and `badge.webp`; retained in the repository but unused.
+   - Rigid Pendulum Geometry:
+     - Pivot at 50% horizontally and 200px (CSS) from the image's top edge. Positioned so the pivot sits exactly on the hero's top edge (`top: 0`).
+     - The 200px above the pivot is hidden strap: clipped by hero overflow and positioned behind the navbar so it is never exposed at any angle or stretch.
+     - At rest, visible height below pivot = 674.5 CSS px (`REST_HEIGHT`).
    - Reworked Physics Model & Constants:
-     - `LANYARD_REST_LENGTH = 160` (CSS px from pivot to top of card clip at rest)
-     - `STRAP_MAX_LENGTH = 340` (hard cap on strap length)
-     - `MAX_DRAG_X = 180`, `MAX_DRAG_DOWN = 120`, `MAX_DRAG_UP = 60` (rubber-band limits)
-     - `CARD_FOLLOW = 0.6` (card tilts toward 60% of strap angle)
-     - `SPRING_X = { stiffness: 90, damping: 7, mass: 1 }`
+     - `SPRING_ANGLE = { stiffness: 60, damping: 5, mass: 1 }`
      - `SPRING_Y = { stiffness: 180, damping: 8, mass: 1 }`
-     - `SPRING_CARD_ANGLE = { stiffness: 60, damping: 5, mass: 1 }`
+     - `MAX_ANGLE = 25` (degrees, clamped limit with asymptotic rubber-band beyond)
+     - `MAX_DRAG_DOWN = 120`, `MAX_DRAG_UP = 60` (rubber-band limits along strap axis)
+     - `PIVOT_Y_OFFSET = 200`, `BADGE_WIDTH = 260`, `BADGE_HEIGHT = 874.5`, `REST_HEIGHT = 674.5`
    - Interaction & Settlement:
-     - Pure geometry calculates endpoint `(dx, rest + dy)`, `hypot` (clamped to `STRAP_MAX_LENGTH`), and `strapAngle = atan2(dx, rest + dy)`.
-     - Pointer release velocity is fed into `SPRING_X` and `SPRING_Y`. Card angle follows with `SPRING_CARD_ANGLE` and settles after the strap over 2-4 oscillations.
-     - Viewport clamping via `clampCardDx`: guarantees minimum 8px margin from left/right viewport boundaries at all times.
-     - `ResizeObserver` on hero scales badge uniformly from top-center so rest height <= 88% hero height (renders null if scale < 0.7).
-     - Visibility: Only rendered on screens `>= 1280px` with a fine pointer (`(pointer: fine)`). Under `prefers-reduced-motion: reduce`, displays static hanging straight without interaction. Hidden completely on mobile, tablet, and touch screens.
-     - Zero React state updates per frame: Driven exclusively by `useMotionValue` and Framer Motion's `animate()`. At rest, zero animation frames run.
-   - Asset Status:
-     - `strap.webp` (17.86 KB, 97x725) active in `src/assets/lanyard/`.
-     - `card-clip.webp` (81.47 KB, 520x1029) active in `src/assets/lanyard/` (generated per Option B from `badge.webp` with top-row fade-in).
-     - `badge.webp` (87.85 KB) retired and no longer imported.
+     - Rigid pendulum drags toward pointer (pointer right swings card right; pointer left swings card left). In CSS `rotate()` clockwise convention: `angle = -atan2(pointerX - pivotX, pointerY - pivotY)`.
+     - Vertical stretch/slack translates the whole image along its own rotated axis via nested `badge-axial` container.
+     - On release, release velocities feed into `SPRING_ANGLE` and `SPRING_Y`. Pendulum swings decay naturally over 2-4 oscillations.
+     - Viewport clamping via `clampAngleToViewport`: guarantees minimum 8px margin from left/right viewport boundaries at all times.
+     - Scaling by `Math.min(heroHeight, window.innerHeight)`: rest height <= 88% of shorter height; renders null if scale < 0.7.
+     - Visibility: Desktop `>= 1280px` with fine pointer (`(pointer: fine)`). Static fallback under `prefers-reduced-motion: reduce`. Hidden on mobile and touch screens.
+     - One-time entrance drop-in on full page load with sideways swing; skipped under reduced motion; does not replay on client route changes back to Home.
+     - Zero React state updates per frame: Driven directly by `useMotionValue` and Framer Motion's `animate()`. At rest, zero animation frames run.
 - Canvas Grid: `48px x 48px` squares, `1px` lines in `#E5E5E5`
 - Max Content Width: `1360px`
 - Border Radii:
@@ -128,6 +128,7 @@ src/
 │   │   ├── ProjectOutcome.jsx       # Key takeaways & outcomes (conditional)
 │   │   └── ProjectNav.jsx           # Previous & next case study navigation footer
 │   ├── about/
+│   │   ├── AboutPinnedHero.jsx # Pinned "photo stays, text scrolls sideways" scroll-linked section
 │   │   ├── ExperienceCard.jsx  # Faith Infotech Academy internship details
 │   │   ├── EducationCard.jsx   # Bachelor of Computer Science (strictly no CGPA, no DOB)
 │   │   └── SkillsGrid.jsx      # Filterable skills matrix (Web, AI-Data, Tools)
@@ -345,14 +346,23 @@ export const skills = {
   - Global CSS: `html { scroll-behavior: smooth }` is scoped strictly inside `@media (prefers-reduced-motion: no-preference)`.
   - Anchored sections (`#featured-projects`, `#skills-matrix-heading`, `#trajectory-heading`, `#about-teaser`, `#visual-work`) declare `scroll-mt-24` ensuring the sticky `h-20` (80px) navbar never obscures headings.
   - `ScrollToTop.jsx` listens to hash routes and navigations, smoothly scrolling to the target element and transferring keyboard focus via `focus({ preventScroll: true })` (applying `tabindex="-1"` if needed). For route changes without a hash, it instantly resets window scroll to `(0, 0)`.
-  - `Footer.jsx` provides an accessible "Back to top" button with an electric cobalt focus ring (`focus-visible:ring-2 focus-visible:ring-accent`), smoothly returning the user to the top and focusing the main content container.
+  - `Footer.jsx` provides an accessible, compact site footer with strict rendered height limits (<= 340px at 1440x900, <= 460px at 768px, <= 560px at 360px). Desktop two-column layout features left-side availability pill, heading (text-3xl to text-4xl without BoundingBox), supporting sentence, action row (copyable email + download resume), and right-side pixel-art snake illustration (`max-h-[190px]`, `w-auto`, bottom-aligned). Navigation, GitHub, LinkedIn, copyright, credit, and the electric-cobalt focused "Back to top" button are combined into ONE single-line bottom bar that wraps on mobile. Background is transparent showing the page grid with WCAG AA compliant contrast (>= 4.5:1).
 - **Performance & Assets**: Lazy loading on all gallery and project images with explicit `width`, `height`, and `decoding="async"` attributes to guarantee 0 CLS. Dynamic route splitting with `React.lazy()` and minimal accessible `Suspense` fallback. Fonts preloaded with `font-display: swap`. Immutable asset caching configured in `vercel.json`.
 - **SEO & Social Graph**: `react-helmet-async` for route-level title and description. Canonical URLs rendered dynamically via `VITE_SITE_URL`. Open Graph and Twitter Card tags. 404 page enforces `noindex`. Generated `public/robots.txt`, `public/sitemap.xml`, and `public/og-image.png` (1200x630 placeholder).
 - **Capabilities Marquee (Single Approved Looping Animation Exception)**: In accordance with the Phase 5 baseline ("no looping animation"), automated infinite loops are strictly prohibited across the site. The **single approved exception** is the Home page Capabilities strip (`CapabilitiesMarquee.jsx`):
-  - Modelled on a "Trusted by" sliding logo bar with left-aligned label, visible keyboard-operable Pause/Play toggle button (`aria-pressed`), and a full-width continuous track.
+  - Modelled on a "Trusted by" sliding logo bar with a centered full-width continuous track and soft edge fades (no visible text label or pause button).
   - Smooth infinite linear marquee animating exclusively via GPU compositor `translate3d(0, 0, 0)` to `translate3d(-50%, 0, 0)` at ~40px/s (duration derived dynamically from measured content width).
   - Left and right edge fades implemented via pure CSS alpha mask (`mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)`).
-  - Pausing logic: `animation-play-state: paused` triggers on hover, on focus-within, when the pause toggle is pressed, and when scrolled off-screen via `IntersectionObserver`.
-  - Under `prefers-reduced-motion: reduce`, the animation, duplicate copy, and edge mask are completely disabled, rendering a clean static wrapped flex layout with the pause button hidden.
-  - Complete skills list provided once to screen readers via a visually hidden `sr-only` list with semantic group hierarchy (`WEB`, `AI·DATA`, `TOOLS`).
+  - Pausing logic: `animation-play-state: paused` triggers on hover, on focus-within, and when scrolled off-screen via `IntersectionObserver`.
+  - Under `prefers-reduced-motion: reduce`, the animation, duplicate copy, and edge mask are completely disabled, rendering a clean static wrapped flex layout.
+  - Complete skills list provided once to screen readers via a visually hidden `<h2 className="sr-only">Capabilities</h2>` and `sr-only` list with semantic group hierarchy (`WEB`, `AI·DATA`, `TOOLS`).
+- **About Pinned Hero ("Photo stays, text scrolls sideways")**:
+  - Pinned scroll-linked section at the top of `/about` (`AboutPinnedHero.jsx`):
+  - A tall wrapper (`250vh`, `-mt-20` to compensate for fixed navbar padding) contains a sticky frame (`position: sticky`, `top: 0`, `height: 100vh`).
+  - The transparent portrait cutout (`src/assets/about-portrait.webp`, 900x900, 50.54 KB, all corner alphas 0) stays fixed in the middle of the frame, bottom-aligned (`max-h-[80vh]`, `object-contain object-bottom`), loaded with `fetchPriority="high"`, `loading="eager"`, and `decoding="async"` as the above-the-fold LCP element with 0 CLS.
+  - Three large decorative text rows (`aria-hidden="true"`, `font-headline`, `font-extrabold`, `text-[clamp(56px,11vw,168px)]`, `text-ink/15`) are stacked behind the portrait cutout at head, shoulder, and chest heights, derived faithfully from `profile.headline` and `skills.js` with glyph separators (`✦`).
+  - Motion: `useScroll` target on tall wrapper with `offset: ["start start", "end end"]`. Rows 1 and 3 translate LEFT (`["5%", "-45%"]` and `["0%", "-40%"]`), row 2 translates RIGHT (`["-45%", "5%"]`) strictly on the GPU compositor via `will-change: transform`.
+  - Horizontal overflow is clipped with `overflow-x: clip` on the sticky frame itself (ancestors declare no `overflow: hidden`/`auto`), preserving sticky positioning across all viewports and page transitions.
+  - Accessibility: Contains the page's single semantic `<h1>` tag (`profile.aboutHeading`, default "About me") rendered as a visible small mono label near the frame bottom with >= 4.5:1 contrast.
+  - Under `prefers-reduced-motion: reduce`: All pinning and scroll-linked transforms are disabled; the wrapper drops to `height: auto` with a static centered portrait and clipped rows, scrolling naturally.
 - **Pre-Deploy Safety**: All items in `docs/pre-deploy-checklist.md` must be satisfied before production release.
